@@ -1,0 +1,322 @@
+# Shared guide (house style, scene language, checks, render)
+
+Look at `references/backgrounds.jpg`, `references/infographics.jpg` `references/boards.jpg`, `references/hosts.jpg`, `references/dresses.jpg`, `references/dresses_double.jpg`, `references/people.jpg`, `references/actions.jpg` and `references/effects_icons.jpg`, `references/flags.jpg`, `references/party_flags.jpg`, `references/layouts.jpg`, `references/mystery.jpg` before planning the scenes.
+
+## 1. Set up
+1. Make a fresh folder, for example `work_<topic>/`. Copy this skill's `engine/` folder into it. Never edit engine files for one video: everything for the video goes in `scenes.py`.
+2. `pip install --break-system-packages pillow numpy opencv-python-headless fonttools` if one is missing. ffmpeg is needed. Pillow must have raqm (`python3 -c "from PIL import features; print(features.check('raqm'))"` prints True), otherwise Tamil letters break: stop and fix that first.
+3. Save the script as UTF-8 `script.txt`, one paragraph per line, the same words as the audio. Then:
+```
+export VID_AUDIO=$PWD/voiceover.wav VID_SCRIPT=$PWD/script.txt VID_PHRASES=$PWD/phrases.json VID_SCENES=$PWD/scenes.py VID_TILES=$PWD/tiles2
+python3 engine/render.py prep INPUT_AUDIO     # mono wav + the 0.1 s gap at the start (do not add the gap again)
+python3 engine/sync.py                        # fast Whisper: phrases.json with the exact start, end and word times
+```
+Every new shell call needs the exports again: keep them in `env.sh` and run `. ./env.sh`.
+4. **Exact timing with fast Whisper (always, before planning scenes).** `sync.py` uses the faster-whisper and the turbo model that are already installed. **Never install or download them again when they are there**: it checks by itself and installs only what is missing.
+   - The script is known, so Whisper does not write the words again (slow, and it drops Tamil words). It finds when each script word is spoken: about 4 minutes of work for a 12 minute voice on 2 cores. The result is saved in `whisper_words.json`, the next run takes seconds.
+   - A word after a pause starts when the voice starts, not in the silence before it. So nothing on screen comes early or late.
+   - It lists lines to LISTEN to: the voice may say something else than the script. Fix `script.txt` to what is really said and run it again. If it says ERROR, the audio and the script do not match: tell the user, do not plan scenes.
+   - `align.py` (pause detection only) is the fallback when Whisper cannot be installed. Then say so to the user.
+   - Every picture, number, chart part and heading gets the anchor of the word that says it (`T12.3`), not only the start of the line.
+
+## 1b. Double mode: two voices (only when the user chose Double)
+Single mode never uses this section. Everything else in this guide is the same for both modes.
+1. Save the join map as `join_map.txt`, exactly as he pasted it. One turn after the other: `F` = girl, `M` = boy. `both` = both hosts in the frame here, `new` = a new topic starts.
+```
+F1 both | first line of the girl
+next line of the same turn
+M1 | first line of the boy
+F2 new | ...
+```
+   If he sends no map, only a script that shows who says what, write the map yourself. If nobody can tell who says a line, ask him.
+2. Set the same `VID_...` exports as in section 1, then run (instead of `prep` and `sync.py`, never after it):
+```
+python3 engine/join.py join_map.txt --girl leda1.wav leda2.wav --boy enzo.wav --check     # only checks
+python3 engine/join.py join_map.txt --girl leda1.wav leda2.wav --boy enzo.wav             # joins
+```
+   - Fast Whisper matches each voice only with its own lines. Doubtful lines are heard again and written down. Then each turn is cut in the silence, put in order, made equally loud, with a short pause between turns: 0.2 s, 0.15 s after a question, 0.3 s after "...", 0.36 s before a new topic. Long silences inside a turn are cut to 0.4 s; no word is touched. He asked for these little gaps. `--pause 0.8` makes all of them shorter, `--pause 1.3` longer, only when he asks.
+   - It writes `voiceover.wav` (0.1 s gap included), `script.txt`, `phrases.json`, `turns.json`. The times are exact.
+   - **LISTEN AND RECORD AGAIN:** tell him the voice, the turn number and the line, and stop. Do not plan scenes with a missing, doubled or swapped line. If Whisper only wrote a word differently and the line is there, go on and say so.
+   - If one voice is more than 12% faster it says so. `--speed-boy 1.05` helps a little; 0.92 to 1.08 only.
+3. Top of `scenes.py`: `HOST['who'] = 'duo'`.
+   - `HS(...)` = **one host**: the one who speaks in this scene, chosen by the voice. Start a new scene where the turn changes.
+   - `*DUO()` = **both** in the frame, girl left, boy right, content in the middle (x 700 to 1220). `*DUO(swap=True)` changes the sides, `*DUO(near=True)` puts them side by side on the left with the content from x 1000. Faces for one of them: `*DUO(girl=dict(face='shocked'), boy=dict(faces=[('S9','happy')]))`.
+   - Only the one whose turn it is moves the mouth and is a little bigger. The other one listens, blinks and nods by himself.
+4. **Both only where it fits, about 30% of the video:** the places marked `both` in the map: welcome, handing over a topic, talking to each other, a surprise, a guess game, comparing two sides, the answer, the ending. A big chart, map, board or picture = only the speaker.
+5. Give the listener a fitting face (surprised, worried, happy). Never let one of them smile while the other tells about a death or a loss.
+6. Never let one host stand for one party, also not with colours or flags beside him.
+7. **Different colours for the two** (he asked for this, so viewers tell them apart at once): both wear the same kind of dress, but after the opening the boy's has another colour (orange jacket, green silk shirt, green raincoat ...; `references/dresses_double.jpg`). The engine does it by itself in Double mode (`add2` in `vid_dress.py`). The opening and the thank-you ending keep the matching pair. A new dress you make needs its own `add2` colour for the boy.
+   The dresses follow the scene for both together. The thank-you ending shows both in the blue and gold silk by itself.
+8. The first Double video: make a sample of about 1 minute first, so that he can hear if the two voices fit together.
+
+## 2. The mix (measured by analyze.py)
+| Screen time | Target |
+|---|---|
+| Infographics and board writing | 50% (42-60%) |
+| Pictures | **10%, never above 12%**, important scenes only |
+| Cartoon scenes (host, people acting, effects) | 40% |
+
+- On-screen text: **75% Tamil, 25% English**, counted in words, numbers not counted. Allowed 68-85%.
+- Tamil is short spoken Tamil, 2 to 4 words ("மக்கள் மனசு மாறிடுச்சா?"), never a full sentence or bookish Tamil. English is for names, party names, and words everybody says in English (CM, Vote, Election, Plan, Phone).
+- Every word and number on screen must be in the script. Below 1 lakh or in infographics write the full number (₹6,32,000). In cartoon scenes use லட்சம் / கோடி for 1 lakh and above.
+
+## 3. Nobody and no place is ever skipped
+Before planning, read the script line by line and make four lists. This is mandatory, and `analyze.py` checks it.
+1. **People:** everyone the script names or describes (a politician, "ஒரு பாட்டி", a nurse, a crowd). Write `PEOPLE_IN_SCRIPT.update({'பாட்டி': 'grandmother', ...})`. Use a ready person when one really fits. If nobody fits, **make the person fresh** with `man()` or `folk()`: age, body, hair, clothes and colours from the script. Every person gets a different look.
+2. **Places:** every place the story goes to. Write `PLACES_IN_SCRIPT.update({'அணை': 'dam', ...})`. Use a ready background only when it really is that place. If not, **draw it fresh** with `newbg()` and the kit in `engine/vid_kit.py`. Never replace a missing place with a similar one or with a plain wall.
+3. **Objects:** every thing a line is about (umbrella, ration card, tractor). Write `OBJECTS_IN_SCRIPT.update({'குடை': 'umbrella', ...})` with the icon, drawing or prop name you used. If it is not in the icon list, draw it with `newicon()`, or as an `extra` in a person's hand.
+4. **Flags:** every country, party or group whose flag helps the line. Write `FLAGS_IN_SCRIPT.update({'அமெரிக்கா': 'us', 'தவெக': 'TVK', ...})` and show it with a flag item (section 6b). A party that is not saved: look its latest flag and symbol up on the web and make both.
+Never drop a line, a person or a place because it is not in the engine. If something truly cannot be drawn well, tell the user which one and what you used instead.
+
+```
+man('fisherman', skin='#7f4a2b', style='curly', dress='lungi', c1='#f3ecd8', c2='#c8453a', c3='#ffe08a', stache=1, w=.94)
+folk('nurse', skin='#b87c52', style='bun', dress='churidar', c1='#ffffff', c2='#7fc8e0', c3='#d63a4a', sc='#ffffff')
+```
+- man style: short curly bald crop (also `towelhead='#..'`, `helmet='#..'`, `capc='#..'`). dress: shirt tee kurta veshti (`bare=1` = no shirt) lungi blazer (`tie='#..'`) coat police schoolboy gown.
+- woman style: plait two bun lowbun open pony bob towel, front: part side bang. dress: saree farm churidar kurti school coat police blazer gown.
+- both: c1 main cloth, c2 second cloth, c3 border, sc sleeve, sleeve='long', w body width .85-1.3, leg and tor length (child: leg=110, tor=100, head=.94, child=1), old=1, stache beard glasses watch shawl shoulder (towel) jasmine bindi ear jimiki chain bangles, prop: bag pack books pad mic stick pot baby kid_ball, extra=function(p, L, hs).
+- Real people: a simple respectful cartoon with a name tag that suits age, hair and usual clothes, never an exaggerated or mocking face.
+
+```
+def dam(c):
+    K.sky(c, 'day', (300, 170)); K.hills(c, 420, '#8fb58a', 2); K.dam(c, 806); K.sea(c, 760, 830); K.ground(c, 830, 'grass')
+newbg('dam', dam, outdoor=True, tex='canvas')        # tex: grain canvas halftone brush
+```
+Kit parts (K.): sky wall ground hills tree bush rocks palm hut heads board building shop window door shelf table bed lamp sea boat car auto pump well dam solar tower bars_cell machine crates. Read `engine/vid_kit.py` for their numbers. Add your own shapes with `c.p c.r c.e c.l c.glow`. A good fresh place has a sky or wall, a ground, 3 or more clear objects that say what the place is, and a calm middle for charts. Render it once and look before using it: remake it if it looks plain. `example/fresh.py` is a working example.
+
+## 4. Story formula
+1. HOOK, first 20 s. **In the first 3 seconds** the host shows one strong emotion (`face='shocked'` or worried, happy, angry) with one big question on screen. Then the **mystery object** (section 4b) with "?" and the line that says the answer comes later. Something moves in the first second.
+2. COMING UP: `coming` with 3 or 4 circles that tease the story.
+3. GREETING: short, host waves, channel name.
+4. BACKGROUND, then 3 to 5 PARTS. Each part starts with a short title card, has one idea per scene, and ends with a small question that pulls to the next part. Flashbacks use `cine` + `year`.
+5. TURNING POINT: `stamp`, `fort` crack, `beforeafter`, `domino` or `tug`.
+6. RESULT: numbers as infographics.
+7. ANSWER: the same mystery object opens while the voice gives the answer, with `confetti` only when the news is happy.
+8. LESSON in 3 points, then OUTRO (question for the comments, like, subscribe).
+
+Creativity rules:
+- For every line ask "what would this look like as an object?" before choosing text. Price rise = `thermo` or `coins`; two rivals = `tug` or `scale`; hidden reason = `iceberg`; chain of problems = `domino`; loan trap = `cycle`; investigation = `evidence` on `corkboard`; a journey = `road`; growth = `rocket`.
+- Something new appears every 2 to 3 seconds. Never an empty wall or two small things on a big empty screen.
+- Use at least 12 different infographic types in a video of 8 minutes or more, no type more than 3 to 5 times, and never the same type twice in a row.
+- Use at least 14 different backgrounds in a video of 8 minutes or more. Pick the place from the script line. Never the same one twice in a row, `wall` and `paper` at most 10%, any other at most 20%. Add `@morning @evening @night` for a fresh look of an outdoor place.
+- Card colours, palettes and textures change by themselves. Party or brand colours must be right, so always write those colours yourself in the row.
+- Change the transition when the place or time changes: `slide` next topic, `iris` into a story, `flash` for a reveal, `up` for a new part, `fade` for the rest. Use `punch` on 1 key word in some scenes, not all.
+
+## 4b. One secret from the start to the end (`analyze.py` makes this an error)
+Every video over 2 minutes has ONE big question. It is asked in the first 25 s, teased in the middle, and answered in the last 30%.
+1. Before planning, find in the script: the line that asks it and the line that answers it. Write `MYSTERY.update(question='S3', answer='S80', text='விலை ஏன் ஏறுது?')`.
+2. **If the script has no question at the start, no answer at the end, or no reminder in the middle, tell the user before planning** and give 2 or 3 short spoken Tamil lines he can record, with the place for each. Do not invent an answer: it must come from the script. Without new lines, use silent returns with a hint that repeats words already said.
+3. Choose the object from the topic, and not the same one as in the last video: `box` (money, gold, business secret), `envelope` (numbers, results, politics), `photo` (who is this person or what is this thing), `door` (a place, a decision, the future), `jigsaw` (several reasons that build one answer).
+4. It returns 1 time in videos under 4 minutes, 2 times under 10 minutes, 3 times above. Every return has a **new** hint, true and a little bigger than the last: "சின்ன எண்", then "மூணு இலக்கம் இல்ல". A hint never gives the answer away.
+5. It opens once, on the word that gives the answer, and that scene gets the space: nothing else big on screen.
+```
+('mystery', 'box', (1300,560), 'S3', None)                                                              closed, first time
+('mystery', 'box', (1300,560), 'S30', None, {'shake':'S30+0.5', 'hint':'இது காரணம் இல்ல', 'hint_at':'S31'})   comes back
+('mystery', 'box', (1300,620), 'S79', None, {'open':'S80', 'reveal':'Dollar\nவிலை'})                         opens
+```
+`jigsaw` also takes `'pieces': (2,4)`: 2 pieces are there, up to 4 come in at hint_at; 9 = full. `scale` changes the size. The object needs about 520 x 400 px, the open box and envelope 520 x 560: keep y 560 closed, 620 to 640 open. The hint sits under the object, about 220 px below y.
+See `references/mystery.jpg`.
+
+## 5. Look
+- **Two hosts. In Single mode only one leads a video** (Double mode: section 1b). Write it at the top of `scenes.py`: `HOST['who'] = 'girl'` (female voice, the main host of the channel) or `HOST['who'] = 'boy'` (male voice). `HS(...)` is always the chosen host.
+  - girl: long open hair, small bindi, blue kurti, yellow dupatta, orange flower and shoes. No lipstick, no heavy makeup, no badge.
+  - boy: puffed-up hair, blue jacket, plain yellow T-shirt, orange shoes. No badge.
+  - Never change their hair, clothes or colours from video to video. Blue, yellow and orange are the channel colours.
+- **Nothing stays in one place** (`analyze.py` makes this an error): the host, the charts and the pictures change their place from scene to scene. See `references/layouts.jpg`.
+  - **side='R'** in `Sc(...)` turns a scene around: host right, content left. Write the scene as always (host x 250-520, content centre x 1100-1400); the engine moves everything and keeps the left-to-right order of the content. Never the host or a chart in the same place 3 scenes in a row.
+  - Host in the middle: `HS(960, shot='small')` with content on both sides (centres near 440 and 1480).
+  - **shot**: `'close'` = big face for a shock or a big question (x 420, content from x 960), `'small'` beside a big chart or map, normal for the rest. A close-up in the first scene is a strong hook.
+  - **enter**: `HS(340, enter='walk')`, `'up'` (pops up), `'peek'` (looks in from the edge first). `move=(620,'S9',.8)` walks to the chart. About once a minute, not in every scene. She stands still while a number is read.
+  - `desk=True` or `desk='செய்தி'` = news desk in front of the host. `sit='chair'` for a calm story part.
+  - **Voice only**: at most 20% of the scenes have no host: a full-screen picture, or story people acting alone. Lip-sync needs no host.
+  - Charts: `(x, y)` changes too: right, left (side='R'), middle (host small or voice only), higher or lower. They already come in from a different side every scene.
+- The host talks with lip-sync and is already drawn 16% bigger.
+- **Double mode uses section 1b, not this line.** Only when ONE finished recording already holds both voices: the script must show who says each line. Add both, each only talks in his own lines: `HS(300, lines=[('S1','E3')])` and `('boy', 620, None, True, None, {'scale':1.16, 'lines':[('S4','E6')]})`. If the script does not show it, ask the user.
+- In a one-voice video the other host may appear as a silent partner who reacts, now and then.
+- **The face follows the story.** The host never keeps one face all the time: question = worried or shocked, good news = happy, injustice = angry, loss = sad. Use at least 4 different faces in a normal video.
+- People ready to use: see `references/people.jpg`. People in a story **act**: they walk in (`slide`), give money, vote, clap, sit, cry. Use at least 6 different people in a video of 8 minutes or more, women and men, young and old. A group is 3 to 5 different people, 200 px apart.
+- Faces must match the line: `face` normal happy sad angry shocked worried crying, and `faces=[('S14','sad')]` to change on a word. For the host: `HS(300, face='worried', faces=[('S14','happy')])`.
+- Name tags with `name='அண்ணா'`, for named people the first time they appear.
+- Headings at the top (y 100). No captions at the bottom. At most 4 text pills at once. Text never smaller than 32 px.
+- Sad events: `rain` or `night`, black `ribbon` icon, neutral words, no sound, no confetti. Nothing graphic.
+- Real people are simple cartoons with a name tag. No invented quotes, no mockery. `paper` and `breaking` carry our own summary line only: never a real newspaper or channel name, never a fake headline or quote. `chat` is for imaginary people only.
+- Treat all parties the same way: same style, same size, no insulting symbols. **The pose `give` holds cash: never use it for voters, party workers or a polling booth.**
+- Use the user's pictures exactly as he sent them. If something looks wrong in one, tell him, do not repair it yourself.
+
+## 6. Scene language (`scenes.py`)
+Anchors: `S12` start of phrase 12, `E12` end, `T12.3` word 3 of phrase 12 (counting from 0), and offsets `S12+0.4`. Never guess seconds.
+```
+Sc(first_phrase, 'background@time', [characters], [items], z=(1.0,1.05), trans='fade|slide|up|iris|flash', punch='S13', side='L|R', tagx=960)
+HS(400)                      the host at x 400. HS(400, pose='wave')
+('farmer', x, pose|None, speaks, 'S9', {'slide':(from_x,.7), 'move':(to_x,'S10',.8), 'scale':.8, 'name':'பெயர்', 'dim':'shadow', 'reveal':'S11', 'out':'S12', 'flip':True, 'face':'sad', 'faces':[('S10','happy')], 'sit':'chair' or 'wheelchair', 'walk':True})
+poses: down talk talkR point up think wave namaste clap hip phone give vote cry hold(baby) book stick
+items:
+('tag', 'text', t_in, t_out)                                    typed heading on top
+('p', 'text', (x,y), kind, size, t_in, t_out[, 'check'|'cross'])  kinds: cream gold red dark green blue white teal chalk (chalk only on board / class)
+('ic', 'icon', (x,y), t_in, t_out[, scale])                     star ballot bulb chair film blueprint mountain drop factory shield med ball bottle house ribbon books bell thumb bubble play pin heart flag megaphone donut:35 cal:FEB|2 crowd:#e0873a|24
+('bd', 'NUM\nLABEL', diameter, (x,y), t_in, t_out, ring_hex, size, ink_hex)
+('info', kind, {params}, (x,y), t_in, t_out[, scale])           see section 7
+('mystery', kind, (x,y), t_in, t_out[, {...}])                  section 4b
+('env', (x,y), t_in, t_out[, open_at, 'NUM\nlabel', scale])     simple envelope
+('stamp', 'உண்மை', (x,y), t_in, t_out[, '#1f8a45', 84])         rubber stamp, may lie over a chart corner but never over a number
+('year', '1967', t_in, t_out)   ('cine', t_in, t_out)   ('confetti', t_in)   ('glow', (x,y), r, t_in, t_out)
+('fort', 'DMK', (c1,c2), (x,y), t_in, t_out[, crack_at, w, h])  flags: section 6b
+('glass', (x,y), t_in, t_out)   ('ring', (x,y), (rx,ry), t_in, t_out)   ('crack', t_in, t_out) only on castle
+```
+A scene starts in the middle of the pause before its first phrase and ends where the next scene starts. Use `t_out=None` for "until the scene ends".
+
+Ready backgrounds (anything else: draw it with newbg): stage city wall paper castle village news board assembly temple market class office night maptable kitchen rally counting stadium court home hospital factory busstand beach courtroom library space bank jewel theatre newspaper tech chess rain railway villagehall teahills waterfall palace festival harbour airport lab underwater desert forest road sunburst corkboard blueprint
+
+`example/scenes.py` with `example/script.txt` is a small working example.
+
+**The `shocked` face (surprise):** plain black eyes with a small white shine, brows a little up (`bright_eye()`), and the soft teeth mouth (`teeth_mouth()`, 4 open sizes that follow the voice, a small smile in pauses). The user approved exactly this. Never bring back the white staring eyes or the round O mouth, and no lashes, brown layers or make-up look: he wants it simple.
+- It looks friendly and curious, so never use it where someone loses, is hurt or dies: use `worried` or `sad` there, or it looks like she makes fun of them.
+- The other 6 faces (normal happy sad worried angry crying) keep their own look: do not change them unless he asks.
+
+**The host's dress follows the scene by itself** (`engine/vid_dress.py`, look at `references/dresses.jpg`). The user asked for this: the costume changes with the atmosphere of the scene. Face, hair, flower and simple eyes never change.
+
+| dress | places |
+|---|---|
+| old | castle palace, and every scene that tells an old story |
+| court | court courtroom |
+| news | news counting assembly office bank |
+| village | village villagehall teahills forest market |
+| festival | festival temple jewel (normal dress when the face is sad, crying or worried) |
+| rain | rain waterfall (dark blue `raindark` when the face is sad, crying or worried) |
+| night | night space, and any place with `@night` that has no dress of its own |
+| lab / sport | lab / stadium |
+| silkblue | only the opening (one of three) and the thank-you ending |
+| normal | everywhere else, always the last scene before the thank-you ending |
+
+- Go through the scenes after planning and set `HS(..., dress='old')` where the line tells an old story in a neutral place, and `HOST['dress_at']['fortgate'] = 'old'` for a fresh `newbg` place with a clear mood. `HS(..., dress='normal')` keeps the normal dress in one scene.
+- **10 to 15 changes in a 12 minute video, about one a minute.** The engine picks the strongest moments by itself (court, old story, festival, village, rain first) and spreads them over the video; in the other scenes the host wears the normal dress. `HOST['dress_max'] = 0` = a dress in every fitting scene, only when the user asks. A dress written by hand (`dress='old'`) always stays and counts too.
+- **Every video starts in one of three classic Tamil dresses** (he chose them; scenes that start in the first 20 s): `old` = A half saree, shirt + veshti; `festival` = B purple silk saree, silk veshti; `silkblue` = C blue and gold. Girl and boy wear the matching pair here. No other dress in the opening.
+  - **Take turns, never the same one twice in a row.** Look for the line `Opening dress:` of his last video (this chat, memory, past chats) and set the next one: A, B, C, A ... with `HOST['dress_first'] = 'festival'`. If you cannot find it, leave `dress_first` out: the engine picks one by the script. `analyze.py` prints it. When you deliver, write `Opening dress: B`.
+  - A sad opening (death, accident, loss): always `old`, silk looks too festive. The engine does it when the face is sad or crying; with another face set `dress_first = 'old'` yourself, also when it breaks the turn.
+- **The thank-you ending: always both hosts in `silkblue` (C)**, also in Single mode (`ENDING` in `vid_dress.py`).
+- The dress never changes inside one scene. If the host tells one story over two scenes in the same place, keep the same dress.
+- `HOST['dress'] = 'normal'` = one dress in the whole video, only when the user asks. `analyze.py` prints which dresses are used and how often they change.
+- A place with no fitting dress: make one with `VD.add` style entries in `vid_dress.py`, look at a still, tell the user. No party colour pairs (black with red, maroon with yellow, saffron with green) and nothing with a party symbol.
+- Death, accident or loss: nothing bright. Use normal or `raindark`.
+
+## 6b. Flags and party symbols
+```
+('flag', what, (x,y), t_in, t_out[, h, 'label', (new_x,'S14')])        waving on a pole, h = whole height (320)
+('flagup', what, (x,y), t_in, t_out[, h, 'label'])                     the flag goes up the pole
+('flagpair', (A,B), (x,y), t_in, t_out, act_at, 'join'|'vs'|'split'[, h, (labelA,labelB)])   alliance, contest, break-up
+('flagrow', [(what,'label','S3'), ...], (x,y), t_in, t_out[, per_row, h])   flags pop up one by one
+('flagpin', what, (x,y) tip of the pin, t_in, t_out[, r])              round flag pin on a map
+newflag('name', ('#c8202f','#f7c948'))        fresh stripes; way='v' = stripes from the pole, sizes=(1,2)
+newsym('name', fn, '2026-12-23')               fresh election symbol: fn(p) on 200x200 with p.poly(points, colour) p.line(points, colour, width) p.el(x,y,rx,ry,colour); date = when you looked it up
+newflag('name', None, fn=lambda d: ...)       fresh drawing on 600x400 with d.r(x0,y0,x1,y1,c) d.e(x,y,r,c) d.p(pts,c) d.star(x,y,r,c)
+```
+- what = 2-letter country code ('in', 'us', 'lk', also 'un', 'eu'), many English or Tamil country names, a party (DMK ADMK TVK BJP CONGRESS PMK DMDK MDMK VCK NTK CPI CPM), a colour tuple, or a newflag name.
+- Country flags are the real designs (Syria is the new three-star flag). **Flags change: if the story is about a new flag, a coup or a new government, check it on the web first** and use newflag() if it is different. Afghanistan `af` is the republic flag that many countries still use; the Taliban government uses a white one, so ask which one the story means.
+- **Saved parties, ready to use again (see `references/party_flags.jpg`):** DMK ADMK TVK BJP CONGRESS DMDK VCK CPI IUML. `flag`, `flagup`, `flagpair` and `flagrow` show the election symbol by themselves, in a round badge below the cloth. Do not draw it again. Keep about 1 flag height free around it.
+- PMK MDMK NTK CPM have colours but no saved symbol yet: `analyze.py` says SYMBOL MISSING.
+- **A party in the script that is not saved: search the web, then make it. Never guess and never leave it out.**
+  1. Search "<party> flag colours" and "<party> election symbol Election Commission <year>". Take the **latest**: parties split, and symbols get frozen or changed. Two sources that agree, best is the Election Commission or a big newspaper.
+  2. Make the flag with `newflag()` and the symbol with `newsym()` in `scenes.py`, in the same simple cartoon style (thick dark outline, flat colours). Look at a still before you go on.
+  3. Tell the user which party was new, what you found and the date. Offer to save it in the skill for good (`PARTY` in `engine/vid_flags.py`, `SYM` and `CHECKED` in `engine/vid_symbols.py`).
+- **Saved parties too:** `CHECKED` in `engine/vid_symbols.py` has the date of the last web check. For a video about an election, a party split or a symbol dispute, check again even when it is saved. A story about an old election uses the symbol the party had **then**.
+- The symbols are our own drawings of the thing (a sun, a whistle), never a copy of the party's artwork. Party emblems and leader faces on the cloth are left out (TVK elephants, DMDK hand with torch, Anna on the ADMK flag). Tell the user this when he asks for "exactly the same".
+- **Congress is a name board on a pole, not a flag:** its flag without the emblem looks like the national flag drawn wrong. Never show a plain saffron, white and green cloth for a party.
+- Always add the party name as the label. Same size and same time on screen for rival parties. Show only parties the script talks about: one extra flag tells a wrong story. No party flag or symbol in the thumbnail unless the user asks.
+- Tamil Nadu has no official state flag on 2026-12-23 (the government said it is considering one). Check again when a script needs it, use the map if there is still none, and never invent one.
+- Never put text or a person over the Indian flag, never show it upside down, torn, burning or on the ground.
+
+## 7. Infographics
+`'at': ['S12', 'T12.4', 'S13']` makes element 1, 2, 3 appear on those words. Always give `at`: that is what makes the chart follow the voice. Optional for all: `theme` (cream kraft mint sky rose night blueprint green) and `pal` (classic sunset sea temple festival).
+- **count**: counting number. to, frm, dec, pre, suf, label, color
+- **bars**: horizontal bars. title, rows=[(label, value, color)], max, suf, dec
+- **cols**: vertical columns. title, rows=[(label, value, color)], line=(value, label) optional target line
+- **line**: line graph. title, pts=[(label, value)], color, suf
+- **pie**: pie with legend. title, rows=[(label, percent, color)], center
+- **timeline**: timeline. rows=[(year, label)] max 5
+- **flow**: steps joined with arrows. rows=[label or (label, icon)]; dir='v' for a vertical flow
+- **vs**: A vs B table. a, b, rows=[(what, a_value, b_value)], ca, cb
+- **rank**: ranking list, reveals from the last place to the first. title, rows=[(label, value_text)]
+- **people**: n out of total people. n, total (max 50), label, color
+- **assembly**: seat half circle. total, rows=[(label, seats, color)], need=(118, 'பெரும்பான்மை')
+- **table**: result table. title, rows=[(label, value_text, color)]
+- **cards**: year cards with tick / cross. rows=[(top, big, small, True|False|None)] max 4
+- **range**: slider from a to b (age, distance, target). a, b labels, frm, to (0..1), value (text over the dot)
+- **coming**: 'coming up' circles. rows=[(icon_name or short text, label)] max 4
+- **cal**: calendar page that flips to the date. top (month), big (day or year), label
+- **map**: map. which='tn'|'india'|state, h, hl={district or state: color} (all at once, on at[0]), pins=[(town or (lon,lat), label)] (at[1:], one each), route=[towns] dashed line, dots=n small dots spread inside, flagcols=(c1, c2) for the dots
+- **scale**: weighing scale. rows=[(label, weight), (label, weight)]: the heavier side goes down on the 2nd anchor
+- **gauge**: speed meter. value 0..1, text, label, low, high
+- **thermo**: thermometer that fills to a goal. value 0..1, text, label, color
+- **coins**: coin stacks grow. rows=[(label, value_text, number_of_coins max 12)]
+- **stairs**: steps up to a goal with a flag. rows=[labels] 3 to 5
+- **iceberg**: what people see / what is hidden. top, rows=[hidden labels] (at[0] = top, then one each)
+- **funnel**: many -> few. rows=[(label, value_text)] 3 or 4
+- **puzzle**: pieces of one answer lock together. rows=[4 labels]
+- **tug**: tug of war. a, b names, win = -1..1 (right side wins = 1), ca, cb
+- **race**: race track. rows=[(name, finish 0..1, value_text)]
+- **paper**: newspaper clipping with OUR summary line (never a real paper's name or a fake quote). top, rows=[big line, second line]
+- **breaking**: news strip that slides in. head, text
+- **split**: a 100-rupee style strip cut into parts. rows=[(label, percent, color)], text (whole value)
+- **domino**: one thing knocks down the next. rows=[labels] 3 to 5: each falls on its anchor
+- **clip**: clipboard check list. title, rows=[label or (label, True|False)]
+- **cycle**: a loop that feeds itself. rows=[labels] 3 or 4, center
+- **battery**: battery (energy, support, time left). value 0..1, frm, text, label
+- **beforeafter**: old -> new with a sliding door. rows=[(year, value, label), (year, value, label)]
+- **evidence**: detective board: notes joined with red string. rows=[(label, icon|None)] 3 to 5
+- **podium**: winners stand. rows=[(name, value) 1st, 2nd, 3rd]; appears 3rd, 2nd, 1st
+- **bubbles**: bubbles, bigger = more. rows=[(label, value, text)] 2 to 4
+- **clock**: 24 hours or any whole cut into slices around a clock. rows=[(label, hours)], total (24), center
+- **equation**: A + B = C with icons. rows=[(label, icon|text)], ops=['+', '='] 
+- **tree**: one root, many branches. rows=[root, child, child, ...] up to 4 children
+- **chat**: phone chat. name, rows=[(text, 'in'|'out')] up to 4 (imagined talk, never a real person's words)
+- **bill**: shop bill that prints line by line. title, rows=[(item, amount text)], total (text)
+- **target**: arrows hit the target. rows=[labels] up to 3, last one hits the centre
+- **venn**: two groups and what they share. rows=[left, right, middle]
+- **rocket**: growth with a rocket on the curve. a, b labels, frm, to texts
+- **waffle**: 100 squares, n are coloured. n, text, label
+- **road**: winding journey with milestones. rows=[(small, label)] 3 to 5
+- **radar**: strength web. rows=[(label, 0..1)] 5 or 6
+
+Map names: district names as in Census 2011 (Madurai, Tiruppur, Viluppuram, Tiruchirappalli, The Nilgiris, Kanniyakumari, Thoothukkudi, ...). Newer districts have no own border: use a pin. Towns ready for pins are in `TOWN` in `vid_info.py`; any other place can be a pair (longitude, latitude), which you look up first. For places in Tamil Nadu open `tn` directly. Keep a map on screen 3 to 4 seconds or more. Put "Map: DataMeet, CC BY 4.0" in the video description when a map is used.
+
+### Board writing (counts as infographic)
+Handwritten Tamil and drawings that appear stroke by stroke, no hand shown. Use it for 15 to 25% of the video: explaining a calculation, steps, a list, or a "let me explain" moment. Change the board colour every time, never the same colour twice in one video before 5 others were used, and white at most twice.
+Backgrounds: wb-white wb-yellow wb-sky wb-mint wb-pink wb-kraft wb-black wb-navy wb-green wb-maroon wb-purple wb-teal. It also works on `board` and `class` (chalk colours).
+```
+Sc(12, 'wb-yellow', [HS(250)], [('write', [
+   ('text', 'ஒரு வீடு = எவ்வளவு?', (1150,150), 'S12', 'a', 84),      what, text, centre, anchor, marker colour a b c d (or hex), size[, seconds]
+   ('draw', 'house', (760,430), 'T12.3', 'a', 280),                  size = width in px
+   ('arrow', (1130,430), (930,430), 'S13', 'b'),                     to, from
+   ('num', '₹32,00,000', (1250,690), 'S14', 'b', 120),
+   ('under', 560, (1250,770), 'S14+1', 'b')], 'S12', None)])
+```
+Also: `('line', (x2,y2), (x,y), ...)`, `('circle', (rx,ry), centre, ...)`, `('box', (w,h), centre, ...)`, `('cross', (w,h), centre, ...)`.
+Drawings: house person crowd bulb coin up down heart star tick x question bang sun rain tree car phone book vote crown clock pin factory cup chair mic flag cap bank lock plane temple bus.
+Every op needs its own anchor, so the writing follows the voice. Use 2 or 3 marker colours per board, 1 big drawing or up to 3 smaller ones, and keep the host at x 250. Write inside x 480-1800, y 90-780. No `tag` on a board: write the heading by hand.
+
+## 8. Sounds
+Sounds are made by the engine, so there is no copyright. `SOUND['mode'] = 'auto'` (few sounds on the biggest moments: stamp, envelope, crack, key numbers), `'manual'` (only your `Snd('ding','T12.3')` lines) or `'off'`. Names: whoosh pop ding stamp paper crack coins tick tada marker rise cheer thud click.
+Rules that are built in: none in the first 5 s, at most 3 per minute, 9 s apart, peak at most 10% of the voice while he speaks and 18% in a pause. The tool measures the result and stops if the voice is not clearly louder. Never raise these limits. `python3 engine/sound.py` prints the plan. No sound on sad lines.
+
+## 9. Check, then render
+1. `python3 engine/analyze.py 0.5` must print `total errors 0`. It finds overlaps, text off screen, missing letters, tiny text, empty screens, wrong Tamil share, wrong mix, too many pictures, skipped or look-alike people, skipped places, repeated backgrounds and infographics, and a host, chart or picture that stays in the same place. Fix warnings too, unless there is a reason.
+2. `python3 engine/render.py sheet` and **look at every sheet**: wrong picture for the line, text hidden behind a character, dull scene, wrong party colour. Remake dull scenes.
+3. Check every number on screen against the script, and 5 headings against `phrases.json`.
+4. If the user chose sample frames: `VID_STILLS=samples python3 engine/vid_main.py still S5+1 S20+1 S41+1`, send 3, and wait.
+5. `python3 engine/render.py video /mnt/user-data/outputs/<name>.mp4` with a 300 s timeout. It uses all cores, stops before the limit and says `NOT FINISHED`: run the same command again until it says `DONE`. Finished clips are kept in `clips/` (10 s each).
+   **Thank-you ending (every video, by itself):** `render.py video` adds 10 s after the voice ends: both hosts, girl and boy in the classic blue and gold dress, say நன்றி with folded hands, the people join, a golden key opens the lock, petals, "விடை Unlock | Thanks for Watching", with our own music (`thanks_music.flac`, 12 instruments made with code, no samples, no downloads).
+   - The user checked and approved it: do not change the picture, words or music unless he asks. Do not build another ending scene with the same thanks in `scenes.py`.
+   - It is the same in every video, Single or Double. The music is set 2 dB softer than the voice. The video is 10 s longer than the audio: that is correct.
+   - `VID_THANKS=0` before the command leaves it out, only when he asks. To change it: `engine/thanks.py` (picture), `engine/thanks_music.py` (music), then send him the 10 s to check first.
+   - Never put downloaded music in a video. In the chapters, the ending needs no chapter.
+   **When the user asks for a change after the video is done: never render everything again.** Change only what he asked for in `scenes.py` (or the engine), keep the project folder with `clips/`, and run the same `render.py video` command with a new file name (`..._v2.mp4`). It finds the clips that look different, renders only those, puts them in the same place, joins all clips with his voice and gives the full video. Everything else stays exactly the same.
+   - It prints which clips it renders (`9 of 11 clips are unchanged and kept, 2 to render: 1:10 1:20`). If that list has far more than the change needs, find out why before you go on.
+   - `VID_REDO=77,98 python3 engine/render.py video ...` renders the clips of these scenes again in any case (for one run). Use it when a changed scene is not in the list, for example a change shorter than 1 second made in the engine.
+   - Look at 1 or 2 stills of every changed scene, then always send the **full** video, not only the clip, and say which times changed.
+   - A new voiceover or new timing changes every clip: tell the user that this one takes the full time.
+6. Look at 5 frames of the final file and check 1920x1080, audio present, right length.
+Speed: about 0.6 to 1 second of rendering per second of video on 2 cores.
+
+## 10. Deliver
+Tell the user at the start how many minutes the job should take, and at the end how many it took. Send the MP4. Say: length, the measured mix (infographics / pictures / cartoon, Tamil / English), where the sounds are, and any claim in the script you could not verify. Say that the timing comes from Whisper on his own voice. Then ask one question: does he want title, description, tags and thumbnail now?
+Thumbnail: `python3 engine/thumb.py /mnt/user-data/outputs/thumb.jpg girl shocked up sunburst "தங்கம்" "₹9,800!" "ஏன் இப்படி?"`. Same host as the video, big face with a strong emotion, 2 to 4 Tamil words and one number that is true in the video. Look at it, and make a second version with another face and background so he can choose.

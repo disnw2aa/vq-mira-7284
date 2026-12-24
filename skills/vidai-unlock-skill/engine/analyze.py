@@ -1,0 +1,175 @@
+"""Quality gate. Run before every render:  python3 analyze.py [step=0.5] [first_phrase ...]
+Prints ERROR lines (must be 0) and WARN lines (fix unless there is a reason)."""
+import sys, re, collections, os
+import vid_core as VC, vid_main as V
+step = float(sys.argv[1]) if len(sys.argv) > 1 else .5; only = {int(x) for x in sys.argv[2:]}; WITH = any(q[0] == 'img' for s in V.SPECS for q in s['items'])
+res = collections.defaultdict(list); mix = collections.Counter(); ERR = []; WRN = []; thin = collections.defaultdict(float)
+def body(r): return r[4] not in ('char',)
+t = .25
+while t < V.DUR - .3:
+    i = V.scene_at(t); p = V.SPECS[i]['p']
+    if not only or p in only:
+        VC.REC = []; V.draw_scene(i, t); R = VC.REC; VC.REC = None; mix['picture' if 'picture' in V.VISIBLE else 'info' if 'info' in V.VISIBLE else 'cartoon'] += 1; edge = t < V.SB[i + 1] - .35 and t > V.SB[i] + .2
+        if edge:
+            for a in range(len(R)):
+                for b in range(a + 1, len(R)):
+                    x, y = R[a], R[b]
+                    if 'full' in (x[4], y[4]): continue
+                    if 'stamp' in (x[4], y[4]) and 'char' not in (x[4], y[4]): continue
+                    if min(x[2], y[2]) - max(x[0], y[0]) > 8 and min(x[3], y[3]) - max(x[1], y[1]) > 8: res[(p, x[4] + ' x ' + y[4], tuple(int(v) for v in x[:4]), tuple(int(v) for v in y[:4]))].append(t)
+            for r in R:
+                if r[4] != 'full' and (r[0] < 20 or r[2] > 1900 or r[1] < 15 or r[3] > 1050): res[(p, 'OFF SCREEN ' + r[4], tuple(int(v) for v in r[:4]), '')].append(t)
+        if t > V.SB[i] + 1.0 and edge:
+            area = sum((r[2] - r[0]) * (r[3] - r[1]) for r in R if body(r)) / (1920 * 1080)
+            if sum(r[4] == 'char' for r in R) < 2 and area < (.012 if V.SPECS[i]['bg'].startswith('wb-') else .03): thin[p] += step
+    t += step
+for (p, k, a, b), v in sorted(res.items(), key=lambda q: q[1][0]):
+    if k == 'OFF SCREEN char' and len(v) < 3: continue      # walking in or out
+    (WRN if k == 'char x char' and len(v) <= 2 else ERR).append(f'scene {p}: {k} {a} {b}  t={v[0]:.1f}..{v[-1]:.1f}')
+for w in sorted(VC.WARN): ERR.append(w)
+for p, s in thin.items():
+    if s >= 1: ERR.append(f'scene {p}: EMPTY SCREEN for {s:.1f} s (nothing beside the characters)')
+# --- rhythm, host, backgrounds
+def anchors(o):
+    if isinstance(o, str):
+        if V.RX.match(o): yield V.A(o)
+    elif isinstance(o, dict):
+        for v in o.values(): yield from anchors(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o: yield from anchors(v)
+bgs = collections.Counter()
+for i, s in enumerate(V.SPECS):
+    if only and s['p'] not in only: continue
+    a, b = V.SB[i], V.SB[i + 1]; ev = sorted({a, b} | {x for x in anchors([s['items'], s['chars'], s['punch']]) if a <= x <= b}); n = s['bg'].split('@')[0]; bgs[n] += b - a
+    for x, y in zip(ev, ev[1:]):
+        if y - x > 4: WRN.append(f'scene {s["p"]}: SLOW, nothing new for {y - x:.1f} s from t={x:.1f}')
+    if not any(c[0] == 'host' for c in s['chars']) and not s['chars'] and not any(q[0] == 'img' for q in s['items']): WRN.append(f'scene {s["p"]}: no host, no people and no picture')
+    if i and V.SPECS[i - 1]['bg'].split('@')[0] == n: ERR.append(f'scene {s["p"]}: same background "{n}" twice in a row')
+tot = sum(bgs.values()) or 1
+for n, lim in [(k, .10 if k in ('wall', 'paper') else .20) for k in bgs]:
+    if bgs[n] / tot > lim and tot > 60: ERR.append(f'background "{n}" is used {bgs[n] / tot:.0%} of the time (limit {lim:.0%})')
+want = min(14, max(1, int(tot / 32)))
+if len(bgs) < want: WRN.append(f'only {len(bgs)} different backgrounds, use at least {want}')
+# --- one secret from the start to the end
+def secrets():
+    for s in V.SPECS:
+        for q in s['items']:
+            if q[0] == 'mystery': o = q[5] if len(q) > 5 else {}; yield V.A(q[3]), q[1], V.A(o.get('open')), o.get('hint'), o.get('reveal')
+            elif q[0] == 'env': yield V.A(q[2]), 'envelope', V.A(q[4]) if len(q) > 4 else None, None, q[5] if len(q) > 5 else None
+if not only and (tot > 120 or V.MYSTERY):
+    sec = sorted(secrets(), key=lambda q: q[0]); ops = [q for q in sec if q[2] is not None]; D = V.DUR; my = V.MYSTERY
+    if not my.get('question') or not my.get('answer'): ERR.append("MYSTERY is not filled: MYSTERY.update(question='S3', answer='S80', text='...') = where the voice asks the big question and where it answers it")
+    if not sec: ERR.append('MYSTERY: no secret object in this video (mystery box envelope photo door jigsaw)')
+    else:
+        print('MYSTERY     ', sec[0][1], ' shown at', ' '.join(f'{q[0]:.0f}s' for q in sec), ' opens at', ' '.join(f'{q[2]:.0f}s' for q in ops) or 'never')
+        if sec[0][0] > 25: ERR.append(f'MYSTERY: the object comes in at {sec[0][0]:.0f} s, it must be there in the first 25 s')
+        if len({q[1] for q in sec}) > 1: ERR.append('MYSTERY: use the same object from start to end')
+        if not ops: ERR.append('MYSTERY: the question is never answered: open the object at the end')
+        else:
+            if len(ops) > 1: ERR.append('MYSTERY: the object opens more than once')
+            if ops[0][2] < .7 * D: ERR.append(f'MYSTERY: it opens at {ops[0][2]:.0f} s, that is too early: open it in the last 30% of the video')
+            if not ops[0][4]: ERR.append('MYSTERY: it opens without an answer: write reveal')
+            if my.get('answer') and abs(ops[0][2] - V.A(my['answer'])) > 8: ERR.append('MYSTERY: it opens far away from the moment the voice gives the answer')
+            back = [q for q in sec[1:] if q[2] is None and q[0] > sec[0][0] + 15]; need = 0 if D < 90 else 1 if D < 240 else 2 if D < 600 else 3
+            if len(back) < need: ERR.append(f'MYSTERY: it comes back {len(back)} times in the middle, use {need}, each time with a new hint')
+            h = [q[3] for q in back if q[3]]
+            if len(set(h)) < len(h): ERR.append('MYSTERY: the same hint is used twice')
+            if len(h) < len(back) and any(True for q in sec if q[1] != 'envelope'): WRN.append('MYSTERY: a return without a hint')
+hf = [f for s in V.SPECS for c in s['chars'] if c[0] in ('host', 'girl', 'boy') and len(c) > 5 for f in [c[5].get('face', 'normal')] + [q[1] for q in c[5].get('faces', [])]]
+if not only and tot > 30:
+    first = [c[5] for c in V.SPECS[0]['chars'] if c[0] in ('host', 'girl', 'boy') and len(c) > 5]
+    if not any(e.get('face', 'normal') != 'normal' or any(V.A(q[0]) < 3 for q in e.get('faces', [])) for e in first): WRN.append('HOOK: the host has no strong emotion in the first 3 seconds')
+    if len(set(hf)) < (4 if tot > 150 else 2): WRN.append(f'the host uses only {len(set(hf))} different faces: change the face with the story')
+# --- the host, the charts and the pictures change their place
+import vid_place as PL
+def bucket(x): return 'left' if x < 780 else 'right' if x > 1140 else 'middle'
+def hostplace(s): c = next((c for c in s['chars'] if c[0] == 'host'), None); return 'voice only' if c is None else 'both' if sum(q[0] == 'host' for q in s['chars']) > 1 else bucket(c[1]) + ('' if c[5].get('shot', 'normal') == 'normal' else ' ' + c[5]['shot'])
+def infoplace(s):
+    if s.get('zone'): return bucket(sum(s['zone']) / 2) if any(q[0] in ('info', 'write') for q in s['items']) else None
+    xs = [q[3][0] for q in s['items'] if q[0] == 'info'] or [sum(o[2][0] for o in q[1]) / len(q[1]) for q in s['items'] if q[0] == 'write']; return bucket(sum(xs) / len(xs)) if xs else None
+if not only and len(V.SPECS) > 3:
+    hp = [hostplace(s) for s in V.SPECS]; ip = [(s['p'], infoplace(s)) for s in V.SPECS]; ip = [q for q in ip if q[1]]; imgs = [(s['p'], q[4], bucket(q[5][0])) for s in V.SPECS for q in s['items'] if q[0] == 'img' and not (q[4] == 'duo' and q[5][0] not in (985, 935))]
+    print('HOST PLACES ', '  '.join(f'{k} x{v}' for k, v in collections.Counter(hp).most_common())); print('CHART PLACES', '  '.join(f'{k} x{v}' for k, v in collections.Counter(q[1] for q in ip).most_common()))
+    if imgs: print('PICTURES    ', '  '.join(f'{a} {b}' for _, a, b in imgs))
+    for i in range(2, len(hp)):
+        if hp[i].split()[0] == hp[i - 1].split()[0] == hp[i - 2].split()[0]: ERR.append(f'scene {V.SPECS[i]["p"]}: the host is in the same place ({hp[i].split()[0]}) 3 scenes in a row: use side=\'R\', another x or a voice-only scene')
+    for i in range(2, len(ip)):
+        if ip[i][1] == ip[i - 1][1] == ip[i - 2][1]: ERR.append(f'scene {ip[i][0]}: charts are in the same place ({ip[i][1]}) 3 times in a row: use side=\'R\' or the middle')
+    for i in range(1, len(imgs)):
+        if imgs[i][1:] == imgs[i - 1][1:]: ERR.append(f'scene {imgs[i][0]}: picture has the same style and place ({imgs[i][1]} {imgs[i][2]}) as the one before')
+    if len(imgs) >= 5 and len({q[1] for q in imgs}) < 4: ERR.append('pictures use fewer than 4 styles: mix card duo tv paper round full')
+    if hp.count('voice only') > max(1, .2 * len(hp)): WRN.append(f'{hp.count("voice only")} scenes without the host: at most 20%')
+    if tot > 60:
+        ex = [c[5] for s in V.SPECS for c in s['chars'] if c[0] == 'host']; act = sum(('move' in e) + bool(e.get('enter')) for e in ex)
+        if act < tot / 60: WRN.append(f'the host walks or enters only {act} times: use move or enter about once a minute')
+        if not {'close', 'small'} & {e.get('shot') for e in ex}: WRN.append('the host always has the same size: use shot=\'close\' or shot=\'small\' sometimes')
+    for s in V.SPECS:
+        for q in s['items']:
+            if q[0] == 'img' and q[4] == 'full' and PL.tile(q[1]).width < 1200: WRN.append(f'scene {s["p"]}: full-screen picture {q[1]} is not from the wide set: it is shown in the middle on a soft background')
+# --- two voices
+if V.TURNS and not only:
+    sec = 0
+    for i, s in enumerate(V.SPECS):
+        h = [c for c in s['chars'] if c[0] == 'host']; e = V.SPECS[i + 1]['p'] - 1 if i + 1 < len(V.SPECS) else len(V.PH); sp = {q['who'] for q in V.TURNS if q['first'] <= e and q['last'] >= s['p']}; both = len(h) > 1; sec += (V.SB[i + 1] - V.SB[i]) * both
+        if not both and h and len(sp) > 1: ERR.append(f'scene {s["p"]}: the other voice starts inside this scene but only one host is in the frame: start a new scene at the turn, or use *DUO()')
+        if both and any(q[0] in ('info', 'write', 'img') and not (q[0] == 'img' and q[4] == 'full') for q in s['items']) and all(c[5].get('scale', 1) > 1 for c in h) and sum(abs(a[1] - b[1]) for a in h[:1] for b in h[1:]) < 1100 and min(c[1] for c in h) > 500: WRN.append(f'scene {s["p"]}: two hosts and a chart: is there room?')
+    print(f'TWO VOICES   {len(V.TURNS)} turns   both in the frame {sec / tot:.0%} of the time')
+    if tot > 60 and not .15 <= sec / tot <= .45: WRN.append(f'both hosts are in the frame {sec / tot:.0%} of the time: about 30% is best, only where it fits')
+# --- nobody and no place from the script may be skipped
+import vid_people as VP, vid_bg as VBG
+used = {c[0] for s in V.SPECS for c in s['chars']}; places = {s['bg'].split('@')[0] for s in V.SPECS}; pp, pl = V._ns['PEOPLE_IN_SCRIPT'], V._ns['PLACES_IN_SCRIPT']
+if not only:
+    if not pp and not pl: WRN.append('PEOPLE_IN_SCRIPT and PLACES_IN_SCRIPT are empty: list every person and place of the script there')
+    for who, look in pp.items():
+        if look not in VP.PEOPLE: ERR.append(f'PERSON MISSING: {who} needs the look "{look}": make it with man() or folk()')
+        elif look not in used: ERR.append(f'PERSON SKIPPED: {who} ("{look}") is in the script but in no scene')
+    looks = collections.Counter(pp.values()); [ERR.append(f'{v} people share the same look "{k}": give each one a different look') for k, v in looks.items() if v > 1]
+    for where, bg in pl.items():
+        if bg.split('@')[0] not in places: ERR.append(f'PLACE SKIPPED: {where} (background "{bg}") is in the script but in no scene')
+    import vid_flags as VFL
+    fl = {k for s in V.SPECS for k in VFL.used(s['items'])}
+    for who, f in V._ns['FLAGS_IN_SCRIPT'].items():
+        try: ok = VFL.key(f) in fl
+        except ValueError as e: ERR.append(f'FLAG MISSING: {who}: {e}'); continue
+        q = VFL.key(f)
+        if isinstance(q, str) and q in VFL.PARTY and q not in VFL.VS.SYM: ERR.append(f'SYMBOL MISSING: {who} ("{f}"): look its latest election symbol up on the web and draw it with newsym()')
+        if not ok: ERR.append(f'FLAG SKIPPED: {who} ("{f}") is in the script but in no scene')
+
+    def words(o):
+        if isinstance(o, str): yield o.split(':')[0]
+        elif isinstance(o, (dict, list, tuple)):
+            for v in (o.values() if isinstance(o, dict) else o): yield from words(v)
+    seen = {w for s in V.SPECS for w in words(s['items'])} | {w for s in V.SPECS for c in s['chars'] for w in words(c)} | places | {str(VP.PEOPLE[k].get('prop')) for k in used if k in VP.PEOPLE}
+    for what, o in V._ns['OBJECTS_IN_SCRIPT'].items():
+        if o not in seen: ERR.append(f'OBJECT SKIPPED: {what} ("{o}") is in the script but in no scene: use the icon, make it with newicon(), or put it in a hand')
+    sig = collections.defaultdict(set)
+    for k in used | set(pp.values()):
+        if k in VP.PEOPLE and not (k in VP.ALIAS and VP.PEOPLE[k]['dress'] and k not in used): L = VP.PEOPLE[k]; sig[tuple(str(L.get(x)) for x in ('style', 'dress', 'c1', 'stache', 'beard', 'glasses', 'hair'))].add(k)
+    for v in sig.values():
+        if len(v) > 1: ERR.append(f'these people look the same: {", ".join(sorted(v))}')
+dr = [(s['p'], c[5].get('dress', 'normal')) for s in V.SPECS for c in s['chars'] if c[0] == 'host' and len(c) > 5]; print('OPENING DRESS', {'old': 'A old', 'festival': 'B festival', 'silkblue': 'C silkblue'}.get(dr[0][1], dr[0][1]) if dr else '-'); print('DRESSES', '  '.join(f'{k} x{v}' for k, v in collections.Counter(d for _, d in dr).most_common()), '  changes:', sum(a[1] != b[1] for a, b in zip(dr, dr[1:])))
+if V.HOST.get('dress_max', 15) and sum(a[1] != b[1] for a, b in zip(dr, dr[1:])) > 15: WRN.append('more than 15 dress changes: take some dress=... out of the scenes')
+print('PEOPLE', ', '.join(sorted(used)), '  FRESH BACKGROUNDS', ', '.join(VBG.CUSTOM) or 'none')
+# --- language mix: whole words, numbers do not count
+ta = en = 0
+for s in VC.TEXTS:
+    for w in re.findall(r'[^\s·•/|=+,.:;!?()"\'₹%-]+', s):
+        if re.search('[\u0b80-\u0bff]', w): ta += 1
+        elif re.search('[A-Za-z]', w): en += 1
+r = ta / max(ta + en, 1); print(f'TEXT MIX  Tamil {r:.0%}  English {1 - r:.0%}  ({ta}+{en} words)   target 75 / 25')
+if ta + en > 25 and not .68 <= r <= .85: ERR.append(f'Tamil share is {r:.0%}: must be 68-85%')
+n = sum(mix.values()) or 1; print('SCREEN TIME ', '  '.join(f'{k} {mix[k] / n:.0%}' for k in ('info', 'picture', 'cartoon')), '  target', '50 / 10 / 40' if WITH else '50 / 0 / 50')
+if not only and tot > 60:
+    if WITH and mix['picture'] / n > .12: ERR.append(f'pictures are on screen {mix["picture"] / n:.0%} of the time: target 10%, limit 12%')
+    pics = {q[1] for s in V.SPECS for q in s['items'] if q[0] == 'img'}
+    if len(pics) > 20: ERR.append(f'{len(pics)} pictures: the limit is 20 (2 sets)')
+    ps = [any(q[0] == 'img' for q in s['items']) for s in V.SPECS]; [WRN.append(f'scene {V.SPECS[i]["p"]}: two picture scenes back to back') for i in range(1, len(ps)) if ps[i] and ps[i - 1]]
+    if not .42 <= mix['info'] / n <= .60: ERR.append(f'infographics are on screen {mix["info"] / n:.0%} of the time: target is 50%')
+    kinds = collections.Counter('board writing' if q[0] == 'write' else q[1] for s in V.SPECS for q in s['items'] if q[0] in ('info', 'write')); need = min(12, max(3, int(tot / 40))); print('INFOGRAPHICS', '  '.join(f'{k} x{v}' for k, v in kinds.most_common()))
+    if len(kinds) < need: ERR.append(f'only {len(kinds)} different infographic types: use at least {need}')
+    for k, v in kinds.items():
+        if v > max(3, tot / 100): WRN.append(f'infographic "{k}" is used {v} times: choose a different type for some of them')
+print('BACKGROUNDS ', '  '.join(f'{k} {v / tot:.0%}' for k, v in bgs.most_common()))
+for e in ERR: print('ERROR', e)
+for w in WRN: print('WARN ', w)
+print(f'total errors {len(ERR)}   warnings {len(WRN)}'); sys.exit(1 if ERR else 0)
