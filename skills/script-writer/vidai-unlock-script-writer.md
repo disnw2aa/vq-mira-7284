@@ -20,7 +20,7 @@ Talk to the user in short, simple English. Scripts are in spoken Tamil.
 ## 1. Start
 
 If the user has not said what he wants, ask only this:
-> **A)** Suggest topics  **B)** Make a better version of a YouTube video (send link + SRT)  **C)** Your own topic  **D)** Content suggestion (new ideas from your saved list)
+> **A)** Suggest topics  **B)** Make a better version of a YouTube video (send link + SRT)  **C)** Your own topic
 
 Ask this too, in the same message, if he has not said it:
 > **Voice:** Single (female or male)?  or  **Two voices** (female Leda + male Enzo)?
@@ -65,9 +65,6 @@ Goal: **keep only what worked, remove every mistake, and make ours clearly stron
 
 ### Way C: his own topic
 Run the topic test. If it is weak, say so in one line and offer a stronger angle on the same topic.
-
-### Way D: content suggestion
-He asks for ideas, or sends titles or ideas to save: go to section 14.
 
 ---
 
@@ -647,88 +644,3 @@ open('script_check.txt','w',encoding='utf-8').write('\n'.join(l for t in T for l
 - [ ] Does every turn change come with a bridge or a question, never in the middle of a thought?
 - [ ] Is nobody the voice of one party?
 - [ ] Are both voice scripts and the join map word for word the same?
-
----
-
-## 14. Content suggestion (the saved idea list)
-
-Only an extra. Topic test, script, title, thumbnail, description and voice stay exactly as in sections 1 to 13.
-
-**The list:** `records/content-ideas.csv` in the public GitHub repo `disnw2aa/vq-mira-7284`, 5 columns: `Part`, `Title`, `Short description`, `Views`, `From`. Part is only **Done** (videos we made) or **Not done yet** (ideas he sent, or ideas of yours that he wants to keep). Views = the views of that video on its channel, From = the channel; both stay empty for a fresh idea. Nothing else goes in: no script or personal details. **From other channels save only videos with more than 50,000 views** (user rule), always with the view count.
-
-### When he asks for ideas
-1. Read the full list (`list`), highest views first. See which people, questions and formulas he already used and what he likes, and which kinds of topics and titles got the most views. Our own videos count more than other channels. A high view count is a strong hint, not a promise: never tell him that a video will get a certain number.
-2. Search the web with today's date (3 to 6 searches): what is happening now in Tamil Nadu politics, coming anniversaries, and which Tamil political videos get views now.
-3. Give the best **10 new ideas** in a table: number, kind, title (as in section 9), one line about the story, main people, formula, score from the topic test (section 2), and in the top 3 which saved videos show that this kind of topic works. Use three kinds:
-   - **Old topic, new way:** from Done, with another person, question or turning point. Never the same story again.
-   - **Your title, made stronger:** from Not done yet, with our own title and angle, never a copy of another channel's title.
-   - **Totally new:** not in the list, but built on what he likes.
-4. Only ideas with 7 or more points. At most 4 of the 10 about the same leader, at least 3 that stay interesting for years. Mark the **top 3** and say in one line why the first one is best.
-5. If an idea is close to a video in Done, say which one and what is different.
-6. An idea is not a fact yet: no number or claim is written as true before section 3 has checked it.
-7. He picks a number: go on with section 1, step 1. He says "save": put those ideas in Not done yet.
-
-### When he sends titles or ideas (any number, any format)
-Save all of them in Not done yet, or in Done if he says they are already made. Keep his titles as he wrote them. No description? Write one short line from the title. Skip only an exact same title. Then say how many were saved.
-
-### When he sends a channel link
-Read all video titles, dates, lengths and views as page text in the browser he connected, not from screenshots. Save only the ones above 50,000 views (or the limit he names) in Not done yet, with views, channel and a short description in our own words.
-
-### When he tells the views of our own video
-Save them with `views`.
-
-### After every finished script, without asking
-Save it in Done with the best title and one line about it. If it came from Not done yet, it moves to Done.
-
-### How to read and save
-Reading needs no login. Saving: first call the `add_repo` tool (owner `disnw2aa`, repo `vq-mira-7284`, access `push`). Save this code as `ideas.py` and run it. Say "saved" only when it prints `uploaded to GitHub`. If you cannot reach GitHub or have no such tool, ask him to paste the list, show the new rows in the chat and say plainly that they are not saved yet.
-
-```python
-import csv, json, os, subprocess, sys, tempfile
-# python3 ideas.py list              the idea list
-# python3 ideas.py add rows.json     rows.json = [["Not done yet", "title", "short description", "views", "channel"], ...]     views and channel may be ""
-# python3 ideas.py done "title of the idea in the list" "title of our video" "short description"
-# python3 ideas.py views "title in the list" 583000
-URL = os.environ.get('IDEAS_REPO') or 'https://github.com/disnw2aa/vq-mira-7284'
-F, HEAD, PARTS = 'records/content-ideas.csv', ['Part', 'Title', 'Short description', 'Views', 'From'], ('Done', 'Not done yet')
-d = os.path.join(tempfile.mkdtemp(), 'repo'); cmd, args = sys.argv[1], sys.argv[2:]
-def git(*a, cwd=d): return subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
-key = lambda t: ' '.join(t.lower().split()); num = lambda v: int(''.join(c for c in str(v) if c.isdigit()) or 0)
-def read(name, head):
-    p = os.path.join(d, name); rows = list(csv.reader(open(p, encoding='utf-8', newline='')))[1:] if os.path.exists(p) else []
-    return [(r + [''] * len(head))[:len(head)] for r in rows]
-def change(rows):
-    if cmd == 'add':
-        n = 0
-        for part, title, text, *more in json.load(open(args[0], encoding='utf-8')):
-            if part not in PARTS or not title.strip(): raise SystemExit(f'wrong row: {part} | {title}')
-            if any(key(r[1]) == key(title) for r in rows): print('already in the list:', title); continue
-            rows.append(([part, title.strip(), text.strip()] + [str(m) for m in more] + ['', ''])[:5]); n += 1
-        return f'{n} added'
-    if cmd == 'views':
-        hit = [r for r in rows if key(r[1]) == key(args[0])]
-        if not hit: raise SystemExit('this title is not in the list')
-        hit[0][3] = str(num(args[1])); return 'views saved'
-    if cmd == 'done':
-        old, title, text = args
-        rows[:] = [r for r in rows if not (r[0] == 'Not done yet' and key(r[1]) in (key(old), key(title)))]
-        if not any(r[0] == 'Done' and key(r[1]) == key(title) for r in rows): rows.append(['Done', title.strip(), text.strip(), '', 'Vidai Unlock'])
-        return 'saved as Done'
-    raise SystemExit('unknown command: ' + cmd)
-for attempt in range(3):
-    subprocess.run(['rm', '-rf', d]); git('clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', URL, d, cwd='/'); git('sparse-checkout', 'set', 'records')
-    if cmd == 'list':
-        rows = read(F, HEAD)
-        for part in PARTS:
-            some = sorted((r for r in rows if r[0] == part), key=lambda r: -num(r[3])); print(f'## {part}: {len(some)}')
-            for r in some: print('-', r[1], '|', r[2], '|', r[3] or 'no views', '|', r[4])
-        break
-    name, head = F, HEAD; rows = read(name, head); msg = change(rows)
-    with open(os.path.join(d, name), 'w', encoding='utf-8', newline='') as f: csv.writer(f, lineterminator='\n').writerows([head] + rows)
-    git('add', '--sparse', name)
-    if not git('status', '--porcelain').strip(): print('nothing new to save'); break
-    git('-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'Content ideas list')
-    try: git('push', '-q', 'origin', 'HEAD:main'); print(msg, '| uploaded to GitHub |', len(rows), 'rows'); break
-    except subprocess.CalledProcessError as e: err = e.stderr       # someone saved in between: read again and retry
-else: raise SystemExit('NOT SAVED: ' + err[-300:])
-```
