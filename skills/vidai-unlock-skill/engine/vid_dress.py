@@ -103,6 +103,11 @@ P.body, P.props = body, props
 
 
 def add(who, name, **kw): P.PEOPLE[f'{who}_{name}'] = {**{a: v for a, v in P.PEOPLE[who].items() if a not in ('sash', 'letter', 'trim')}, 'host': 1, **kw}
+def newdress(name, girl, boy, boy2=None):
+    """a dress that is not here: newdress('police', girl=dict(...), boy=dict(...), boy2=dict(c1=..., sc=...)). boy2 = the boy's other colour when both are together"""
+    global NAMES
+    add('girl', name, **girl); add('boy', name, **boy); NAMES += (name,)
+    if boy2: P.PEOPLE[f'boy_{name}2'] = {**P.PEOPLE[f'boy_{name}'], **boy2}
 _c = dict(dress='blazer', c1='#23232b', c2='#23232b', c3='#5a5a66', sleeve='long', sc='#23232b', shoe='#1a1a1f', tie='#ffffff')
 add('girl', 'old', dress='halfsaree', c1='#7a3f9a', c2='#ff9fb8', c3=GOLD, sc='#7a3f9a', trim=GOLD, jimiki=1, ear=GOLD, bangles=[GOLD]); add('boy', 'old', dress='veshti', c1='#8fc1e6', c2='#fbf8ee', c3='#8a5a30', sc='#8fc1e6', trim='#6f9fc4')
 add('girl', 'court', **_c); add('boy', 'court', **_c)

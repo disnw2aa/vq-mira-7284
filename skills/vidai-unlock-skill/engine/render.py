@@ -24,7 +24,7 @@ import re
 rd = lambda p: open(p, 'rb').read(); md = lambda b: hashlib.md5(b).hexdigest()[:12]; d = 'clips'; os.makedirs(d, exist_ok=True); L = 10 * V.FPS
 NOPIC = {'render.py', 'analyze.py', 'sync.py', 'align.py', 'thumb.py', 'cut_tiles.py', 'sound.py', 'thanks.py', 'thanks_music.py'}      # these never change the picture
 hard = md(rd(os.environ['VID_PHRASES']) + rd(os.environ['VID_AUDIO']) + str((N, V.FPS)).encode())        # new voice or timing = everything new
-soft = md(b''.join(rd(p) for p in sorted(glob.glob(HERE + '/*.py') + glob.glob(HERE + '/*.json') + glob.glob(HERE + '/*.png')) if os.path.basename(p) not in NOPIC) + rd(os.environ['VID_SCENES']) + b''.join(p.encode() + rd(p) for p in sorted(glob.glob(os.path.join(os.environ.get('VID_TILES', '-'), '*.png')))))
+soft = md(b''.join(rd(p) for p in sorted(glob.glob(HERE + '/*.py') + glob.glob(HERE + '/saved/*.py') + glob.glob(HERE + '/*.json') + glob.glob(HERE + '/*.png')) if os.path.basename(p) not in NOPIC) + rd(os.environ['VID_SCENES']) + b''.join(p.encode() + rd(p) for p in sorted(glob.glob(os.path.join(os.environ.get('VID_TILES', '-'), '*.png')))))
 def sig(a, b): return md(re.sub(r' at 0x[0-9a-f]+', '', repr([(round(V.SB[i], 3), sorted((k, repr(v)) for k, v in s.items() if k != '_z')) for i, s in enumerate(V.SPECS) if V.SB[i] < b / V.FPS + .5 and V.SB[i + 1] > a / V.FPS - .5])).encode())
 def meta(j):
     try: return json.load(open(j[2] + '.json')) if os.path.exists(j[2]) else {}

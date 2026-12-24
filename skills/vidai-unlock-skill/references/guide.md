@@ -3,7 +3,7 @@
 Look at `references/backgrounds.jpg`, `references/infographics.jpg` `references/boards.jpg`, `references/hosts.jpg`, `references/dresses.jpg`, `references/dresses_double.jpg`, `references/people.jpg`, `references/actions.jpg` and `references/effects_icons.jpg`, `references/flags.jpg`, `references/party_flags.jpg`, `references/layouts.jpg`, `references/mystery.jpg` before planning the scenes.
 
 ## 1. Set up
-1. Make a fresh folder, for example `work_<topic>/`. Copy this skill's `engine/` folder into it. Never edit engine files for one video: everything for the video goes in `scenes.py`.
+1. Make a fresh folder, for example `work_<topic>/`. Run `python3 tools/github_repo.py get work_<topic>`: it copies this skill's `engine/` folder into it, adds the items saved on GitHub, compares the skill versions and prints the mistakes list. If it says DIFFERENT, ask him which version to use. Go through the CHECK lines. If GitHub cannot be reached, go on with the skill's own files. Never edit engine files for one video: everything for the video goes in `scenes.py`, new people, places and other items go in `engine/saved/` (section 3b).
 2. `pip install --break-system-packages pillow numpy opencv-python-headless fonttools` if one is missing. ffmpeg is needed. Pillow must have raqm (`python3 -c "from PIL import features; print(features.check('raqm'))"` prints True), otherwise Tamil letters break: stop and fix that first.
 3. Save the script as UTF-8 `script.txt`, one paragraph per line, the same words as the audio. Then:
 ```
@@ -83,6 +83,20 @@ def dam(c):
 newbg('dam', dam, outdoor=True, tex='canvas')        # tex: grain canvas halftone brush
 ```
 Kit parts (K.): sky wall ground hills tree bush rocks palm hut heads board building shop window door shelf table bed lamp sea boat car auto pump well dam solar tower bars_cell machine crates. Read `engine/vid_kit.py` for their numbers. Add your own shapes with `c.p c.r c.e c.l c.glow`. A good fresh place has a sky or wall, a ground, 3 or more clear objects that say what the place is, and a calm middle for charts. Render it once and look before using it: remake it if it looks plain. `example/fresh.py` is a working example.
+
+## 3b. Save everything new, by yourself (user rule 2026-12-24)
+Every new person, place, icon, flag, symbol or dress goes in its own small file in the work folder: `engine/saved/<kind>_<name>.py`, kind = person place icon flag symbol dress. The engine loads it by itself, so do not write it in `scenes.py` too.
+```
+# place | dam | a dam between green hills with water
+def dam(c):
+    K.sky(c, 'day', (300, 170)); K.hills(c, 420, '#8fb58a', 2); K.dam(c, 806); K.sea(c, 760, 830); K.ground(c, 830, 'grass')
+newbg('dam', dam, outdoor=True, tex='canvas')
+```
+- First look at the saved items that `get` printed: use one again when it really fits. In one series of videos a person keeps the same look. Do not change an old item for a new video: make another name.
+- A dress: `newdress('name', girl=dict(...), boy=dict(...), boy2=dict(c1=..., sc=...))`.
+- After the stills look good: `add_repo` (disnw2aa/vq-mira-7284, access `push`), then `python3 tools/github_repo.py save work_<topic> "dam, nurse"`. Do not ask him. Say it is saved only when it prints `uploaded to GitHub`. If it cannot upload, tell him in one line and send the video anyway.
+- The repo is public: only these drawing files go up, never his voice, script, video or photos.
+- **Mistakes list:** when he corrects something that could happen again, ask once "Save it in the mistakes list?" and then run `python3 tools/github_repo.py mistake "what went wrong" "what to check next time"`.
 
 ## 4. Story formula
 1. HOOK, first 20 s. **In the first 3 seconds** the host shows one strong emotion (`face='shocked'` or worried, happy, angry) with one big question on screen. Then the **mystery object** (section 4b) with "?" and the line that says the answer comes later. Something moves in the first second.
@@ -216,8 +230,8 @@ newflag('name', None, fn=lambda d: ...)       fresh drawing on 600x400 with d.r(
 - PMK MDMK NTK CPM have colours but no saved symbol yet: `analyze.py` says SYMBOL MISSING.
 - **A party in the script that is not saved: search the web, then make it. Never guess and never leave it out.**
   1. Search "<party> flag colours" and "<party> election symbol Election Commission <year>". Take the **latest**: parties split, and symbols get frozen or changed. Two sources that agree, best is the Election Commission or a big newspaper.
-  2. Make the flag with `newflag()` and the symbol with `newsym()` in `scenes.py`, in the same simple cartoon style (thick dark outline, flat colours). Look at a still before you go on.
-  3. Tell the user which party was new, what you found and the date. Offer to save it in the skill for good (`PARTY` in `engine/vid_flags.py`, `SYM` and `CHECKED` in `engine/vid_symbols.py`).
+  2. Make the flag with `newflag()` and the symbol with `newsym()` in their own files in `engine/saved/` (section 3b), in the same simple cartoon style (thick dark outline, flat colours). Look at a still before you go on.
+  3. Tell the user which party was new, what you found and the date. It is saved on GitHub for the next videos by section 3b.
 - **Saved parties too:** `CHECKED` in `engine/vid_symbols.py` has the date of the last web check. For a video about an election, a party split or a symbol dispute, check again even when it is saved. A story about an old election uses the symbol the party had **then**.
 - The symbols are our own drawings of the thing (a sun, a whistle), never a copy of the party's artwork. Party emblems and leader faces on the cloth are left out (TVK elephants, DMDK hand with torch, Anna on the ADMK flag). Tell the user this when he asks for "exactly the same".
 - **Congress is a name board on a pole, not a flag:** its flag without the emblem looks like the national flag drawn wrong. Never show a plain saffron, white and green cloth for a party.

@@ -13,4 +13,5 @@ vid_mystery.py  the secret object that runs through the video (box envelope phot
 vid_symbols.py  party election symbols (our own drawings), CHECKED = date of the last web check, newsym() for new ones
 thanks.py       the 10 s thank-you ending, added by render.py; thanks_music.flac = its music (our own, made by thanks_music.py)
 vid_dress.py    dresses of the two hosts, chosen by the place and mood of the scene
+saved/          people, places, icons, flags, symbols and dresses made for earlier videos, one file each, loaded by themselves
 join.py         Double mode: checks, cuts and joins two voices with the join map -> voiceover.wav script.txt phrases.json turns.json

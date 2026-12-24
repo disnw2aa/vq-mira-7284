@@ -11,6 +11,8 @@ Infographics, board writing and acting cartoon people carry the video. Picture c
 
 **Read `references/guide.md` fully before working.** It holds the style, the rule that no person or place is skipped, the scene language, the checks and the render steps. This file adds only the picture work.
 
+**GitHub (user rule 2026-12-24):** a full copy of this skill, its old versions, every new character, place, flag and dress, and the script file are in the public repo `disnw2aa/vq-mira-7284`. All assets also stay inside this skill. Start of every video: `python3 tools/github_repo.py get WORK_FOLDER` (guide section 1). New items are saved there without asking (guide section 3b). Update this skill or the script file only when he says "update", as written in `references/UPDATING.md`.
+
 ## 1. First message (always, nothing else)
 1. **Single or Double?**
    - **Single:** girl or boy? Then upload the voiceover audio and the full script.

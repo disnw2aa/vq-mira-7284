@@ -211,6 +211,8 @@ def DUO(left=360, right=1560, swap=False, near=False, girl=None, boy=None, **ex)
 
 cream, gold, red, dark, green, blue, white, teal, chalk = 'cream', 'gold', 'red', 'dark', 'green', 'blue', 'white', 'teal', 'chalk'
 _ns = dict(HOST=HOST, PEOPLE_IN_SCRIPT=PEOPLE_IN_SCRIPT, PLACES_IN_SCRIPT=PLACES_IN_SCRIPT, FLAGS_IN_SCRIPT=FLAGS_IN_SCRIPT, OBJECTS_IN_SCRIPT=OBJECTS_IN_SCRIPT, newflag=VFL.newflag, newsym=VFL.VS.newsym, symkit=VFL.VS, MYSTERY=MYSTERY, folk=folk, man=man, newbg=newbg, newicon=newicon, K=KIT, math=math, Snd=Snd, SOUND=SOUND, Sc=Sc, HS=HS, DUO=DUO, IMGS=IMGS, cast=cast, cream=cream, gold=gold, red=red, dark=dark, green=green, blue=blue, white=white, teal=teal, chalk='chalk')
+# items made for earlier videos and saved on GitHub: every file has its own names, so they cannot disturb each other or the scenes
+for _g in sorted(__import__('glob').glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'saved', '*.py'))): exec(compile(open(_g, encoding='utf8').read(), _g, 'exec'), {**_ns, 'newdress': VD.newdress})
 _f = os.environ['VID_SCENES']; exec(compile(open(_f, encoding='utf8').read(), _f, 'exec'), _ns)
 if HOST['who'] not in VP.HOSTS + ('duo',): raise ValueError("HOST['who'] must be 'girl', 'boy' or 'duo'")
 if HOST['who'] == 'duo':
