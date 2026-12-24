@@ -654,12 +654,14 @@ open('script_check.txt','w',encoding='utf-8').write('\n'.join(l for t in T for l
 
 Only an extra. Topic test, script, title, thumbnail, description and voice stay exactly as in sections 1 to 13.
 
-**The list:** `records/content-ideas.csv` in the public GitHub repo `disnw2aa/vq-mira-7284`, 3 columns: `Part`, `Title`, `Short description`. Part is only **Done** (videos we made) or **Not done yet** (ideas he sent, or ideas of yours that he wants to keep). Nothing else goes in: no script, views, links or personal details.
+**The list:** `records/content-ideas.csv` in the public GitHub repo `disnw2aa/vq-mira-7284`, 5 columns: `Part`, `Title`, `Short description`, `Views`, `From`. Part is only **Done** (videos we made) or **Not done yet** (ideas he sent, or ideas of yours that he wants to keep). Views = the views of that video on its channel, From = the channel; both stay empty for a fresh idea. Nothing else goes in: no script or personal details.
+
+**The reach file:** `records/reach.csv` in the same repo: every video of the channels we studied and our own videos, with title, date, minutes, views, the day the views were read, and the kind of topic. High and low views are both in it, so you can see what gets reach and what does not.
 
 ### When he asks for ideas
-1. Read the full list (`list`). See which people, questions and formulas he already used and what he likes.
+1. Read the full list (`list`) and the reach file (`reach`). See which people, questions and formulas he already used and what he likes, and which kinds of topics and titles got high views and which got low views. Our own videos count more than other channels. Compare only videos that are older than 7 days with each other. A high view count is a strong hint, not a promise: never tell him that a video will get a certain number.
 2. Search the web with today's date (3 to 6 searches): what is happening now in Tamil Nadu politics, coming anniversaries, and which Tamil political videos get views now.
-3. Give the best **10 new ideas** in a table: number, kind, title (as in section 9), one line about the story, main people, formula, score from the topic test (section 2). Use three kinds:
+3. Give the best **10 new ideas** in a table: number, kind, title (as in section 9), one line about the story, main people, formula, score from the topic test (section 2), and in the top 3 which saved videos show that this kind of topic works. Use three kinds:
    - **Old topic, new way:** from Done, with another person, question or turning point. Never the same story again.
    - **Your title, made stronger:** from Not done yet, with our own title and angle, never a copy of another channel's title.
    - **Totally new:** not in the list, but built on what he likes.
@@ -671,6 +673,12 @@ Only an extra. Topic test, script, title, thumbnail, description and voice stay 
 ### When he sends titles or ideas (any number, any format)
 Save all of them in Not done yet, or in Done if he says they are already made. Keep his titles as he wrote them. No description? Write one short line from the title. Skip only an exact same title. Then say how many were saved.
 
+### When he sends a channel link
+Read all video titles, dates, lengths and views as page text in the browser he connected, not from screenshots. Save all of them in the reach file, and the ones above the view limit he names in Not done yet, with views, channel and a short description in our own words.
+
+### When he tells the views of our own video
+Save them with `views` and in the reach file.
+
 ### After every finished script, without asking
 Save it in Done with the best title and one line about it. If it came from Not done yet, it moves to Done.
 
@@ -678,42 +686,64 @@ Save it in Done with the best title and one line about it. If it came from Not d
 Reading needs no login. Saving: first call the `add_repo` tool (owner `disnw2aa`, repo `vq-mira-7284`, access `push`). Save this code as `ideas.py` and run it. Say "saved" only when it prints `uploaded to GitHub`. If you cannot reach GitHub or have no such tool, ask him to paste the list, show the new rows in the chat and say plainly that they are not saved yet.
 
 ```python
-import csv, json, os, subprocess, sys, tempfile
-# python3 ideas.py list
-# python3 ideas.py add rows.json     rows.json = [["Not done yet", "title", "short description"], ["Done", "title", "short description"]]
+import csv, datetime, json, os, subprocess, sys, tempfile
+# python3 ideas.py list              the idea list          python3 ideas.py reach              the reach file, highest views first
+# python3 ideas.py add rows.json     rows.json = [["Not done yet", "title", "short description", "views", "channel"], ...]     views and channel may be ""
 # python3 ideas.py done "title of the idea in the list" "title of our video" "short description"
+# python3 ideas.py views "title in the list" 583000
+# python3 ideas.py addreach rows.json     rows.json = [["channel", "title", "2026-12-24", "minutes", "views", "kind of topic"], ...]     an old row gets the new views
 URL = os.environ.get('IDEAS_REPO') or 'https://github.com/disnw2aa/vq-mira-7284'
-F, HEAD, PARTS = 'records/content-ideas.csv', ['Part', 'Title', 'Short description'], ('Done', 'Not done yet')
-d = os.path.join(tempfile.mkdtemp(), 'repo')
+F, HEAD, PARTS = 'records/content-ideas.csv', ['Part', 'Title', 'Short description', 'Views', 'From'], ('Done', 'Not done yet')
+G, GHEAD = 'records/reach.csv', ['Channel', 'Title', 'Published', 'Minutes', 'Views', 'Views read on', 'Kind of topic']
+d = os.path.join(tempfile.mkdtemp(), 'repo'); cmd, args = sys.argv[1], sys.argv[2:]
 def git(*a, cwd=d): return subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
-key = lambda t: ' '.join(t.lower().split())
-def change(rows, cmd, args):
+key = lambda t: ' '.join(t.lower().split()); num = lambda v: int(''.join(c for c in str(v) if c.isdigit()) or 0)
+def read(name, head):
+    p = os.path.join(d, name); rows = list(csv.reader(open(p, encoding='utf-8', newline='')))[1:] if os.path.exists(p) else []
+    return [(r + [''] * len(head))[:len(head)] for r in rows]
+def change(rows):
     if cmd == 'add':
         n = 0
-        for part, title, text in json.load(open(args[0], encoding='utf-8')):
+        for part, title, text, *more in json.load(open(args[0], encoding='utf-8')):
             if part not in PARTS or not title.strip(): raise SystemExit(f'wrong row: {part} | {title}')
             if any(key(r[1]) == key(title) for r in rows): print('already in the list:', title); continue
-            rows.append([part, title.strip(), text.strip()]); n += 1
+            rows.append(([part, title.strip(), text.strip()] + [str(m) for m in more] + ['', ''])[:5]); n += 1
         return f'{n} added'
-    old, title, text = args
-    rows[:] = [r for r in rows if not (r[0] == 'Not done yet' and key(r[1]) in (key(old), key(title)))]
-    if not any(r[0] == 'Done' and key(r[1]) == key(title) for r in rows): rows.append(['Done', title.strip(), text.strip()])
-    return 'saved as Done'
+    if cmd == 'views':
+        hit = [r for r in rows if key(r[1]) == key(args[0])]
+        if not hit: raise SystemExit('this title is not in the list')
+        hit[0][3] = str(num(args[1])); return 'views saved'
+    if cmd == 'done':
+        old, title, text = args
+        rows[:] = [r for r in rows if not (r[0] == 'Not done yet' and key(r[1]) in (key(old), key(title)))]
+        if not any(r[0] == 'Done' and key(r[1]) == key(title) for r in rows): rows.append(['Done', title.strip(), text.strip(), '', 'Vidai Unlock'])
+        return 'saved as Done'
+    if cmd == 'addreach':
+        today = datetime.date.today().isoformat(); n = 0
+        for ch, title, day, mins, views, kind in json.load(open(args[0], encoding='utf-8')):
+            new = [ch, title.strip(), day, str(mins), str(num(views)), today, kind]; old = [i for i, r in enumerate(rows) if (key(r[0]), key(r[1])) == (key(ch), key(title))]
+            if old: rows[old[0]] = new
+            else: rows.append(new)
+            n += 1
+        return f'{n} videos saved'
+    raise SystemExit('unknown command: ' + cmd)
 for attempt in range(3):
     subprocess.run(['rm', '-rf', d]); git('clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', URL, d, cwd='/'); git('sparse-checkout', 'set', 'records')
-    p = os.path.join(d, F)
-    rows = list(csv.reader(open(p, encoding='utf-8', newline='')))[1:] if os.path.exists(p) else []
-    if sys.argv[1] == 'list':
+    if cmd == 'list':
+        rows = read(F, HEAD)
         for part in PARTS:
-            some = [r for r in rows if r[0] == part]; print(f'## {part}: {len(some)}')
-            for r in some: print('-', r[1], '|', r[2])
+            some = sorted((r for r in rows if r[0] == part), key=lambda r: -num(r[3])); print(f'## {part}: {len(some)}')
+            for r in some: print('-', r[1], '|', r[2], '|', r[3] or 'no views', '|', r[4])
         break
-    msg = change(rows, sys.argv[1], sys.argv[2:])
-    with open(p, 'w', encoding='utf-8', newline='') as f: csv.writer(f, lineterminator='\n').writerows([HEAD] + rows)
-    git('add', '--sparse', F)
+    if cmd == 'reach':
+        for r in sorted(read(G, GHEAD), key=lambda r: -num(r[4])): print(r[4], '|', r[6], '|', r[1], '|', r[2], '|', r[3], 'min |', r[0])
+        break
+    name, head = (G, GHEAD) if cmd == 'addreach' else (F, HEAD); rows = read(name, head); msg = change(rows)
+    with open(os.path.join(d, name), 'w', encoding='utf-8', newline='') as f: csv.writer(f, lineterminator='\n').writerows([head] + rows)
+    git('add', '--sparse', name)
     if not git('status', '--porcelain').strip(): print('nothing new to save'); break
-    git('-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'Content ideas list')
-    try: git('push', '-q', 'origin', 'HEAD:main'); print(msg, '| uploaded to GitHub |', len(rows), 'in the list'); break
+    git('-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'Content ideas and reach')
+    try: git('push', '-q', 'origin', 'HEAD:main'); print(msg, '| uploaded to GitHub |', len(rows), 'rows'); break
     except subprocess.CalledProcessError as e: err = e.stderr       # someone saved in between: read again and retry
 else: raise SystemExit('NOT SAVED: ' + err[-300:])
 ```
