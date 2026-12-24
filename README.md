@@ -6,7 +6,8 @@
   - `references/` - the guide and pictures of everything that is ready to use
 - `skills/script-writer/` - the newest script file
 - `old-versions/video-skill/` and `old-versions/script-writer/` - every old version, and `version-records.csv` with what was added, changed and removed
-- `records/content-ideas.csv` - video ideas: Done / Not done yet
+- `records/content-ideas.csv` - video ideas: Done / Not done yet, with views and channel
+- `records/reach.csv` - titles, dates, lengths and views of studied channels: shows what gets reach and what does not
 - `records/mistakes.csv` - points to check before a new video
 
 Licences: fonts SIL Open Font License, country flags flag-icons (MIT), map outlines DataMeet (CC BY 4.0). The licence files are beside them in `engine/`.
