@@ -20,7 +20,7 @@ Talk to the user in short, simple English. Scripts are in spoken Tamil.
 ## 1. Start
 
 If the user has not said what he wants, ask only this:
-> **A)** Suggest topics  **B)** Make a better version of a YouTube video (send link + SRT)  **C)** Your own topic
+> **A)** Suggest topics  **B)** Make a better version of a YouTube video (send link + SRT)  **C)** Your own topic  **D)** Content suggestion (new ideas from your saved list)
 
 Ask this too, in the same message, if he has not said it:
 > **Voice:** Single (female or male)?  or  **Two voices** (female Leda + male Enzo)?
@@ -65,6 +65,9 @@ Goal: **keep only what worked, remove every mistake, and make ours clearly stron
 
 ### Way C: his own topic
 Run the topic test. If it is weak, say so in one line and offer a stronger angle on the same topic.
+
+### Way D: content suggestion
+He asks for ideas, or sends titles or ideas to save: go to section 14.
 
 ---
 
@@ -644,3 +647,73 @@ open('script_check.txt','w',encoding='utf-8').write('\n'.join(l for t in T for l
 - [ ] Does every turn change come with a bridge or a question, never in the middle of a thought?
 - [ ] Is nobody the voice of one party?
 - [ ] Are both voice scripts and the join map word for word the same?
+
+---
+
+## 14. Content suggestion (the saved idea list)
+
+Only an extra. Topic test, script, title, thumbnail, description and voice stay exactly as in sections 1 to 13.
+
+**The list:** `records/content-ideas.csv` in the public GitHub repo `disnw2aa/vq-mira-7284`, 3 columns: `Part`, `Title`, `Short description`. Part is only **Done** (videos we made) or **Not done yet** (ideas he sent, or ideas of yours that he wants to keep). Nothing else goes in: no script, views, links or personal details.
+
+### When he asks for ideas
+1. Read the full list (`list`). See which people, questions and formulas he already used and what he likes.
+2. Search the web with today's date (3 to 6 searches): what is happening now in Tamil Nadu politics, coming anniversaries, and which Tamil political videos get views now.
+3. Give the best **10 new ideas** in a table: number, kind, title (as in section 9), one line about the story, main people, formula, score from the topic test (section 2). Use three kinds:
+   - **Old topic, new way:** from Done, with another person, question or turning point. Never the same story again.
+   - **Your title, made stronger:** from Not done yet, with our own title and angle, never a copy of another channel's title.
+   - **Totally new:** not in the list, but built on what he likes.
+4. Only ideas with 7 or more points. At most 4 of the 10 about the same leader, at least 3 that stay interesting for years. Mark the **top 3** and say in one line why the first one is best.
+5. If an idea is close to a video in Done, say which one and what is different.
+6. An idea is not a fact yet: no number or claim is written as true before section 3 has checked it.
+7. He picks a number: go on with section 1, step 1. He says "save": put those ideas in Not done yet.
+
+### When he sends titles or ideas (any number, any format)
+Save all of them in Not done yet, or in Done if he says they are already made. Keep his titles as he wrote them. No description? Write one short line from the title. Skip only an exact same title. Then say how many were saved.
+
+### After every finished script, without asking
+Save it in Done with the best title and one line about it. If it came from Not done yet, it moves to Done.
+
+### How to read and save
+Reading needs no login. Saving: first call the `add_repo` tool (owner `disnw2aa`, repo `vq-mira-7284`, access `push`). Save this code as `ideas.py` and run it. Say "saved" only when it prints `uploaded to GitHub`. If you cannot reach GitHub or have no such tool, ask him to paste the list, show the new rows in the chat and say plainly that they are not saved yet.
+
+```python
+import csv, json, os, subprocess, sys, tempfile
+# python3 ideas.py list
+# python3 ideas.py add rows.json     rows.json = [["Not done yet", "title", "short description"], ["Done", "title", "short description"]]
+# python3 ideas.py done "title of the idea in the list" "title of our video" "short description"
+URL = os.environ.get('IDEAS_REPO') or 'https://github.com/disnw2aa/vq-mira-7284'
+F, HEAD, PARTS = 'records/content-ideas.csv', ['Part', 'Title', 'Short description'], ('Done', 'Not done yet')
+d = os.path.join(tempfile.mkdtemp(), 'repo')
+def git(*a, cwd=d): return subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
+key = lambda t: ' '.join(t.lower().split())
+def change(rows, cmd, args):
+    if cmd == 'add':
+        n = 0
+        for part, title, text in json.load(open(args[0], encoding='utf-8')):
+            if part not in PARTS or not title.strip(): raise SystemExit(f'wrong row: {part} | {title}')
+            if any(key(r[1]) == key(title) for r in rows): print('already in the list:', title); continue
+            rows.append([part, title.strip(), text.strip()]); n += 1
+        return f'{n} added'
+    old, title, text = args
+    rows[:] = [r for r in rows if not (r[0] == 'Not done yet' and key(r[1]) in (key(old), key(title)))]
+    if not any(r[0] == 'Done' and key(r[1]) == key(title) for r in rows): rows.append(['Done', title.strip(), text.strip()])
+    return 'saved as Done'
+for attempt in range(3):
+    subprocess.run(['rm', '-rf', d]); git('clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', URL, d, cwd='/'); git('sparse-checkout', 'set', 'records')
+    p = os.path.join(d, F)
+    rows = list(csv.reader(open(p, encoding='utf-8', newline='')))[1:] if os.path.exists(p) else []
+    if sys.argv[1] == 'list':
+        for part in PARTS:
+            some = [r for r in rows if r[0] == part]; print(f'## {part}: {len(some)}')
+            for r in some: print('-', r[1], '|', r[2])
+        break
+    msg = change(rows, sys.argv[1], sys.argv[2:])
+    with open(p, 'w', encoding='utf-8', newline='') as f: csv.writer(f, lineterminator='\n').writerows([HEAD] + rows)
+    git('add', '--sparse', F)
+    if not git('status', '--porcelain').strip(): print('nothing new to save'); break
+    git('-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'Content ideas list')
+    try: git('push', '-q', 'origin', 'HEAD:main'); print(msg, '| uploaded to GitHub |', len(rows), 'in the list'); break
+    except subprocess.CalledProcessError as e: err = e.stderr       # someone saved in between: read again and retry
+else: raise SystemExit('NOT SAVED: ' + err[-300:])
+```
