@@ -97,14 +97,4 @@ Guide sections 9 and 10. In the sample frames show the freshly made people and p
 If he later replaces pictures: cut them again, change only `IMGS`, run analyze, render again.
 
 ## 6. Idea list (only when he sends a channel link, titles or ideas, or asks for topics)
-This has nothing to do with making a video: do not ask the questions of section 1 for it.
-- **The list is only on GitHub:** `records/content-ideas.csv` in `disnw2aa/vq-mira-7284`. Read it from there every time with `python3 tools/ideas.py list`. Never write ideas into this skill or into the script md file.
-- **He sends a YouTube channel link:** open its Videos page in his connected browser, scroll to the end and read titles, views and descriptions as page text (JavaScript or page text, not screenshots: they cut the text). Take the exact view count from each video page.
-  1. Keep only videos with **more than 50,000 views**, or the limit he names.
-  2. Write a short brief of 1 or 2 lines in our own words.
-  3. Save them: `python3 tools/ideas.py add rows.json`, one row = `["Not done yet", "title", "short brief", "view count", "channel name"]`. **The view count is always saved.**
-  4. A title that is already in the list: only bring its views up to date with `python3 tools/ideas.py views "title" 583000`.
-  5. Show him a table with views and titles, and say how many were saved.
-- **He sends titles or ideas:** save them the same way, views only if he gives them.
-- **He asks for topics:** read the list, highest views first, and follow section 14 of the script file (`skills/script-writer/vidai-unlock-script-writer.md` in the same repo).
-- Saving needs `add_repo` (owner disnw2aa, repo vq-mira-7284, access `push`) first. Say "saved" only when it prints `uploaded to GitHub`.
+Read `references/IDEAS.md` and follow it. The list is only on GitHub, and it is separate from the script file. After a full video is delivered, save it in the Done part of the list (last section of that file).
