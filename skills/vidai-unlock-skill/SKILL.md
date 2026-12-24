@@ -1,6 +1,6 @@
 ---
 name: vidai-unlock-skill
-description: Builds the Vidai Unlock channel's Tamil 2D cartoon political explainer video with the girl or boy host, infographics and a few picture cards (10%) from a voiceover and script: plans 1-2 picture sets, gives copy-ready prompts, waits for the sets, renders the MP4.
+description: Builds the Vidai Unlock channel's Tamil 2D cartoon political explainer video with the girl or boy host, infographics and a few picture cards (10%) from a voiceover and script: plans 1-2 picture sets, gives copy-ready prompts, waits for the sets, renders the MP4. Also saves video ideas with view counts when he sends a YouTube channel link or titles.
 ---
 
 # Vidai Unlock: cartoon video with images
@@ -95,3 +95,16 @@ IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full
 ## 5. Check, render, deliver
 Guide sections 9 and 10. In the sample frames show the freshly made people and places. `analyze.py` must show pictures at 12% or less. Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
 If he later replaces pictures: cut them again, change only `IMGS`, run analyze, render again.
+
+## 6. Idea list (only when he sends a channel link, titles or ideas, or asks for topics)
+This has nothing to do with making a video: do not ask the questions of section 1 for it.
+- **The list is only on GitHub:** `records/content-ideas.csv` in `disnw2aa/vq-mira-7284`. Read it from there every time with `python3 tools/ideas.py list`. Never write ideas into this skill or into the script md file.
+- **He sends a YouTube channel link:** open its Videos page in his connected browser, scroll to the end and read titles, views and descriptions as page text (JavaScript or page text, not screenshots: they cut the text). Take the exact view count from each video page.
+  1. Keep only videos with **more than 50,000 views**, or the limit he names.
+  2. Write a short brief of 1 or 2 lines in our own words.
+  3. Save them: `python3 tools/ideas.py add rows.json`, one row = `["Not done yet", "title", "short brief", "view count", "channel name"]`. **The view count is always saved.**
+  4. A title that is already in the list: only bring its views up to date with `python3 tools/ideas.py views "title" 583000`.
+  5. Show him a table with views and titles, and say how many were saved.
+- **He sends titles or ideas:** save them the same way, views only if he gives them.
+- **He asks for topics:** read the list, highest views first, and follow section 14 of the script file (`skills/script-writer/vidai-unlock-script-writer.md` in the same repo).
+- Saving needs `add_repo` (owner disnw2aa, repo vq-mira-7284, access `push`) first. Say "saved" only when it prints `uploaded to GitHub`.
