@@ -1,10 +1,12 @@
 """Dresses of the two hosts. The host's dress follows the place and the mood of the scene by itself (AT). Face, hair, flower and eyes never change.
-scenes.py:  HOST['dress'] = 'auto' (default, 10 to 15 changes in 12 minutes, HOST['dress_max'] = 15) | 'normal' (never change) | one name          HS(..., dress='court') for one scene          HOST['dress_at']['fortgate'] = 'old' for a fresh background"""
+Every PART of the story has its own dress for the whole part (user rule 2026-12-26: the blue normal dress never fills the video).
+scenes.py:  HOST['dress_parts'] = {27: 'old', 93: 'leaf', 118: 'village'}   first phrase of the part: dress. Left out = the engine makes the parts itself     HOST['dress'] = 'auto' (default, at most HOST['dress_max'] = 15 changes) | 'normal' (never change) | one name          HS(..., dress='court') for one scene          HOST['dress_at']['fortgate'] = 'old' for a fresh background"""
 import os, hashlib
 import vid_people as P
 from vid_people import INK, mul
 GOLD = '#e8b53a'
-NAMES = ('normal', 'old', 'court', 'news', 'village', 'festival', 'rain', 'night', 'lab', 'sport', 'raindark', 'silkblue')
+NAMES = ('normal', 'old', 'court', 'news', 'village', 'festival', 'rain', 'night', 'lab', 'sport', 'raindark', 'silkblue', 'sunny', 'leaf', 'rose', 'quiet')
+EVERYDAY = ('leaf', 'rose', 'sunny', 'normal')      # neutral parts take turns with these
 AT = {**dict.fromkeys(('castle', 'palace'), 'old'), **dict.fromkeys(('court', 'courtroom'), 'court'), **dict.fromkeys(('news', 'counting', 'assembly', 'office', 'bank'), 'news'),
       **dict.fromkeys(('village', 'villagehall', 'teahills', 'forest', 'market'), 'village'), **dict.fromkeys(('festival', 'temple', 'jewel'), 'festival'),
       **dict.fromkeys(('rain', 'waterfall'), 'rain'), **dict.fromkeys(('night', 'space'), 'night'), 'lab': 'lab', 'stadium': 'sport'}
@@ -40,8 +42,41 @@ def opening(host, soft):
     return OPENING[k % 3]
 
 
+def sad(h): return bool({'sad', 'crying'} & {f for q in h[4] for f in [q[5].get('face', 'normal')] + [v[1] for v in q[5].get('faces', [])]})
+
+
+def parts(host, specs, H, want, hand, top, sb):
+    """one dress for each part of the story. H = [wanted dress, by hand?, start, end, characters]"""
+    n = len(H); own = {q: d for q, d in (host.get('dress_parts') or {}).items()}; first = next((i for i in range(n) if not hand[i]), n); cur = list(want)
+    if first >= n: return cur
+    for d in own.values():
+        if d not in NAMES: raise ValueError(f'dress_parts: {d!r} does not exist: use {" ".join(NAMES)}')
+    if own:      # the parts written in scenes.py
+        P0 = [next(s['p'] for s in specs if any(c is h[4][0] for c in s['chars'])) for h in H]; ds = sorted(own.items())
+        for i in range(first, n): cur[i] = cur[i] if hand[i] else next((v for q, v in reversed(ds) if q <= P0[i]), ds[0][1])
+    else:      # about 75 s each: the dress that fits its places best, else an everyday dress in turn
+        t0, t1 = H[first][2], H[-1][3]; k = max(1, round((t1 - t0) / 75)); cut = [first] + sorted({min(range(first, n), key=lambda i: abs(H[i][2] - (t0 + (t1 - t0) * q / k))) for q in range(1, k)} - {first}) + [n]; used = {}; last = cur[first - 1] if first else None; e = 0
+        for a, b in zip(cut, cut[1:]):
+            if a >= b: continue
+            T = lambda d: sum(H[i][3] - H[i][2] for i in range(a, b) if want[i] == d); low = sum(H[i][3] - H[i][2] for i in range(a, b) if sad(H[i])) > .4 * (H[b - 1][3] - H[a][2])
+            c = sorted((d for d in set(want[a:b]) if d in ('old', 'news', 'village', 'festival', 'court', 'lab') and T(d) >= 9 and d != last and used.get(d, 0) < 2), key=lambda d: -(T(d) * POWER.get(d, 3) / (1 + 2 * used.get(d, 0))))
+            c = [d for d in c if not (d == 'festival' and any(sad(H[i]) for i in range(a, b)))]
+            if low: d = 'quiet' if last != 'quiet' else 'normal'
+            elif c: d = c[0]
+            else:
+                while EVERYDAY[e % 4] == last: e += 1
+                d = EVERYDAY[e % 4]; e += 1
+            used[d] = used.get(d, 0) + 1; last = d
+            for i in range(a, b): cur[i] = cur[i] if hand[i] else d
+    ch = lambda q: sum(a != b for a, b in zip(q, q[1:])); ev = [i for i in range(first, n) if not hand[i] and want[i] != cur[i] and (want[i] != 'normal' if not top else want[i] in ('court', 'rain', 'raindark', 'lab', 'sport'))]
+    for i in sorted(ev, key=lambda i: -POWER.get(want[i], 3)):      # one scene in court, in the rain, in the stadium: its own dress, while there is room
+        new = cur[:i] + [want[i]] + cur[i + 1:]
+        if not top or ch(new) <= top: cur = new
+    return cur
+
+
 def plan(host, specs, sb):
-    """the dress of every scene. Only the strongest moments change it: about one change a minute, at most HOST['dress_max'] (15). 0 = every fitting scene. dress='court' in HS always stays"""
+    """the dress of every scene. HS(..., dress='court') always stays"""
     H = []      # scenes with a host: wanted dress, written by hand?, start, end, the characters
     for i, s in enumerate(specs):
         c = [q for q in s['chars'] if q[0] == 'host' and len(q) > 5]
@@ -51,22 +86,8 @@ def plan(host, specs, sb):
         for h in H:
             if h[2] >= 20 or h[1] or h is H[-1]: break
             h[0], h[1] = d0, True
-    want = [h[0] for h in H]; hand = [h[1] for h in H]; n = len(H); top = host.get('dress_max', 15)
-    if top and host.get('dress', 'auto') == 'auto':
-        room = max(2, min(top, round((sb[-1] - sb[0]) / 60 * 1.15))); cur = [w if k else 'normal' for w, k in zip(want, hand)]; ch = lambda q: sum(a != b for a, b in zip(q, q[1:])); seg = []; i = 0
-        while i < n:
-            if want[i] == 'normal' or hand[i]: i += 1; continue
-            j = i
-            while j + 1 < n and not hand[j + 1] and (want[j + 1] == want[i] or want[j + 1] == 'normal' and j + 2 < n and want[j + 2] == want[i] and not hand[j + 2] and H[j + 1][3] - H[j + 1][2] < 12): j += 1
-            seg.append((i, j)); i = j + 1
-        done = []
-        while seg:
-            def worth(q): i, j = q; m = H[i][2]; return POWER.get(want[i], 3) + min(H[j][3] - m, 14) / 10 - 1.3 * sum(want[a] == want[i] for a, _ in done) - (1.2 if any(abs(H[a][2] - m) < 40 for a, _ in done) else 0)
-            for q in sorted(seg, key=worth, reverse=True):
-                new = cur[:q[0]] + [want[q[0]]] * (q[1] - q[0] + 1) + cur[q[1] + 1:]
-                if ch(new) <= room: cur = new; done.append(q); seg.remove(q); break
-            else: break
-        want = cur
+    top = host.get('dress_max', 15); want = [h[0] for h in H]; hand = [h[1] for h in H[:-1]] + [True] * bool(H); n = len(H)      # the last scene keeps the normal dress; top = host.get('dress_max', 15)
+    if host.get('dress', 'auto') == 'auto' and n: want = parts(host, specs, H, want, hand, top, sb)
     for h, w in zip(H, want):
         for q in h[4]:
             q[5]['dress'] = w
@@ -126,3 +147,7 @@ def add2(d, **kw): P.PEOPLE[f'boy_{d}2'] = {**P.PEOPLE['boy' if d == 'normal' el
 add2('normal', c1='#f07f3a', c3='#fff4dc', sc='#f07f3a', trim='#fff4dc', shoe='#2f6fd0'); add2('court', c1='#59637a', c2='#59637a', sc='#59637a'); add2('village', c2='#b8562f', c3='#ffe0a8')
 add2('festival', c1='#1f9a7a', sc='#1f9a7a'); add2('silkblue', c1='#f2b632', sc='#f2b632', trim='#1f4fa8', shoulder='#1f4fa8', c3='#1f4fa8'); add2('rain', c1='#45ab70', sc='#45ab70', shoe='#ffcf3f'); add2('raindark', c1='#4d6b5c', sc='#4d6b5c')
 add2('lab', c1='#f0904a', c2='#6b4a34'); add2('sport', c1='#f0803c', sc='#f0803c', shoe='#2fa0b8')
+# everyday dresses in other colours, so that a neutral part is not always blue. quiet = for sad parts
+for _d, _g, _b, _b2 in (('sunny', ('#f0b429', '#2f4a80', '#2f6fd0'), ('#f0b429', '#fffdf4'), ('#3f86c8', '#fffdf4')), ('leaf', ('#3f9a5f', '#3a3040', '#fff0c8'), ('#3f9a5f', '#fff4dc'), ('#8a63c0', '#fff4dc')),
+                        ('rose', ('#e0608a', '#2b3a5a', '#ffe6ee'), ('#d8587f', '#fff4f7'), ('#2f8f9a', '#fff4dc')), ('quiet', ('#8b90a6', '#3a4052', '#d5d9e4'), ('#8b90a6', '#e6e8ee'), ('#8a9a8a', '#e9ece6'))):
+    add('girl', _d, c1=_g[0], c2=_g[1], c3=_g[2], sc=_g[0], sash=_g[2]); add('boy', _d, c1=_b[0], c3=_b[1], sc=_b[0], trim=_b[1]); add2(_d, c1=_b2[0], c3=_b2[1], sc=_b2[0], trim=_b2[1])

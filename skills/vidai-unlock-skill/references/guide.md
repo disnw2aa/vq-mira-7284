@@ -1,6 +1,6 @@
 # Shared guide (house style, scene language, checks, render)
 
-Look at `references/backgrounds.jpg`, `references/infographics.jpg` `references/boards.jpg`, `references/hosts.jpg`, `references/dresses.jpg`, `references/dresses_double.jpg`, `references/people.jpg`, `references/actions.jpg` and `references/effects_icons.jpg`, `references/flags.jpg`, `references/party_flags.jpg`, `references/layouts.jpg`, `references/mystery.jpg` before planning the scenes.
+Look at `references/backgrounds.jpg`, `references/infographics.jpg` `references/boards.jpg`, `references/hosts.jpg`, `references/dresses.jpg`, `references/dresses_double.jpg`, `references/dresses_everyday.jpg`, `references/people.jpg`, `references/actions.jpg` and `references/effects_icons.jpg`, `references/flags.jpg`, `references/party_flags.jpg`, `references/layouts.jpg`, `references/mystery.jpg` before planning the scenes.
 
 ## 1. Set up
 1. Make a fresh folder, for example `work_<topic>/`. Run `python3 tools/github_repo.py get work_<topic>`: it copies this skill's `engine/` folder into it, adds the items saved on GitHub, compares the skill versions and prints the mistakes list. If it says DIFFERENT, ask him which version to use. Go through the CHECK lines. If GitHub cannot be reached, go on with the skill's own files. Never edit engine files for one video: everything for the video goes in `scenes.py`, new people, places and other items go in `engine/saved/` (section 3b).
@@ -205,10 +205,16 @@ Ready backgrounds (anything else: draw it with newbg): stage city wall paper cas
 | night | night space, and any place with `@night` that has no dress of its own |
 | lab / sport | lab / stadium |
 | silkblue | only the opening (one of three) and the thank-you ending |
-| normal | everywhere else, always the last scene before the thank-you ending |
+| sunny / leaf / rose | everyday dresses (yellow, green, pink) for neutral parts, in turn with normal (`references/dresses_everyday.jpg`) |
+| quiet | grey, for sad or serious parts |
+| normal | one neutral part at most, and always the last scene before the thank-you ending |
 
 - Go through the scenes after planning and set `HS(..., dress='old')` where the line tells an old story in a neutral place, and `HOST['dress_at']['fortgate'] = 'old'` for a fresh `newbg` place with a clear mood. `HS(..., dress='normal')` keeps the normal dress in one scene.
-- **10 to 15 changes in a 12 minute video, about one a minute.** The engine picks the strongest moments by itself (court, old story, festival, village, rain first) and spreads them over the video; in the other scenes the host wears the normal dress. `HOST['dress_max'] = 0` = a dress in every fitting scene, only when the user asks. A dress written by hand (`dress='old'`) always stays and counts too.
+- **Every part of the story has its own dress, and keeps it for the whole part (user rule 2026-12-26: the blue normal dress filled 86% of the Kolathur video; never again).** After a part the host does not go back to blue, he or she goes on to the next dress.
+  - After planning the scenes write the parts in `scenes.py`: `HOST['dress_parts'] = {27: 'old', 93: 'leaf', 118: 'village', 145: 'rose', 207: 'news', 255: 'sunny', 300: 'festival', 349: 'quiet', 357: 'normal'}` = first phrase of the part : dress. A part is 40 to 100 seconds, 8 to 11 parts in 12 minutes. Choose by the story: old times `old`, village `village`, counting day or news `news`, the answer `festival`, death or loss `quiet`, neutral parts `leaf` `rose` `sunny`. Never the same dress in two parts next to each other.
+  - Left out: the engine cuts parts of about 75 seconds and chooses by itself. Look at the result.
+  - A single scene in court, rain, lab or stadium still gets its own dress while there is room. At most 15 changes (`HOST['dress_max']`; 0 = a dress in every fitting scene, only when the user asks). `HS(..., dress='old')` by hand always stays.
+  - Limits, checked by `analyze.py` (line `DRESS TIME`): normal at most 25% of the video, any other dress at most 35%. An error must be fixed before rendering. Say the dress time in one line when you deliver.
 - **Every video starts in one of three classic Tamil dresses** (he chose them; scenes that start in the first 20 s): `old` = A half saree, shirt + veshti; `festival` = B purple silk saree, silk veshti; `silkblue` = C blue and gold. Girl and boy wear the matching pair here. No other dress in the opening.
   - **Take turns, never the same one twice in a row.** Look for the line `Opening dress:` of his last video (this chat, memory, past chats) and set the next one: A, B, C, A ... with `HOST['dress_first'] = 'festival'`. If you cannot find it, leave `dress_first` out: the engine picks one by the script. `analyze.py` prints it. When you deliver, write `Opening dress: B`.
   - A sad opening (death, accident, loss): always `old`, silk looks too festive. The engine does it when the face is sad or crying; with another face set `dress_first = 'old'` yourself, also when it breaks the turn.
@@ -216,7 +222,7 @@ Ready backgrounds (anything else: draw it with newbg): stage city wall paper cas
 - The dress never changes inside one scene. If the host tells one story over two scenes in the same place, keep the same dress.
 - `HOST['dress'] = 'normal'` = one dress in the whole video, only when the user asks. `analyze.py` prints which dresses are used and how often they change.
 - A place with no fitting dress: make one with `VD.add` style entries in `vid_dress.py`, look at a still, tell the user. No party colour pairs (black with red, maroon with yellow, saffron with green) and nothing with a party symbol.
-- Death, accident or loss: nothing bright. Use normal or `raindark`.
+- Death, accident or loss: nothing bright. Use `quiet` or `raindark`.
 
 ## 6b. Flags and party symbols
 ```

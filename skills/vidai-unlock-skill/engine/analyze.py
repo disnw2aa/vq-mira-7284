@@ -148,6 +148,14 @@ if not only:
     for v in sig.values():
         if len(v) > 1: ERR.append(f'these people look the same: {", ".join(sorted(v))}')
 dr = [(s['p'], c[5].get('dress', 'normal')) for s in V.SPECS for c in s['chars'] if c[0] == 'host' and len(c) > 5]; print('OPENING DRESS', {'old': 'A old', 'festival': 'B festival', 'silkblue': 'C silkblue'}.get(dr[0][1], dr[0][1]) if dr else '-'); print('DRESSES', '  '.join(f'{k} x{v}' for k, v in collections.Counter(d for _, d in dr).most_common()), '  changes:', sum(a[1] != b[1] for a, b in zip(dr, dr[1:])))
+_dt = collections.Counter()
+for a, s in enumerate(V.SPECS):
+    for d in {c[5].get('dress', 'normal') for c in s['chars'] if c[0] == 'host' and len(c) > 5}: _dt[d] += V.SB[a + 1] - V.SB[a]
+_all = sum(_dt.values()) or 1; print('DRESS TIME', '  '.join(f'{k} {v / _all:.0%}' for k, v in _dt.most_common()), '  limits: normal 25%, any dress 35%')
+if V.HOST.get('dress', 'auto') == 'auto' and V.DUR > 180:
+    if _dt['normal'] / _all > .25: ERR.append(f"the blue normal dress fills {_dt['normal'] / _all:.0%} of the video (at most 25%): plan HOST['dress_parts']")
+    for k, v in _dt.items():
+        if k != 'normal' and v / _all > .35: ERR.append(f'dress {k} fills {v / _all:.0%} of the video (at most 35%)')
 if V.HOST.get('dress_max', 15) and sum(a[1] != b[1] for a, b in zip(dr, dr[1:])) > 15: WRN.append('more than 15 dress changes: take some dress=... out of the scenes')
 print('PEOPLE', ', '.join(sorted(used)), '  FRESH BACKGROUNDS', ', '.join(VBG.CUSTOM) or 'none')
 # --- language mix: whole words, numbers do not count
