@@ -95,7 +95,7 @@ IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full
 - Change the picture as soon as the topic changes.
 
 ## 5. Check, render, deliver
-Guide sections 9 and 10. In the sample frames show the freshly made people and places. `analyze.py` must show pictures at 12% or less. **In the same reply as the MP4, always send title, description and thumbnail too, without asking (user rule 2026-12-26): guide section 10.** Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
+Guide sections 9 and 10. In the sample frames show the freshly made people and places. `analyze.py` must show pictures at 12% or less. **In the same reply as the MP4, always send title, description and the thumbnail prompt (text only, no picture) too, without asking (user rule 2026-12-26): guide section 10.** Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
 If he later replaces pictures: cut them again, change only `IMGS`, run analyze, render again.
 
 ## 6. Idea list (only when he sends a channel link, titles or ideas, or asks for topics)

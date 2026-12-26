@@ -342,7 +342,8 @@ Tell the user at the start how many minutes the job should take, and at the end 
 1. **Titles:** 3, best marked. If the script pack of this video already has titles, use the same ones.
 2. **Description** in one copy box, complete: real chapter times (from the first phrase of each part in `phrases.json`, first one 0:00, none for the thank-you ending), sources with links, hashtags. Never leave "[time]" in it. Add "Map: DataMeet, CC BY 4.0" when a map is used. The secret is never told in title, first lines, points or chapter names.
 3. **Tags** and **pinned comment**, each in its own copy box.
-4. **Thumbnail:** make 2 finished pictures, 1280x720, look at both, and send them with SendUserFile: (A) the main people from his own picture set, face against face or face against mystery, (B) the host with `thumb.py`. The script file (its sections 9 and 10) has the rules for words, colours and order.
+4. **Thumbnail prompt only, never a finished picture:** one copy-ready image prompt in its own copy box in the chat. Follow section 9 of the script file exactly as it is written there; if the script pack of this video already has the prompt, send the same one. Do not change those thumbnail rules.
 If the script file is not in the chat, read it in the repo: `skills/script-writer/vidai-unlock-script-writer.md`.
 
-Thumbnail (B): `python3 engine/thumb.py /mnt/user-data/outputs/thumb.jpg girl shocked up sunburst "தங்கம்" "₹9,800!" "ஏன் இப்படி?"`. Same host as the video, big face with a strong emotion, 2 to 4 Tamil words and one number that is true in the video. Look at it, and make a second version with another face and background so he can choose.
+Only when he asks for a finished picture:
+Thumbnail: `python3 engine/thumb.py /mnt/user-data/outputs/thumb.jpg girl shocked up sunburst "தங்கம்" "₹9,800!" "ஏன் இப்படி?"`. Same host as the video, big face with a strong emotion, 2 to 4 Tamil words and one number that is true in the video. Look at it, and make a second version with another face and background so he can choose.
