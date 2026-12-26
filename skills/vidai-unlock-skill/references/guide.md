@@ -76,6 +76,11 @@ folk('nurse', skin='#b87c52', style='bun', dress='churidar', c1='#ffffff', c2='#
 - woman style: plait two bun lowbun open pony bob towel, front: part side bang. dress: saree farm churidar kurti school coat police blazer gown.
 - both: c1 main cloth, c2 second cloth, c3 border, sc sleeve, sleeve='long', w body width .85-1.3, leg and tor length (child: leg=110, tor=100, head=.94, child=1), old=1, stache beard glasses watch shawl shoulder (towel) jasmine bindi ear jimiki chain bangles, prop: bag pack books pad mic stick pot baby kid_ball, extra=function(p, L, hs).
 - Real people: a simple respectful cartoon with a name tag that suits age, hair and usual clothes, never an exaggerated or mocking face.
+- **How a real person looks: find it yourself, never ask him for a photo.** Do it for every real person before planning the scenes:
+  1. Image search with name + party or job, and web searches for age, hair, moustache, beard, glasses, usual clothes. Try the web page and picture of 2 or 3 good sources (assembly, Election Commission, big newspapers), and his connected browser when there is one.
+  2. Draw from what you really found: hair colour and shape, moustache, glasses, build, clothes. For an old story use the look of that time.
+  3. If the pictures cannot be opened, draw with the facts found in text, keep the rest plain, and go on. Never guess a special feature. Say in one line at delivery what could not be checked. Do not stop the work and do not ask him to send a photo.
+  4. Never download a photo of a real person from the web into the video or the thumbnail: only look at it and draw.
 
 ```
 def dam(c):
@@ -332,5 +337,12 @@ Rules that are built in: none in the first 5 s, at most 3 per minute, 9 s apart,
 Speed: about 0.6 to 1 second of rendering per second of video on 2 cores.
 
 ## 10. Deliver
-Tell the user at the start how many minutes the job should take, and at the end how many it took. Send the MP4. Say: length, the measured mix (infographics / pictures / cartoon, Tamil / English), where the sounds are, and any claim in the script you could not verify. Say that the timing comes from Whisper on his own voice. Then ask one question: does he want title, description, tags and thumbnail now?
-Thumbnail: `python3 engine/thumb.py /mnt/user-data/outputs/thumb.jpg girl shocked up sunburst "தங்கம்" "₹9,800!" "ஏன் இப்படி?"`. Same host as the video, big face with a strong emotion, 2 to 4 Tamil words and one number that is true in the video. Look at it, and make a second version with another face and background so he can choose.
+Tell the user at the start how many minutes the job should take, and at the end how many it took. Send the MP4. Say: length, the measured mix (infographics / pictures / cartoon, Tamil / English), where the sounds are, and any claim in the script you could not verify. Say that the timing comes from Whisper on his own voice. 
+**Always in the same reply, without asking (user rule 2026-12-26):**
+1. **Titles:** 3, best marked. If the script pack of this video already has titles, use the same ones.
+2. **Description** in one copy box, complete: real chapter times (from the first phrase of each part in `phrases.json`, first one 0:00, none for the thank-you ending), sources with links, hashtags. Never leave "[time]" in it. Add "Map: DataMeet, CC BY 4.0" when a map is used. The secret is never told in title, first lines, points or chapter names.
+3. **Tags** and **pinned comment**, each in its own copy box.
+4. **Thumbnail:** make 2 finished pictures, 1280x720, look at both, and send them with SendUserFile: (A) the main people from his own picture set, face against face or face against mystery, (B) the host with `thumb.py`. The script file (its sections 9 and 10) has the rules for words, colours and order.
+If the script file is not in the chat, read it in the repo: `skills/script-writer/vidai-unlock-script-writer.md`.
+
+Thumbnail (B): `python3 engine/thumb.py /mnt/user-data/outputs/thumb.jpg girl shocked up sunburst "தங்கம்" "₹9,800!" "ஏன் இப்படி?"`. Same host as the video, big face with a strong emotion, 2 to 4 Tamil words and one number that is true in the video. Look at it, and make a second version with another face and background so he can choose.

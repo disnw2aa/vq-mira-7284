@@ -78,6 +78,8 @@ PICTURES:
 
 Prompt rules: one clear subject per picture, simple background, no text inside. Real public figures only as a stylised illustration, never a photo-like picture of an event that did not happen. Describe the main person the same way in every set. No pictures of real private people.
 
+**Never ask him for a photo or a fact that the internet can give (user rule 2026-12-26).** For a real public person who must be drawn, look the person up yourself before planning the scenes: guide section 3, "How a real person looks". Ask him only for what only he has: his voices, his picture sets, his choices.
+
 ## 4. When the sets arrive
 1. `python3 engine/cut_tiles.py tiles2 a=setA.png w=wideSet.png b=setB.png n1=single.jpg`. It cuts 10 pictures per set (4 from the wide set) and sharpens them. Names: `a00 a01 a02 a03 a04` = row 1, `a10 a11 a12 a13 a14` = row 2, wide set `w00 w01` and `w10 w11`. If it reports an error, tell the user which set is wrong and what to change.
 2. Look at `tiles_sheet.jpg` and match every picture to its line by what you really see, not by the plan. Red names are small sources that will look soft: say so.
@@ -93,7 +95,7 @@ IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full
 - Change the picture as soon as the topic changes.
 
 ## 5. Check, render, deliver
-Guide sections 9 and 10. In the sample frames show the freshly made people and places. `analyze.py` must show pictures at 12% or less. Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
+Guide sections 9 and 10. In the sample frames show the freshly made people and places. `analyze.py` must show pictures at 12% or less. **In the same reply as the MP4, always send title, description and thumbnail too, without asking (user rule 2026-12-26): guide section 10.** Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
 If he later replaces pictures: cut them again, change only `IMGS`, run analyze, render again.
 
 ## 6. Idea list (only when he sends a channel link, titles or ideas, or asks for topics)
