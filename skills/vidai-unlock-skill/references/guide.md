@@ -115,7 +115,13 @@ newbg('dam', dam, outdoor=True, tex='canvas')
 
 Creativity rules:
 - For every line ask "what would this look like as an object?" before choosing text. Price rise = `thermo` or `coins`; two rivals = `tug` or `scale`; hidden reason = `iceberg`; chain of problems = `domino`; loan trap = `cycle`; investigation = `evidence` on `corkboard`; a journey = `road`; growth = `rocket`.
-- Something new appears every 2 to 3 seconds. Never an empty wall or two small things on a big empty screen.
+- Something new appears every 3 to 5 seconds, one thing at a time. Never an empty wall or two small things on a big empty screen.
+- **Give people time to see it (user rule 2026-12-26: in the Kolathur video half of the finished charts were gone after 2 seconds and he could not read them).** `analyze.py` checks this (`TOO QUICK`, line `SPEED`):
+  - Chart: after its LAST part has appeared it stays 3 seconds or more, 4 seconds with 3 or more rows and for maps. Board: 3.5 to 4 seconds after the pen has finished.
+  - Text: short (1 to 3 words) 2.5 seconds or more, longer 3.5 seconds or more. At most 4 texts and the heading in one scene.
+  - Scene length by what it holds: hook (first 20 s) 4 to 6 s, simple scene 6 to 9 s, sad or strong feeling 8 to 12 s, chart, map or board 10 to 14 s. Mix them; about 65 to 70 scenes in 12 minutes.
+  - Too little time? Start the chart earlier in the voice, let the scene run over the next phrase, or show fewer rows. Never squeeze it.
+- **Longer is not still.** While a chart or board stays, something small happens every 3 to 4 seconds: the engine adds a slow zoom and a light over the finished chart by itself; you add a `mark` ring round the key row when the voice says it, a new face or pose of the host, or a pill. Nothing may cover, cut or shake the text. `analyze.py` warns for `SLOW` and for a scene that is long in one place.
 - Use at least 12 different infographic types in a video of 8 minutes or more, no type more than 3 to 5 times, and never the same type twice in a row.
 - Use at least 14 different backgrounds in a video of 8 minutes or more. Pick the place from the script line. Never the same one twice in a row, `wall` and `paper` at most 10%, any other at most 20%. Add `@morning @evening @night` for a fresh look of an outdoor place.
 - Card colours, palettes and textures change by themselves. Party or brand colours must be right, so always write those colours yourself in the row.
@@ -180,6 +186,7 @@ items:
 ('stamp', 'உண்மை', (x,y), t_in, t_out[, '#1f8a45', 84])         rubber stamp, may lie over a chart corner but never over a number
 ('year', '1967', t_in, t_out)   ('cine', t_in, t_out)   ('confetti', t_in)   ('glow', (x,y), r, t_in, t_out)
 ('fort', 'DMK', (c1,c2), (x,y), t_in, t_out[, crack_at, w, h])  flags: section 6b
+('mark', (x,y), (w,h), t_in, t_out[, colour])                   red ring drawn by hand round the key row or word; make it wider than the row so it never cuts a letter or number
 ('glass', (x,y), t_in, t_out)   ('ring', (x,y), (rx,ry), t_in, t_out)   ('crack', t_in, t_out) only on castle
 ```
 A scene starts in the middle of the pause before its first phrase and ends where the next scene starts. Use `t_out=None` for "until the scene ends".
@@ -205,9 +212,13 @@ Ready backgrounds (anything else: draw it with newbg): stage city wall paper cas
 | night | night space, and any place with `@night` that has no dress of its own |
 | lab / sport | lab / stadium |
 | silkblue | only the opening (one of three) and the thank-you ending |
-| sunny / leaf / rose | everyday dresses (yellow, green, pink) for neutral parts, in turn with normal (`references/dresses_everyday.jpg`) |
-| quiet | grey, for sad or serious parts |
+| sunny | everyday: the normal model in yellow with a blue shawl, boy in a yellow (or, beside the girl, blue) jacket. He chose this himself |
+| leaf | everyday: girl long green frock, boy checked shirt with belt and jeans |
+| rose | everyday: girl pink jacket and jeans, boy striped T-shirt and jeans |
+| quiet | sad or serious parts: girl grey churidar with shawl, boy plain full-sleeve shirt |
 | normal | one neutral part at most, and always the last scene before the thank-you ending |
+
+These four are in `references/dresses_everyday.jpg`. **A new dress is another model (cut, sleeves, lower part), not only another colour (user rule 2026-12-26).** `sunny` is the one exception, so do not put `sunny` and `normal` next to each other.
 
 - Go through the scenes after planning and set `HS(..., dress='old')` where the line tells an old story in a neutral place, and `HOST['dress_at']['fortgate'] = 'old'` for a fresh `newbg` place with a clear mood. `HS(..., dress='normal')` keeps the normal dress in one scene.
 - **Every part of the story has its own dress, and keeps it for the whole part (user rule 2026-12-26: the blue normal dress filled 86% of the Kolathur video; never again).** After a part the host does not go back to blue, he or she goes on to the next dress.
@@ -305,7 +316,7 @@ newflag('name', None, fn=lambda d: ...)       fresh drawing on 600x400 with d.r(
 Map names: district names as in Census 2011 (Madurai, Tiruppur, Viluppuram, Tiruchirappalli, The Nilgiris, Kanniyakumari, Thoothukkudi, ...). Newer districts have no own border: use a pin. Towns ready for pins are in `TOWN` in `vid_info.py`; any other place can be a pair (longitude, latitude), which you look up first. For places in Tamil Nadu open `tn` directly. Keep a map on screen 3 to 4 seconds or more. Put "Map: DataMeet, CC BY 4.0" in the video description when a map is used.
 
 ### Board writing (counts as infographic)
-Handwritten Tamil and drawings that appear stroke by stroke, no hand shown. Use it for 15 to 25% of the video: explaining a calculation, steps, a list, or a "let me explain" moment. Change the board colour every time, never the same colour twice in one video before 5 others were used, and white at most twice.
+**A pen writes every word and draws every picture live (user rule 2026-12-26): no letters that type themselves.** The engine shows the marker, or a chalk on dark boards, moving with the line; only the pen, never a hand. There is one pen, so it does one thing after the other. Use it for 15 to 25% of the video: explaining a calculation, steps, a list, or a "let me explain" moment. Change the board colour every time, never the same colour twice in one video before 5 others were used, and white at most twice.
 Backgrounds: wb-white wb-yellow wb-sky wb-mint wb-pink wb-kraft wb-black wb-navy wb-green wb-maroon wb-purple wb-teal. It also works on `board` and `class` (chalk colours).
 ```
 Sc(12, 'wb-yellow', [HS(250)], [('write', [
@@ -317,14 +328,14 @@ Sc(12, 'wb-yellow', [HS(250)], [('write', [
 ```
 Also: `('line', (x2,y2), (x,y), ...)`, `('circle', (rx,ry), centre, ...)`, `('box', (w,h), centre, ...)`, `('cross', (w,h), centre, ...)`.
 Drawings: house person crowd bulb coin up down heart star tick x question bang sun rain tree car phone book vote crown clock pin factory cup chair mic flag cap bank lock plane temple bus.
-Every op needs its own anchor, so the writing follows the voice. Use 2 or 3 marker colours per board, 1 big drawing or up to 3 smaller ones, and keep the host at x 250. Write inside x 480-1800, y 90-780. No `tag` on a board: write the heading by hand.
+Every op needs its own anchor, so the writing follows the voice. 3 to 5 things on a board, with enough time between two anchors for the pen to finish (about 1 to 2 s each); if they are closer the pen does the next one late. Use 2 or 3 marker colours per board, 1 big drawing or up to 3 smaller ones, and keep the host at x 250. Write inside x 480-1800, y 90-780. No `tag` on a board: write the heading by hand.
 
 ## 8. Sounds
 Sounds are made by the engine, so there is no copyright. `SOUND['mode'] = 'auto'` (few sounds on the biggest moments: stamp, envelope, crack, key numbers), `'manual'` (only your `Snd('ding','T12.3')` lines) or `'off'`. Names: whoosh pop ding stamp paper crack coins tick tada marker rise cheer thud click.
 Rules that are built in: none in the first 5 s, at most 3 per minute, 9 s apart, peak at most 10% of the voice while he speaks and 18% in a pause. The tool measures the result and stops if the voice is not clearly louder. Never raise these limits. `python3 engine/sound.py` prints the plan. No sound on sad lines.
 
 ## 9. Check, then render
-1. `python3 engine/analyze.py 0.5` must print `total errors 0`. It finds overlaps, text off screen, missing letters, tiny text, empty screens, wrong Tamil share, wrong mix, too many pictures, skipped or look-alike people, skipped places, repeated backgrounds and infographics, and a host, chart or picture that stays in the same place. Fix warnings too, unless there is a reason.
+1. `python3 engine/analyze.py 0.5` must print `total errors 0`. It finds overlaps, text off screen, missing letters, tiny text, empty screens, wrong Tamil share, wrong mix, too many pictures, things that leave too quickly or stay too still, skipped or look-alike people, skipped places, repeated backgrounds and infographics, and a host, chart or picture that stays in the same place. Fix warnings too, unless there is a reason.
 2. `python3 engine/render.py sheet` and **look at every sheet**: wrong picture for the line, text hidden behind a character, dull scene, wrong party colour. Remake dull scenes.
 3. Check every number on screen against the script, and 5 headings against `phrases.json`.
 4. If the user chose sample frames: `VID_STILLS=samples python3 engine/vid_main.py still S5+1 S20+1 S41+1`, send 3, and wait.

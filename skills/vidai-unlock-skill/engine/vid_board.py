@@ -1,4 +1,4 @@
-"""Board writing: handwritten Tamil / English and drawings that appear stroke by stroke, no hand. Boards in 12 colours.
+"""Board writing: handwritten Tamil / English and drawings that appear stroke by stroke, written by ONE marker pen (chalk on dark boards), no hand. Boards in 12 colours.
 Background:  'wb-white' 'wb-yellow' 'wb-sky' 'wb-mint' 'wb-pink' 'wb-kraft' 'wb-black' 'wb-navy' 'wb-green' 'wb-maroon' 'wb-purple' 'wb-teal'
 Item:  ('write', [op, op, ...], t_in, t_out)      op = (what, value, (x, y), start_anchor[, colour, size, seconds])
   what = 'text' handwriting (value = text, \\n for lines)   'num' outlined big number   'draw' a drawing name (size = width in px)
@@ -6,6 +6,7 @@ Item:  ('write', [op, op, ...], t_in, t_out)      op = (what, value, (x, y), sta
 colour = 'a' 'b' 'c' 'd' (the marker set of that board) or a hex colour"""
 import math, os
 from functools import lru_cache
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from vid_core import *
@@ -116,16 +117,85 @@ def strokes_img(key, w, h, colr, q, th, fill=False):
     return im.resize((im.width // S, im.height // S), Image.LANCZOS)
 
 
+def thin(m):
+    """Zhang-Suen thinning with numpy: a letter becomes its middle line. No extra library needed"""
+    m = np.pad(m.astype(np.uint8), 1)
+    while True:
+        gone = 0
+        for step in (0, 1):
+            P = [np.roll(m, k, (0, 1)) for k in ((1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1))]; n = sum(P); c = sum((P[k] == 0) & (P[(k + 1) % 8] == 1) for k in range(8)); a, b = (P[0] * P[2] * P[4], P[2] * P[4] * P[6]) if step == 0 else (P[0] * P[2] * P[6], P[0] * P[4] * P[6])
+            kill = (m == 1) & (n >= 2) & (n <= 6) & (c == 1) & (a == 0) & (b == 0); gone += int(kill.sum()); m[kill] = 0
+        if not gone: return m[1:-1, 1:-1]
+
+
+def walk(px, start):
+    """one pen path through the middle line of a letter: straight on where lines cross, then back to what is left"""
+    left = set(px); cur = start; left.discard(cur); out = [cur]; d = (0, 1)
+    while left:
+        near = [(y, x) for y in range(cur[0] - 1, cur[0] + 2) for x in range(cur[1] - 1, cur[1] + 2) if (y, x) in left]
+        if near: n = max(near, key=lambda q: ((q[0] - cur[0]) * d[0] + (q[1] - cur[1]) * d[1]) / math.hypot(q[0] - cur[0], q[1] - cur[1]))
+        else: n = min(left, key=lambda q: (q[0] - cur[0]) ** 2 + (q[1] - cur[1]) ** 2)
+        d = (.7 * d[0] + n[0] - cur[0], .7 * d[1] + n[1] - cur[1]) if near else (0, 1); left.discard(n); out.append(n); cur = n
+    return out
+
+
+@lru_cache(200)
+def pen_text(text, px, colr, big):
+    """the picture, the moment (0..1) every pixel is written, and the pen path in picture px"""
+    im, boxes = text_img(text, px, colr, big); al = np.asarray(im.getchannel('A')); K = 2 if px >= 60 else 1; sm = cv2.resize(al, (al.shape[1] // K, al.shape[0] // K), interpolation=cv2.INTER_AREA) > 110; sk = thin(sm); n, lab = cv2.connectedComponents(sk, connectivity=8); C = []
+    for k in range(1, n):
+        ys, xs = np.nonzero(lab == k); pts = list(zip(ys.tolist(), xs.tolist())); S_ = set(pts); ends = [q for q in pts if sum((q[0] + a, q[1] + b) in S_ for a in (-1, 0, 1) for b in (-1, 0, 1)) == 2] or pts; row = next((j for j, b in enumerate(boxes) if ys.mean() * K < b[2]), len(boxes) - 1); C.append((row, xs.min(), walk(pts, min(ends, key=lambda q: q[1] + .6 * q[0]))))
+    path = [q for _, _, w in sorted(C, key=lambda c: c[:2]) for q in w]; T = np.zeros(sm.shape, np.float32); src = np.ones(sm.shape, np.uint8)
+    for i, q in enumerate(path): src[q] = 0; T[q] = i / max(1, len(path) - 1)
+    _, near = cv2.distanceTransformWithLabels(src, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); lut = np.zeros(near.max() + 1, np.float32); lut[near[src == 0]] = T[src == 0]; when = cv2.resize(lut[near], (al.shape[1], al.shape[0]), interpolation=cv2.INTER_NEAREST); return im, when, [(x * K, y * K) for y, x in path]
+
+
+def written(im, when, path, p):
+    """what is already written: a round brush along the pen path, only inside the letters"""
+    al = np.asarray(im.getchannel('A')); m = np.zeros(al.shape, np.uint8); q = path[:max(1, int(p * (len(path) - 1)) + 1)]; r = pen_width(al.shape, al.tobytes()); run = [q[0]]
+    for a, b in zip(q, q[1:] + [None]):
+        if b is not None and abs(a[0] - b[0]) < 7 and abs(a[1] - b[1]) < 7: run.append(b); continue
+        cv2.polylines(m, [np.int32(run)], False, 255, r, cv2.LINE_AA); cv2.circle(m, run[0], r // 2, 255, -1); cv2.circle(m, run[-1], r // 2, 255, -1); run = [b]
+    o = im.copy(); o.putalpha(Image.fromarray(np.where((when <= p + .05), np.minimum(al, m), 0).astype(np.uint8))); return o
+
+
+@lru_cache(200)
+def pen_width(shape, raw): a = np.frombuffer(raw, np.uint8).reshape(shape); return int(2 * cv2.distanceTransform((a > 90).astype(np.uint8), cv2.DIST_L2, 5).max() + 8)
+
+
+@lru_cache(64)
+def pen_img(colr, chalk):
+    """marker (chalk on dark boards): the tip is at (30, 30) of the picture"""
+    n = 330; im = Image.new('RGBA', (n * S, n * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); u = math.radians(50); ux, uy = math.cos(u), math.sin(u); P = lambda a, b: ((30 + a * ux - b * uy) * S, (30 + a * uy + b * ux) * S); q = lambda pts, f, w=5: (d.polygon([P(*z) for z in pts], fill=f), d.line([P(*z) for z in pts + pts[:1]], fill=(28, 20, 20, 255), width=w * S, joint='curve')); c = rgb(colr) + (255,)
+    if chalk: q([(0, -8), (6, -13), (120, -13), (126, -8), (126, 8), (120, 13), (6, 13), (0, 8)], c); d.line([P(12, -5), P(112, -5)], fill=(255, 255, 255, 150), width=4 * S)
+    else:
+        q([(0, -4), (22, -10), (22, 10), (0, 4)], c); q([(22, -15), (46, -21), (46, 21), (22, 15)], (232, 236, 242, 255)); q([(46, -23), (214, -23), (214, 23), (46, 23)], (250, 251, 253, 255)); q([(92, -23), (170, -23), (170, 23), (92, 23)], c); q([(214, -20), (236, -17), (236, 17), (214, 20)], c); d.line([P(54, -12), P(206, -12)], fill=(255, 255, 255, 170), width=5 * S)
+    return im.resize((n, n), Image.LANCZOS)
+
+
+def plan_ops(ops, A):
+    """one pen: a new word or drawing starts when the one before is finished"""
+    out = []; free = -1e9
+    for op in ops:
+        what, val = op[:2]; a = A(op[3])
+        if len(op) > 6: d = op[6]
+        elif what in ('text', 'num'): d = max(.7, min(2.6, .35 + .13 * len(graphemes(val))))
+        else: d = max(.45, min(1.5, .4 + (.9 if what == 'draw' else .3)))
+        s = max(a, free + .16); d = d if s - a < .5 else max(.4, d * .75); out.append((s, d)); free = s + d      # late: write a little faster
+    return out
+
+
 def write(fr, t, it, A, bg):
     import vid_main as V
-    ops, a, b = it[1], A(it[2]), A(it[3]); mk = BOARDS[bg[3:]][2] if bg.startswith('wb-') else BOARDS['green'][2] if bg.split('@')[0] in ('board', 'class') else BOARDS['white'][2]
+    ops, a, b = it[1], A(it[2]), A(it[3]); name = bg[3:] if bg.startswith('wb-') else 'green' if bg.split('@')[0] in ('board', 'class') else 'white'; mk = BOARDS[name][2]
     if t < a or (b is not None and t > b + .3): return
-    fade = 1 if b is None or t < b else max(0, 1 - (t - b) / .3)
-    for op in ops:
-        what, val, (x, y), s0 = op[:4]; s0 = A(s0); c = op[4] if len(op) > 4 and op[4] else 'a'; c = mk['abcd'.index(c)] if c in 'abcd' else c; sz = op[5] if len(op) > 5 and op[5] else (150 if what == 'num' else 72 if what == 'text' else 220)
-        if t < s0: continue
+    fade = 1 if b is None or t < b else max(0, 1 - (t - b) / .3); tips = []
+    for op, (s0, dur) in zip(ops, plan_ops(ops, A)):
+        what, val, (x, y) = op[:3]; c = op[4] if len(op) > 4 and op[4] else 'a'; c = mk['abcd'.index(c)] if c in 'abcd' else c; sz = op[5] if len(op) > 5 and op[5] else (150 if what == 'num' else 72 if what == 'text' else 220); p = clamp((t - s0) / dur)
         if what in ('text', 'num'):
-            im, bx = text_img(val, sz, c, what == 'num'); note(val, sz * .8); dur = op[6] if len(op) > 6 else min(1.6, .25 + .075 * len(graphemes(val))); p = clamp((t - s0) / dur); im = im if p >= 1 else wipe(im, bx, p); box = (x - im.width / 2 + 12, y - im.height / 2 + 12, x + im.width / 2 - 12, y + im.height / 2 - 12); rec_ = 'item'
+            im, when, path = pen_text(val, sz, c, what == 'num'); note(val, sz * .8); X, Y = x - im.width / 2, y - im.height / 2; box = (X + 12, Y + 12, X + im.width - 12, Y + im.height - 12); rec_ = 'item'; at = lambda q, X=X, Y=Y, path=path: (X + path[int(q * (len(path) - 1))][0], Y + path[int(q * (len(path) - 1))][1]); tips.append((s0, s0 + dur, at, c))
+            if t < s0: continue
+            im = im if p >= 1 else written(im, when, path, p)
         else:
             rec_ = None
             if what == 'draw':
@@ -140,8 +210,35 @@ def write(fr, t, it, A, bg):
             elif what == 'box': w, h = val; ox, oy = x - w / 2, y - h / 2; st = (((0, 0), (w, 2), (w - 2, h), (2, h - 2), (0, -4)),)
             elif what == 'cross': w, h = val; ox, oy = x - w / 2, y - h / 2; st = (((0, 0), (w, h)), ((w, 0), (0, h)))
             else: raise ValueError(f'unknown board op {what!r}')
-            n = sum(len(smooth(s, 0)) for s in st); dur = op[6] if len(op) > 6 else min(1.5, .3 + n * .012); q = int(40 * clamp((t - s0) / dur)); im = strokes_img(st, int(w), int(h), c, q, 12 if what == 'draw' else 10, what == 'draw'); p = q / 40; x, y = ox + w / 2, oy + h / 2; box = (ox, oy, ox + w, oy + h)
+            pts = [z for i, s in enumerate(st) for z in smooth(s, i)]; at = lambda q, ox=ox, oy=oy, pts=pts: (ox + pts[min(len(pts) - 1, int(q * len(pts)))][0], oy + pts[min(len(pts) - 1, int(q * len(pts)))][1]); tips.append((s0, s0 + dur, at, c))
+            if t < s0: continue
+            q = int(120 * p) / 3; im = strokes_img(st, int(w), int(h), c, q, 12 if what == 'draw' else 10, what == 'draw'); x, y = ox + w / 2, oy + h / 2; box = (ox, oy, ox + w, oy + h)
         if fade < 1: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * fade)))
         fr.paste(im, (int(x - im.width / 2), int(y - im.height / 2)), im)
         if VC.REC is not None and rec_ and fade == 1 and p > .3: VC.REC.append(box + (rec_,))
     if fade == 1: V.VISIBLE.add('info')
+    pen(fr, t, tips, name in DARK)
+
+
+def ez(u): u = max(0, min(1, u)); return u * u * (3 - 2 * u)
+
+
+def pen(fr, t, tips, chalk):
+    """the one pen: on the line while it writes, in the air to the next word, away after the last one"""
+    tips.sort(key=lambda q: q[0]); OUT, IN = .45, .4; pos = None
+    for i, (s, e, at, c) in enumerate(tips):
+        if s <= t <= e: pos = at((t - s) / (e - s)); k = 0; break
+        if t < s:
+            x1, y1 = at(0); prev = tips[i - 1] if i else None; gap = s - prev[1] if prev else 9
+            if prev and gap <= OUT + IN: x0, y0 = prev[2](1); u = ez((t - prev[1]) / max(gap, .01)); pos = (x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - 26 * math.sin(math.pi * u)); c = c if u > .5 else prev[3]
+            elif t > s - IN: u = 1 - ez((t - s + IN) / IN); pos = (x1 + 620 * u, y1 + 820 * u)
+            elif prev and t < prev[1] + OUT: u = ez((t - prev[1]) / OUT); x0, y0 = prev[2](1); pos = (x0 + 620 * u, y0 + 820 * u); c = prev[3]
+            break
+    else:
+        if tips and t < tips[-1][1] + OUT: u = ez((t - tips[-1][1]) / OUT); x0, y0 = tips[-1][2](1); pos = (x0 + 620 * u, y0 + 820 * u); c = tips[-1][3]
+    if pos:
+        im = pen_img(c, chalk); sh = pen_shadow(c, chalk); x, y = int(pos[0] - 30), int(pos[1] - 30); fr.paste(sh, (x + 12, y + 16), sh); fr.paste(im, (x, y), im)
+
+
+@lru_cache(64)
+def pen_shadow(c, chalk): a = pen_img(c, chalk).getchannel('A').filter(ImageFilter.GaussianBlur(6)).point(lambda v: v * 70 // 255); o = Image.new('RGBA', a.size, (0, 0, 0, 0)); o.putalpha(a); return o

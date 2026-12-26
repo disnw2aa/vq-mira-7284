@@ -42,7 +42,7 @@ for i, s in enumerate(V.SPECS):
     if only and s['p'] not in only: continue
     a, b = V.SB[i], V.SB[i + 1]; ev = sorted({a, b} | {x for x in anchors([s['items'], s['chars'], s['punch']]) if a <= x <= b}); n = s['bg'].split('@')[0]; bgs[n] += b - a
     for x, y in zip(ev, ev[1:]):
-        if y - x > 4: WRN.append(f'scene {s["p"]}: SLOW, nothing new for {y - x:.1f} s from t={x:.1f}')
+        if y - x > 5: WRN.append(f'scene {s["p"]}: SLOW, nothing new for {y - x:.1f} s from t={x:.1f}')
     if not any(c[0] == 'host' for c in s['chars']) and not s['chars'] and not any(q[0] == 'img' for q in s['items']): WRN.append(f'scene {s["p"]}: no host, no people and no picture')
     if i and V.SPECS[i - 1]['bg'].split('@')[0] == n: ERR.append(f'scene {s["p"]}: same background "{n}" twice in a row')
 tot = sum(bgs.values()) or 1
@@ -157,6 +157,22 @@ if V.HOST.get('dress', 'auto') == 'auto' and V.DUR > 180:
     for k, v in _dt.items():
         if k != 'normal' and v / _all > .35: ERR.append(f'dress {k} fills {v / _all:.0%} of the video (at most 35%)')
 if V.HOST.get('dress_max', 15) and sum(a[1] != b[1] for a, b in zip(dr, dr[1:])) > 15: WRN.append('more than 15 dress changes: take some dress=... out of the scenes')
+# --- reading time (user rule 2026-12-26): nothing may go before people can read it
+SMALL = {'count', 'waffle', 'gauge', 'people', 'cal', 'tug', 'range', 'thermo', 'battery', 'donut'}; hold = []; LEN = []
+def quick(p, what, got, need): (ERR if got < .8 * need else WRN).append(f'scene {p}: TOO QUICK, {what} stays {got:.1f} s, needs {need:.1f} s')
+for i, s in enumerate(V.SPECS):
+    a, b = V.SB[i], V.SB[i + 1]; hook = a < 20; end = b > V.DUR - 15; LEN.append(b - a); has = False; nt = 0
+    out = lambda x: b if x is None else min(b, V.A(x))
+    for q in s['items']:
+        if q[0] in ('info', 'write'):
+            has = True; got = out(q[5] if q[0] == 'info' else q[3]) - V.done_at(q); hold.append(got); name = 'board' if q[0] == 'write' else q[1]
+            need = 1.5 if hook else 3.5 if q[0] == 'write' else 3 if q[1] in SMALL or len(q[2].get('at', [])) <= 2 else 4; quick(s['p'], f'{name} after it is complete', got, need) if got < need else None
+        elif q[0] in ('p', 'tag'):
+            t0, t1 = (q[5], q[6]) if q[0] == 'p' else (q[2], q[3]); got = out(t1) - V.A(t0); need = 1.3 if hook or end else 2.5 if len(str(q[1]).split()) <= 3 else 3.5; nt += 1; quick(s['p'], f'text "{q[1]}"', got, need) if got < need else None
+    if b - a < 6 and not hook and not end: (ERR if b - a < 5 else WRN).append(f'scene {s["p"]}: only {b - a:.1f} s long, join it with the next one (at least 6 s)')
+    if b - a > (16 if has else 12): WRN.append(f'scene {s["p"]}: {b - a:.1f} s in one place is long: give it a new picture, face or a mark, or cut it')
+    if nt > 5: WRN.append(f'scene {s["p"]}: {nt} texts, at most 4 and a heading')
+print(f'SPEED  {len(LEN)} scenes, middle length {sorted(LEN)[len(LEN) // 2]:.1f} s   finished charts stay (middle) {sorted(hold)[len(hold) // 2]:.1f} s, shortest {min(hold):.1f} s' if hold else f'SPEED  {len(LEN)} scenes')
 print('PEOPLE', ', '.join(sorted(used)), '  FRESH BACKGROUNDS', ', '.join(VBG.CUSTOM) or 'none')
 # --- language mix: whole words, numbers do not count
 ta = en = 0

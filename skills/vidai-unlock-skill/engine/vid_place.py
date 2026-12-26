@@ -85,7 +85,7 @@ def picture(fr, t, name, a, b, style, pos):
 
 
 # ---------------------------------------------------------------- the other side of the screen
-POS = {'p': 2, 'ic': 2, 'bd': 3, 'info': 3, 'env': 1, 'fort': 3, 'flag': 2, 'flagup': 2, 'flagpair': 2, 'flagrow': 2, 'glass': 1, 'glow': 1, 'spark': 1, 'mystery': 2}
+POS = {'mark': 1, 'p': 2, 'ic': 2, 'bd': 3, 'info': 3, 'env': 1, 'fort': 3, 'flag': 2, 'flagup': 2, 'flagpair': 2, 'flagrow': 2, 'glass': 1, 'glow': 1, 'spark': 1, 'mystery': 2}
 STICK = {'stamp': 2, 'ring': 1, 'flagpin': 2}      # these lie on a chart: they keep their distance to the chart
 
 

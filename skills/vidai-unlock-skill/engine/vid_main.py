@@ -96,7 +96,7 @@ def item(fr, t, it):
     elif k == 'info':
         _, kind, P, pos, a, b = it[:6]; a = A(a)
         if t < a or (b is not None and t > A(b) + .25): return
-        im = info_img(kind, P, a, t, A); q = it[6] if len(it) > 6 else 1.0
+        im = info_img(kind, P, a, t, A); q = it[6] if len(it) > 6 else 1.0; im = shine(im, t - done_at(it) - .9)
         if q != 1.0: im = im.resize((int(im.width * q), int(im.height * q)), Image.BILINEAR)
         if im.width > zw:
             if zw / im.width < .72: VC.WARN.add(f'INFO {kind} shrinks to {zw / im.width:.0%} beside the picture: use a smaller w or remove the picture')
@@ -121,8 +121,32 @@ def item(fr, t, it):
             n = int(kk); L = q[:n + 1]
             if n < 7: f = kk - n; L.append((q[n][0] + (q[n + 1][0] - q[n][0]) * f, q[n][1] + (q[n + 1][1] - q[n][1]) * f))
             d = ImageDraw.Draw(fr); d.line(L, fill=(255, 220, 120), width=18, joint='curve'); d.line(L, fill=(18, 9, 31), width=9, joint='curve')
+    elif k == 'mark':      # ('mark', (x, y), (w, h), t_in, t_out[, colour]): a red marker ring drawn by hand around the row or number the voice speaks about
+        _, (x, y), (w, h), a, b = it[:5]; u = clamp((t - A(a)) / .55); al = 1 if b is None else 1 - clamp((t - A(b)) / .3)
+        if t >= A(a) and al > 0: im = VB.strokes_img((tuple((w / 2 + w / 2 * math.cos(math.radians(-110 + 385 * j / 40)) + j * .12, h / 2 + h / 2 * math.sin(math.radians(-110 + 385 * j / 40))) for j in range(41)),), int(w), int(h), it[5] if len(it) > 5 else '#d3202f', int(40 * u), 9); im = im if al >= 1 else (lambda o: (o.putalpha(o.getchannel('A').point(lambda v: int(v * al))), o)[1])(im.copy()); fr.paste(im, (int(x - im.width / 2), int(y - im.height / 2)), im)
     elif k == 'write': VB.write(fr, t, it, A, SPECS[CUR]['bg'])
     elif not FX.fx(fr, t, it, A): raise ValueError(f'unknown item {k!r}')
+
+
+def done_at(q):
+    """the moment a chart, map or board is complete"""
+    if q[0] == 'write': o = VB.plan_ops(q[1], A); return max(s + d for s, d in o)
+    return max([A(x) for x in q[2].get('at', [])] or [A(q[4])]) + .6
+
+
+def shine(im, u):
+    """a soft light runs over a finished chart every 3.6 s, so it stays alive while people read"""
+    if u < 0 or u % 3.6 > .95: return im
+    v = u % 3.6 / .95; w, h = im.size; x = (np.arange(w) + 0.0)[None, :] - (np.arange(h) * -.45)[:, None]; g = np.exp(-((x - (-.2 + 1.6 * v) * w) / (.07 * w + 18)) ** 2) * 92; a = np.asarray(im); al = (a[:, :, 3] > 200) * g; o = a.copy(); o[:, :, :3] = np.clip(a[:, :, :3] + ((255 - a[:, :, :3].astype(np.float32)) * (al / 255)[:, :, None]), 0, 255); return Image.fromarray(o)
+
+
+def hold_zoom(sp, i, t):
+    """slow camera move to the chart from the moment it is complete until it goes"""
+    if '_h' not in sp:
+        q = [x for x in sp['items'] if x[0] in ('info', 'write')]; sp['_h'] = None
+        if q: x = max(q, key=done_at); a = done_at(x); e = A(x[5] if x[0] == 'info' else x[3]); e = SB[i + 1] if e is None else min(e, SB[i + 1]); sp['_h'] = (a, e, x[3] if x[0] == 'info' else (1130, 430)) if e - a > 1.5 else None
+    if not sp['_h'] or t < sp['_h'][0]: return 0, .5, .5
+    a, e, (x, y) = sp['_h']; return .032 * ez((t - a) / 3.5) * (1 if t < e or e >= SB[i + 1] else 1 - ez((t - e) / .6)), .3 * .5 + .7 * x / W, .3 * .5 + .7 * y / H
 
 
 def draw_char(fr, c, t, feet):
@@ -269,6 +293,8 @@ def draw_scene(i, t):
         if q not in under and q not in top and q not in fu: ZONE = zone_of(sp, q); item(fr, t, q)
     ZONE = None
     for q in top: item(fr, t, q)
+    k, zx, zy = hold_zoom(sp, i, t)
+    if k > .0005: fr = zoom(fr, 1 + k, zx, zy)
     for a in sp['punch']:
         u = t - A(a)
         if 0 < u < 1.1: k = math.sin(min(u / .22, 1) * 1.5708) * (1 - ez((u - .5) / .6)); fr = zoom(fr, 1 + .035 * k, .5, .45) if k > .01 else fr

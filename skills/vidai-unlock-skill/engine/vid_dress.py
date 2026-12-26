@@ -6,7 +6,7 @@ import vid_people as P
 from vid_people import INK, mul
 GOLD = '#e8b53a'
 NAMES = ('normal', 'old', 'court', 'news', 'village', 'festival', 'rain', 'night', 'lab', 'sport', 'raindark', 'silkblue', 'sunny', 'leaf', 'rose', 'quiet')
-EVERYDAY = ('leaf', 'rose', 'sunny', 'normal')      # neutral parts take turns with these
+EVERYDAY = ('leaf', 'sunny', 'rose', 'normal')      # neutral parts take turns with these; sunny and normal are the same model, so never next to each other
 AT = {**dict.fromkeys(('castle', 'palace'), 'old'), **dict.fromkeys(('court', 'courtroom'), 'court'), **dict.fromkeys(('news', 'counting', 'assembly', 'office', 'bank'), 'news'),
       **dict.fromkeys(('village', 'villagehall', 'teahills', 'forest', 'market'), 'village'), **dict.fromkeys(('festival', 'temple', 'jewel'), 'festival'),
       **dict.fromkeys(('rain', 'waterfall'), 'rain'), **dict.fromkeys(('night', 'space'), 'night'), 'lab': 'lab', 'stadium': 'sport'}
@@ -147,7 +147,9 @@ def add2(d, **kw): P.PEOPLE[f'boy_{d}2'] = {**P.PEOPLE['boy' if d == 'normal' el
 add2('normal', c1='#f07f3a', c3='#fff4dc', sc='#f07f3a', trim='#fff4dc', shoe='#2f6fd0'); add2('court', c1='#59637a', c2='#59637a', sc='#59637a'); add2('village', c2='#b8562f', c3='#ffe0a8')
 add2('festival', c1='#1f9a7a', sc='#1f9a7a'); add2('silkblue', c1='#f2b632', sc='#f2b632', trim='#1f4fa8', shoulder='#1f4fa8', c3='#1f4fa8'); add2('rain', c1='#45ab70', sc='#45ab70', shoe='#ffcf3f'); add2('raindark', c1='#4d6b5c', sc='#4d6b5c')
 add2('lab', c1='#f0904a', c2='#6b4a34'); add2('sport', c1='#f0803c', sc='#f0803c', shoe='#2fa0b8')
-# everyday dresses in other colours, so that a neutral part is not always blue. quiet = for sad parts
-for _d, _g, _b, _b2 in (('sunny', ('#f0b429', '#2f4a80', '#2f6fd0'), ('#f0b429', '#fffdf4'), ('#3f86c8', '#fffdf4')), ('leaf', ('#3f9a5f', '#3a3040', '#fff0c8'), ('#3f9a5f', '#fff4dc'), ('#8a63c0', '#fff4dc')),
-                        ('rose', ('#e0608a', '#2b3a5a', '#ffe6ee'), ('#d8587f', '#fff4f7'), ('#2f8f9a', '#fff4dc')), ('quiet', ('#8b90a6', '#3a4052', '#d5d9e4'), ('#8b90a6', '#e6e8ee'), ('#8a9a8a', '#e9ece6'))):
-    add('girl', _d, c1=_g[0], c2=_g[1], c3=_g[2], sc=_g[0], sash=_g[2]); add('boy', _d, c1=_b[0], c3=_b[1], sc=_b[0], trim=_b[1]); add2(_d, c1=_b2[0], c3=_b2[1], sc=_b2[0], trim=_b2[1])
+# everyday dresses: each one is another MODEL, not only another colour (user rule 2026-12-26). sunny = the normal model in yellow (he chose this), leaf = long frock / checked shirt, rose = jacket + jeans / striped tee, quiet = churidar / plain full sleeve shirt (sad parts)
+add('girl', 'sunny', c1='#f0b429', c2='#2f4a80', c3='#2f6fd0', sc='#f0b429', sash='#2f6fd0'); add('boy', 'sunny', c1='#f0b429', c3='#fffdf4', sc='#f0b429', trim='#fffdf4')
+add('girl', 'leaf', dress='gown', c1='#3f9a5f', c2='#fff0c8', c3='#ffe08a', sc='#3f9a5f', trim='#ffe08a'); add('boy', 'leaf', dress='shirt', c1='#dff0d8', c2='#34508a', c3='#3f9a5f', check='#3f9a5f', sc='#dff0d8', trim='#3f9a5f')
+add('girl', 'rose', dress='jacket', c1='#e0608a', c2='#34508a', c3='#fff4f7', sc='#e0608a', trim='#ffd0de', shoe='#ffffff'); add('boy', 'rose', dress='tee', c1='#d8587f', c2='#34508a', c3='#ffffff', stripe='#ffffff', belt=0, sc='#d8587f', trim='#ffffff')
+add('girl', 'quiet', dress='churidar', c1='#8b90a6', c2='#d5d9e4', c3='#b9bfd0', sc='#8b90a6'); add('boy', 'quiet', dress='shirt', c1='#8b90a6', c2='#3a4052', c3='#6b7186', sleeve='long', sc='#8b90a6')
+add2('sunny', c1='#3f86c8', c3='#fffdf4', sc='#3f86c8', trim='#fffdf4'); add2('leaf', c1='#eadcf5', c3='#8a63c0', check='#8a63c0', sc='#eadcf5', trim='#8a63c0'); add2('rose', c1='#2f8f9a', sc='#2f8f9a'); add2('quiet', c1='#8a9a8a', c3='#6a7a6a', sc='#8a9a8a')
