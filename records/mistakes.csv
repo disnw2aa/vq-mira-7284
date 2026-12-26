@@ -4,3 +4,4 @@ Date,Mistake,Check next time
 26-12-2026,Made finished thumbnail pictures instead of a prompt,"Send only the thumbnail prompt as text, by the script file rules; never change those rules"
 26-12-2026,Hosts wore the blue normal dress in 86% of the Kolathur video,Plan HOST dress_parts; the DRESS TIME line must show normal at 25% or less before rendering
 26-12-2026,Screens changed too fast: half of the finished charts were gone after 2 s,analyze.py must show no TOO QUICK line before rendering
+26-12-2026,New everyday dresses were only other colours of the same model,"A new dress needs another cut, sleeves or lower part"
