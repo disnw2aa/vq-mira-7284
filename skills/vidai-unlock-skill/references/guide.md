@@ -47,7 +47,7 @@ python3 engine/join.py join_map.txt --girl leda1.wav leda2.wav --boy enzo.wav   
 6. Never let one host stand for one party, also not with colours or flags beside him.
 7. **Different colours for the two** (he asked for this, so viewers tell them apart at once): both wear the same kind of dress, but after the opening the boy's has another colour (orange jacket, green silk shirt, green raincoat ...; `references/dresses_double.jpg`). The engine does it by itself in Double mode (`add2` in `vid_dress.py`). The opening and the thank-you ending keep the matching pair. A new dress you make needs its own `add2` colour for the boy.
    The dresses follow the scene for both together. The thank-you ending shows both in the blue and gold silk by itself.
-8. The first Double video: make a sample of about 1 minute first, so that he can hear if the two voices fit together.
+8. Double videos are also made in full directly (user rule 2026-12-28). A sample of about 1 minute only if he asks for it.
 
 ## 2. The mix (measured by analyze.py)
 | Screen time | Target |
@@ -331,14 +331,14 @@ Drawings: house person crowd bulb coin up down heart star tick x question bang s
 Every op needs its own anchor, so the writing follows the voice. 3 to 5 things on a board, with enough time between two anchors for the pen to finish (about 1 to 2 s each); if they are closer the pen does the next one late. Use 2 or 3 marker colours per board, 1 big drawing or up to 3 smaller ones, and keep the host at x 250. Write inside x 480-1800, y 90-780. No `tag` on a board: write the heading by hand.
 
 ## 8. Sounds
-Sounds are made by the engine, so there is no copyright. `SOUND['mode'] = 'auto'` (few sounds on the biggest moments: stamp, envelope, crack, key numbers), `'manual'` (only your `Snd('ding','T12.3')` lines) or `'off'`. Names: whoosh pop ding stamp paper crack coins tick tada marker rise cheer thud click.
+Sounds are made by the engine, so there is no copyright. `SOUND['mode'] = 'auto'` (the default, do not ask: few sounds on the biggest moments: stamp, envelope, crack, key numbers), `'manual'` (only your `Snd('ding','T12.3')` lines) or `'off'`. Names: whoosh pop ding stamp paper crack coins tick tada marker rise cheer thud click.
 Rules that are built in: none in the first 5 s, at most 3 per minute, 9 s apart, peak at most 10% of the voice while he speaks and 18% in a pause. The tool measures the result and stops if the voice is not clearly louder. Never raise these limits. `python3 engine/sound.py` prints the plan. No sound on sad lines.
 
 ## 9. Check, then render
 1. `python3 engine/analyze.py 0.5` must print `total errors 0`. It finds overlaps, text off screen, missing letters, tiny text, empty screens, wrong Tamil share, wrong mix, too many pictures, things that leave too quickly or stay too still, skipped or look-alike people, skipped places, repeated backgrounds and infographics, and a host, chart or picture that stays in the same place. Fix warnings too, unless there is a reason.
 2. `python3 engine/render.py sheet` and **look at every sheet**: wrong picture for the line, text hidden behind a character, dull scene, wrong party colour. Remake dull scenes.
 3. Check every number on screen against the script, and 5 headings against `phrases.json`.
-4. If the user chose sample frames: `VID_STILLS=samples python3 engine/vid_main.py still S5+1 S20+1 S41+1`, send 3, and wait.
+4. Default: no sample frames, go straight to the full video. Only if he asked for sample frames himself: `VID_STILLS=samples python3 engine/vid_main.py still S5+1 S20+1 S41+1`, send 3, and wait.
 5. `python3 engine/render.py video /mnt/user-data/outputs/<name>.mp4` with a 300 s timeout. It uses all cores, stops before the limit and says `NOT FINISHED`: run the same command again until it says `DONE`. Finished clips are kept in `clips/` (10 s each).
    **Thank-you ending (every video, by itself):** `render.py video` adds 10 s after the voice ends: both hosts, girl and boy in the classic blue and gold dress, say நன்றி with folded hands, the people join, a golden key opens the lock, petals, "விடை Unlock | Thanks for Watching", with our own music (`thanks_music.flac`, 12 instruments made with code, no samples, no downloads).
    - The user checked and approved it: do not change the picture, words or music unless he asks. Do not build another ending scene with the same thanks in `scenes.py`.

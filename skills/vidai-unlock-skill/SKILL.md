@@ -1,6 +1,6 @@
 ---
 name: vidai-unlock-skill
-description: Builds the Vidai Unlock channel's Tamil 2D cartoon political explainer video with the girl or boy host, infographics and a few picture cards (10%) from a voiceover and script: plans 1-2 picture sets, gives copy-ready prompts, waits for the sets, renders the MP4. Also saves video ideas with view counts when he sends a YouTube channel link or titles.
+description: "Builds the Vidai Unlock channel's Tamil 2D cartoon political explainer video with the girl or boy host, infographics and a few picture cards (10%) from a voiceover and script: plans 1-2 picture sets, gives copy-ready prompts, waits for the sets, renders the MP4. Also saves video ideas with view counts when he sends a YouTube channel link or titles."
 ---
 
 # Vidai Unlock: cartoon video with images
@@ -14,12 +14,14 @@ Infographics, board writing and acting cartoon people carry the video. Picture c
 **GitHub (user rule 2026-12-24):** a full copy of this skill, its old versions, every new character, place, flag and dress, and the script file are in the public repo `disnw2aa/vq-mira-7284`. All assets also stay inside this skill. Start of every video: `python3 tools/github_repo.py get WORK_FOLDER` (guide section 1). New items are saved there without asking (guide section 3b). Update this skill or the script file only when he says "update", as written in `references/UPDATING.md`.
 
 ## 1. First message (always, nothing else)
-1. **Single or Double?**
-   - **Single:** girl or boy? Then upload the voiceover audio and the full script.
-   - **Double:** upload both voices (girl = Leda, boy = Enzo, all pieces in order) and paste the **join map** (the F1 / M1 list from the script writer).
-2. Sample frames first, or direct full video?
-3. Small sounds: few (default) or none?
-4. Optional: channel name for the greeting and ending (default விடை Unlock, spoken "விடை அன்லாக்") and the main person's name.
+**Every question is multiple choice, he taps the answer (user rule 2026-12-28).** Use the AskUserQuestion tool, never a plain typed question. If that tool is missing, show short numbered options so that he can answer with one number. This is for every later choice in the work too (which version, save in the mistakes list, ...). Only files and text that he must send are asked for in words.
+1. **Ask this one question first:** "Who speaks in this video?" with the choices **Single: girl** / **Single: boy** / **Double: girl and boy**.
+2. **After his answer, ask in one or two lines only for what is needed:**
+   - **Single:** the voiceover audio and the full script.
+   - **Double:** both voices (girl = Leda, boy = Enzo, all pieces in order) and the **join map** (the F1 / M1 list from the script writer).
+   - Optional, in the same message: another channel name for the greeting and ending (default விடை Unlock, spoken "விடை அன்லாக்") and the main person's name.
+
+**Fixed defaults, never ask (user rule 2026-12-28):** small sounds = few (`SOUND['mode'] = 'auto'`), and the full video directly, no sample frames sent to him first. Do it another way only when he says so himself. You still look at your own stills and sheets before rendering (guide section 9).
 
 Skip what he already answered. Time the voice with fast Whisper first (Single: `engine/sync.py`, guide section 1. Double: `engine/join.py`, guide section 1b). Then do guide sections 1 to 4b and plan the scenes. Say in one line which question the video carries and where it is answered; if the script does not ask or answer it, suggest 2 or 3 short lines to record (guide 4b) before the picture prompts. Do NOT render yet.
 
@@ -95,7 +97,7 @@ IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full
 - Change the picture as soon as the topic changes.
 
 ## 5. Check, render, deliver
-Guide sections 9 and 10. In the sample frames show the freshly made people and places. `analyze.py` must show pictures at 12% or less. **In the same reply as the MP4, always send title, description and the thumbnail prompt (text only, no picture) too, without asking (user rule 2026-12-26): guide section 10.** Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
+Guide sections 9 and 10. Look at stills of the freshly made people and places yourself; send them only if he asked for sample frames. `analyze.py` must show pictures at 12% or less. **In the same reply as the MP4, always send title, description and the thumbnail prompt (text only, no picture) too, without asking (user rule 2026-12-26): guide section 10.** Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
 If he later replaces pictures: cut them again, change only `IMGS`, run analyze, render again.
 
 ## 6. Idea list (only when he sends a channel link, titles or ideas, or asks for topics)
