@@ -300,6 +300,7 @@ Base: spoken patterns measured in 10 scripts of the similar channel (2,355 sente
   - Leaders: "அவர்கள்" at first mention, then அவர், அவங்க, வந்தாரு, சொன்னாங்க. Never அவன், அவள், வந்தான், சொன்னா.
   - Voters, workers, farmers and people who lost: the same respect.
 - Voice-ready text: no emojis, brackets, %, ₹ or slashes. "35%" is "முப்பத்தஞ்சு சதவீதம்", "DMK" is "டிஎம்கே", "1967" is "ஆயிரத்து தொள்ளாயிரத்து அறுபத்தி ஏழு".
+- **Party names in the spoken script (user rule 2026-12-29):** BJP is always "பிஜேபி", never பாஜக. TVK is always "டிவிகே", never தவெக, because the voice says those two wrongly. The full name தமிழக வெற்றிக் கழகம் is fine. All other parties stay as before in Tamil: டிஎம்கே, ஏடிஎம்கே, தேமுதிக, விசிக, காங்கிரஸ்.
 - Read every line aloud in your head. If you would not say it to a friend, rewrite it.
 
 **Style sample** (style only, check facts again before use):
