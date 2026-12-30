@@ -1,6 +1,6 @@
 ---
 name: vidai-unlock-script-writer
-description: Writes the full pack (topic, Tamil script, title, thumbnail, description, hashtags) for an 11-13 minute Tamil political video on the Vidai Unlock channel. Use for a new topic, or when the user sends any YouTube link or SRT to keep only its positives, remove every mistake, and make an even stronger version.
+description: Writes the full pack (topic, Tamil script, title, thumbnail, description, hashtags) for a 12-15 minute Tamil political video on the Vidai Unlock channel. Use for a new topic, or when the user sends any YouTube link or SRT to keep only its positives, remove every mistake, and make an even stronger version.
 ---
 
 # Vidai Unlock Script Writer
@@ -8,7 +8,7 @@ description: Writes the full pack (topic, Tamil script, title, thumbnail, descri
 Channel: **விடை Unlock | Vidai Unlock** (@VidaiUnlock). Political videos only.
 Tagline: "பூட்டிய கேள்வி... திறக்கும் விடை!"
 Series: Election Unlock, Leaders Unlock, History Unlock, Law Unlock.
-Length: **11 to 13 minutes, target 12.**
+Length: **12 to 15 minutes** (user rule 2026-12-30). Claude decides for each video from how much real story there is, and says the expected minutes with the plan. Never stretch a script with repeated lines.
 Talk to the user in short, simple English. Scripts are in spoken Tamil.
 
 **Outside close to the proven style, inside better.** Title, thumbnail and description follow the proven formula closely (sections 9, 10): they bring the click. The script does not follow it: it must be clearly better, because it makes people stay (sections 6, 7, 8).
@@ -25,7 +25,7 @@ If the user has not said what he wants, ask only this:
 Ask this too, in the same message, if he has not said it:
 > **Voice:** Single (female or male)?  or  **Two voices** (female Leda + male Enzo)?
 
-**Single:** everything works as written in this file. **Two voices:** the same, plus section 13.
+**Single:** everything works as written in this file. **Two voices:** the same, but section 13 has its own sentence layout, speaking styles and voice cuts.
 
 Then always in this order:
 1. Research (section 3)
@@ -124,6 +124,7 @@ Keep it to one phone screen:
 - **Formula** used
 - **Locked question**, **secret** and why it explains the answer
 - **3 hints**
+- **Expected length** (12 to 15 minutes)
 - **Object** for the whole video
 - **Parts**, one line each: who, what problem, what surprise
 - **Emotional moment** and the **3 little-known facts**
@@ -186,17 +187,17 @@ The video skill shows it as one of these objects: **box, envelope, photo, door, 
 
 ## 7. Shape of the script
 
-| Share | At 12 min | What happens |
-|---|---|---|
-| 0-3% | 0:00-0:22 | **Hook** |
-| 3-7% | 0:22-0:50 | **Welcome:** channel name, who this story is about, then the **disclaimer at about 0:40** |
-| 7-18% | 0:50-2:10 | **Part 1:** go back to a year and a place, who wanted what. **Subscribe line at about 1:10**, right after the first small surprise |
-| 18-36% | 2:10-4:20 | **Part 2:** first try, first surprise, hint 1 |
-| 36-54% | 4:20-6:30 | **Part 3:** things get worse, hint 2 |
-| 54-72% | 6:30-8:40 | **Part 4:** lowest point or biggest turn, hint 3 |
-| 72-80% | 8:40-9:35 | **Part 5:** connect to today |
-| 80-90% | 9:35-10:50 | **The answer opens** and what it means |
-| 90-100% | 10:50-12:00 | **Ending** |
+| Share | At 12 min | At 15 min | What happens |
+|---|---|---|---|
+| 0-3% | 0:00-0:22 | 0:00-0:25 | **Hook** |
+| 3-7% | 0:22-0:50 | 0:25-0:55 | **Welcome:** channel name, who this story is about, then the **disclaimer at about 0:40** |
+| 7-18% | 0:50-2:10 | 0:55-2:40 | **Part 1:** go back to a year and a place, who wanted what. **Subscribe line at about 1:10**, right after the first small surprise |
+| 18-36% | 2:10-4:20 | 2:40-5:25 | **Part 2:** first try, first surprise, hint 1 |
+| 36-54% | 4:20-6:30 | 5:25-8:05 | **Part 3:** things get worse, hint 2 |
+| 54-72% | 6:30-8:40 | 8:05-10:50 | **Part 4:** lowest point or biggest turn, hint 3 |
+| 72-80% | 8:40-9:35 | 10:50-12:00 | **Part 5:** connect to today |
+| 80-90% | 9:35-10:50 | 12:00-13:45 | **The answer opens** and what it means |
+| 90-100% | 10:50-12:00 | 13:45-15:00 | **Ending** |
 
 ### Hook (20 to 25 seconds)
 1. The biggest contrast as a question, in the first 5 seconds
@@ -275,11 +276,13 @@ Base: spoken patterns measured in 10 scripts of the similar channel (2,355 sente
 | இரண்டு ஆண்டுகளுக்குப் பிறகு | ரெண்டு வருஷம் கழிச்சு |
 | அவர்களுடைய | அவங்களோட |
 
-### The rhythm
-- Average **5 to 7 words** a sentence. About 1 in 3 is very short (up to 4 words). None over 16.
-- **Long, short, hit:** set the scene in 8 words, turn in 4, hit in 2. Example: "அன்னைக்கு ஊரே அவர் பின்னாடி நின்னுச்சு. ஓட்டு எண்ணினாங்க. தோத்துட்டாரு."
-- Before a big fact, stop with a tiny line: "கொஞ்சம் பொறுங்க." / "இங்க பாருங்க."
-- One sentence per line.
+### The rhythm (single voice)
+The voice stops at every full stop and every new line. Many tiny lines made it sound robotic and jerky, so sentences must flow (user rule 2026-12-30, tested with Leda and he liked it).
+- **Write in paragraphs:** 2 to 4 sentences in one paragraph, about 20 to 50 words, one thought or one moment. One empty line between two paragraphs.
+- **Join the way people talk:** put 2 or 3 small thoughts in one sentence with commas and spoken joins (அதனால, அப்புறம், ஏன்னா, அப்படியே). Average **7 to 9 words** a sentence. Up to 16 is normal, never over 24.
+- **A short line alone in its own paragraph only for the big surprises**, 5 to 9 times in the whole video: "பூஜ்ஜியம்." / "தம்பி." / "பிடிக்கிறது வேற, நம்புறது வேற."
+- Avoid 3 very short sentences (up to 4 words) one after another. Only right at the answer it is fine.
+- Mix long and short: a long sentence sets the scene, a short one turns it.
 
 ### Talk to one person
 - Say "நீங்க", friendly but always respectful, as if to a neighbour at a tea shop. Ask him something about every 45 seconds: "நீங்க இருந்தா என்ன பண்ணுவீங்க?"
@@ -303,31 +306,31 @@ Base: spoken patterns measured in 10 scripts of the similar channel (2,355 sente
 - **Party names in the spoken script (user rule 2026-12-29):** BJP is always "பிஜேபி", never பாஜக. TVK is always "டிவிகே", never தவெக, because the voice says those two wrongly. The full name தமிழக வெற்றிக் கழகம் is fine. All other parties stay as before in Tamil: டிஎம்கே, ஏடிஎம்கே, தேமுதிக, விசிக, காங்கிரஸ்.
 - Read every line aloud in your head. If you would not say it to a friend, rewrite it.
 
-**Style sample** (style only, check facts again before use):
+**Style sample** (single voice, style only, check facts again before use):
 ```
-ஒரு மேடை.
-கையில ஒரு மைக்.
-முன்னாடி ஆயிரக்கணக்கான பேர்.
-அங்க அவர் கேட்ட ஒரே ஒரு கேள்வி, ஒரு பெரிய கட்சிய ரெண்டா உடைச்சது.
-அவர் பதவி கேக்கல.
-பணமும் கேக்கல.
-அப்போ என்ன கேட்டாரு?
-கொஞ்சம் பொறுங்க.
-அந்த வார்த்தை இந்த கவருக்குள்ள இருக்கு.
-கடைசியில திறக்கலாம்.
+ஆறு வருஷம் கழிச்சு முதல் தேர்தல் வந்துச்சு. புது கட்சிகள் பொதுவா என்ன பண்ணுவாங்க? பெரிய கட்சி கூட கூட்டணி போட்டு, நாலஞ்சு சீட்டாவது வாங்கிடுவாங்க.
+
+தேர்தலுக்கு சில வாரம் தான் இருக்கு, புதுசா ஒரு சின்னம் கொடுத்தாங்க.
+
+அது என்ன தெரியுமா? மைக்.
+
+எந்த மைக்க வச்சு கட்சிய வளர்த்தாரோ, அதே மைக் இப்போ ஓட்டு மெஷின்ல சின்னமா வந்து நின்னுச்சு.
 ```
 
 ### Length
-Words needed = **12 x voice speed (words per minute)**.
-- **MY VOICE SPEED: not measured yet.** Until then write **about 1,650 words** (1,550 to 1,750).
-- After the first voice is ready, ask for its length once: speed = words ÷ minutes. Use that from then on and tell him the number to write here.
+Words needed = **minutes wanted x voice speed (words per minute)**.
+- **LEDA'S SPEED: about 121 words per minute** in the flowing style (measured 2026-12-30: 1,349 words = 11:08). It moves between about 117 and 127.
+- So a 12 to 15 minute video needs **about 1,450 to 1,800 words**. When a new voice is ready, measure again and tell him if the number must change here.
 
-| Speed | Words for 12 min | Range for 11-13 min |
-|---|---|---|
-| 110 | 1,320 | 1,210-1,430 |
-| 125 | 1,500 | 1,375-1,625 |
-| 140 | 1,680 | 1,540-1,820 |
-| 155 | 1,860 | 1,705-2,015 |
+| Video | Words at 121 |
+|---|---|
+| 12 min | 1,450 |
+| 13 min | 1,575 |
+| 14 min | 1,700 |
+| 15 min | 1,800 |
+
+Choose: 12 to 13 for one person or one event, 14 to 15 for two leaders or a long history with enough turns.
+For another voice (Enzo, two voices) the speed is not measured yet: count with 116 to 121.
 
 In the beat sheet, mark 2 short blocks as "can cut", in case the voice runs long.
 
@@ -464,9 +467,9 @@ The first 3 matter most. Only tags the video is really about. No long lists, no 
 
 (Two voices: section 13 replaces points 1 and 2. All other points stay the same.)
 
-1. **Script** in one copy box in chat, one sentence per line, ready to paste. **Do not send a script.txt file** (only if he asks). Say word count and expected minutes.
+1. **Script** in one copy box in chat, in flowing paragraphs with one empty line between them (section 8), ready to paste. **Do not send a script.txt file** (only if he asks). Say word count and expected minutes.
 2. **Speaking style** in its own copy box, right after the script (text below). It goes in the style box of the TTS, never inside the script, or the voice may read it aloud.
-   **Voice cuts:** under it, a short list of where to cut the script into pieces of about 2 minutes, at a story pause: "Piece 1 ends at: [last line]". The script itself stays in one box with no marks. Same voice and same style for every piece.
+   **No voice cuts for a single voice:** he generates the full audio in one go (user rule 2026-12-30). Tell him to listen to the start, the middle and the last minute, and to generate it again if it sounds jerky.
 3. **Titles:** 3, best marked
 4. **Thumbnail:** idea, words, image prompt
 5. **Description** in one copy box
@@ -476,17 +479,12 @@ The first 3 matter most. Only tags the video is really about. No long lists, no 
 9. **Fact table:** claim, source, status
 
 ### Speaking style (copy box)
-Host girl = "young woman". Host boy = "young man". Change the mood lines to fit the story, keep the rest.
+He tested this style with Leda and likes it: send it word for word, do not add or remove lines. Only for a boy host: "young man" and "beside him".
 ```
-Speak in natural, everyday spoken Tamil, like a smart young woman telling a true story to people she respects. Always use the respectful "வாங்க, போங்க" way of speaking: polite, warm and friendly, never rude, bossy or too casual. Curious and confident. Not like a news reader, not like an advertisement.
-Start with energy and surprise in the first 20 seconds.
-Keep a medium, steady pace with clear words.
-Pause a little before a big number, a name or a surprise.
-Raise the voice slightly on questions.
-In sad moments, go slower and softer, with no drama.
-When the answer is revealed, slow down and stress the key word.
-Say every leader's name with respect. Stay neutral about every leader and party. No teasing, mocking or angry tone.
-End warm and friendly.
+Speak natural, everyday Tamil, like a young woman telling a true story to a friend sitting beside her. Warm, relaxed and respectful.
+Let the sentences flow into each other in one breath. Do not stop after every sentence. Pause only at the end of a paragraph, or just before a big surprise.
+Let the pitch rise and fall naturally. Say some words faster and some slower, as people do in real talk.
+Do not read word by word. No news reader tone, no advertisement tone, no drama.
 ```
 
 Changes: change only what he asks, then run the check again. If a name or number changes, change it in all places.
@@ -498,18 +496,27 @@ Changes: change only what he asks, then run the check again. If a name or number
 Save the script as a private working copy and run this on it when code is available (do not send that copy), and fix what it finds:
 ```python
 import re,sys
-L=[l.strip() for l in open(sys.argv[1],encoding='utf-8') if l.strip()]
+two=len(sys.argv)>2     # python3 check.py script.txt          single voice, paragraphs
+t=open(sys.argv[1],encoding='utf-8').read()     # python3 check.py script_check.txt two     two voices, one sentence per line
+L=[x.strip() for x in (t.split('\n') if two else re.findall(r'[^.?!\n]+[.?!]*',t)) if x.strip()]     # sentences
 W=[len(l.split()) for l in L]; n=sum(W)
-print('words',n,'| minutes at 110/125/140:',*[round(n/s,1) for s in (110,125,140)])
-print('average words per line',round(n/len(L),1))
+print('words',n,'| minutes at 117/121/127:',*[round(n/s,1) for s in (117,121,127)],'(want 12-15)')
+print('average words per sentence',round(n/len(L),1),'(want 5-7)' if two else '(want 7-9)')
+if not two:
+    P=[p for p in re.split(r'\n\s*\n',t) if p.strip()]; k=[len(p.split()) for p in P]
+    print('paragraphs',len(P),'| short lines alone:',sum(x<=4 for x in k),'(want 5-9)')
+    for p,x in zip(P,k):
+        if x>60: print('LONG PARAGRAPH',x,p[:60])
+    for i in range(2,len(W)):
+        if max(W[i-2:i+1])<=4: print('3 TINY SENTENCES IN A ROW',i-1,L[i-2],L[i-1],L[i])
 for i,(l,w) in enumerate(zip(L,W),1):
-    if w>16: print('LONG',i,w,l)
+    if w>(16 if two else 24): print('LONG',i,w,l)
     if re.search(r'[%₹$&/()\[\]{}*#0-9A-Za-z]|[\U0001F300-\U0001FAFF]',l): print('SYMBOL/ENGLISH',i,l)
     if i>1 and l.split()[0]==L[i-2].split()[0] and l.split()[0] in('ஆனா','அப்போ','ஏன்'): print('REPEAT',i,l)
 e=[re.sub(r'[.?!,]+$','',l).split()[-1] for l in L]
 for i in range(2,len(e)):
     if e[i]==e[i-1]==e[i-2]: print('SAME ENDING x3',i+1,L[i])
-short=sum(w<=4 for w in W); print('very short lines',round(100*short/len(L)),'% (want 27-45)')
+short=sum(w<=4 for w in W); print('very short sentences',round(100*short/len(L)),'% (want 27-45)' if two else '% (want 15-27)')
 print('starts with ஆனா:',sum(l.startswith('ஆனா') for l in L),'(want under',max(1,len(L)//25),')')
 rude={'நீ','உன்','உனக்கு','உன்னோட','அவன்','அவள்','அவனுக்கு','அவனோட','இவன்','இவள்','வந்தான்','சொன்னான்','போனான்','பாரு','சொல்லு','யோசி','வா','போ','டேய்'}
 for i,l in enumerate(L,1):
@@ -518,7 +525,7 @@ for i,l in enumerate(L,1):
 print('comment asks:',sum('கமெண்ட்' in l for l in L),'(want 1)')
 print('spoken part lines:',sum(l.startswith('பகுதி') for l in L),'(want 0)')
 sub=[i for i,l in enumerate(L) if 'சப்ஸ்கிரைப்' in l]
-print('subscribe lines at % of script:',[round(100*sum(W[:i])/n) for i in sub],'(want 2: one at 9-11, one at the end)')
+print('subscribe lines at % of script:',[round(100*sum(W[:i])/n) for i in sub],'(want 2: one at 7-11, one at the end)')
 ```
 
 Then read it as a viewer:
@@ -530,7 +537,7 @@ Then read it as a viewer:
 - [ ] No part is only date and result? Each has a person, a problem and a choice?
 - [ ] 3 little-known facts and one emotional moment, all checked?
 - [ ] One object from start to end, two "imagine" scenes?
-- [ ] Read aloud: does every line sound like talking, with no book Tamil?
+- [ ] Read aloud: does every line sound like talking, with no book Tamil? Single voice: do the sentences flow, with no row of tiny lines?
 - [ ] Is every line in the வாங்க, போங்க respect way, for viewers, leaders and common people?
 - [ ] One line a viewer would repeat to a friend?
 - [ ] Title scores 8 or more? Thumbnail passes the one-second test?
@@ -551,7 +558,26 @@ If one answer is no, fix it before sending. If something could not be checked, t
 ## 13. Two-voice mode (only when he chose "Two voices")
 
 Female voice: **Leda**. Male voice: **Enzo**. These are only the names of the TTS voices: never say them in the script. The hosts say "நீங்க" to each other, with the same வாங்க, போங்க respect.
-Everything from sections 1 to 12 stays: length, hook, secret, 3 hints, disclaimer, subscribe line, language, checks. Only this is added.
+Everything from sections 1 to 12 stays: length, hook, secret, 3 hints, disclaimer, subscribe line, language, checks. Only this is added or different.
+
+### Rhythm for two voices (not the flowing paragraphs of section 8, until he has tested them with both voices)
+- One sentence per line. Average **5 to 7 words** a sentence. About 1 in 3 is very short (up to 4 words). None over 16.
+- **Long, short, hit:** set the scene in 8 words, turn in 4, hit in 2. Example: "அன்னைக்கு ஊரே அவர் பின்னாடி நின்னுச்சு. ஓட்டு எண்ணினாங்க. தோத்துட்டாரு."
+- Before a big fact, stop with a tiny line: "கொஞ்சம் பொறுங்க." / "இங்க பாருங்க."
+
+**Style sample** (style only, check facts again before use):
+```
+ஒரு மேடை.
+கையில ஒரு மைக்.
+முன்னாடி ஆயிரக்கணக்கான பேர்.
+அங்க அவர் கேட்ட ஒரே ஒரு கேள்வி, ஒரு பெரிய கட்சிய ரெண்டா உடைச்சது.
+அவர் பதவி கேக்கல.
+பணமும் கேக்கல.
+அப்போ என்ன கேட்டாரு?
+கொஞ்சம் பொறுங்க.
+அந்த வார்த்தை இந்த கவருக்குள்ள இருக்கு.
+கடைசியில திறக்கலாம்.
+```
 
 ### Who says what
 - **Both explain, each one different things.** Each host gets full topics, not one line each. Example: she tells Vijayakanth's story, he tells Kamal's story.
@@ -612,7 +638,7 @@ Pause a little before a big number, a name or a surprise. Raise the voice slight
 In sad moments, go slower and softer, with no drama. When the answer is revealed, slow down and stress the key word.
 Say every leader's name with respect. Stay neutral about every leader and party. No teasing, mocking or angry tone.
 ```
-**Always send both styles, complete, each in its own copy box.** Never send one style and ask him to change words. **Leda's style is always word for word the same as the Single female style in section 11** (he tested it and it is perfect): never reword it, never add or remove a line. In Enzo's style say only "male host": no young, old, man or boy, because that makes the age of his voice change. Only in Enzo's style may the mood lines change to fit the story; keep the first line, the pace line and the empty-line rule.
+**Always send both styles, complete, each in its own copy box.** Never send one style and ask him to change words. **Leda's two-voice style is always word for word the one above** (he tested it and it is perfect). It is not the Single style of section 11. Never reword it, never add or remove a line. In Enzo's style say only "male host": no young, old, man or boy, because that makes the age of his voice change. Only in Enzo's style may the mood lines change to fit the story; keep the first line, the pace line and the empty-line rule.
 
 **First two-voice video:** send a 1-minute test first (4 to 6 turns, same boxes), so that he can hear if both voices fit together.
 
@@ -639,7 +665,7 @@ for a,b in zip(T,T[1:]):
 for t in T:
     if w(t)<3: print('TOO SHORT ALONE',t[0],t[1],t[3])
     if w(t)>110: print('LONG TURN, over about 55 seconds',t[0],t[1])
-open('script_check.txt','w',encoding='utf-8').write('\n'.join(l for t in T for l in t[3]))   # run the check of section 12 on this file
+open('script_check.txt','w',encoding='utf-8').write('\n'.join(l for t in T for l in t[3]))   # run the check of section 12 on this file, with the word two after its name
 ```
 - [ ] Do both explain something real, and does nobody only say yes?
 - [ ] Does every turn change come with a bridge or a question, never in the middle of a thought?
