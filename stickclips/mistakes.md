@@ -10,3 +10,4 @@
 | 2026-12-31 | motion | a person whom the camera follows was blurred | use follow: in the shot, it lowers the blur |
 | 2026-12-31 | objects | car lamps and windows were hidden inside the body | look at every new object from the front, side and back |
 | 2026-12-31 | text | words on a held-up board were outside of it | after any change of a board or sign look at it large, the words must stand in the middle |
+| 2026-12-31 | objects | furniture of a later scene stood in front of the main person | show a thing only from the scene that needs it, look at each stop for something in front of the person |
