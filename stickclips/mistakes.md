@@ -1,0 +1,11 @@
+# Mistakes: read before every script and every video
+| Date | Area | What was wrong | Do this instead |
+|---|---|---|---|
+| 2026-12-31 | script | a new fixed part (second wrong guess) was planned; it would make the script longer than the formula that already works | keep the order of the formula, make each part stronger, add nothing fixed |
+| 2026-12-31 | script | 3 of 5 topics ended in the same twist (secret income) | rotate the kind of twist, at most 3 of 10 the same |
+| 2026-12-31 | script | the first twist of the lock story (lock seller) was easy to guess | write down the first three answers of a viewer; the twist must not be one of them |
+| 2026-12-31 | camera | people were cut off at the sides | 9:16 is narrow: the picture is only about half as wide as the camera is far away. One person 3-4 m, two people 5-6.5 m |
+| 2026-12-31 | light | a hard vertical edge in the clouds | the seam of the sky lies behind the camera when it looks towards -z: build places so that the camera looks that way |
+| 2026-12-31 | motion | the hand covered the face (salute, think) | look at every new pose large before using it |
+| 2026-12-31 | motion | a person whom the camera follows was blurred | use follow: in the shot, it lowers the blur |
+| 2026-12-31 | objects | car lamps and windows were hidden inside the body | look at every new object from the front, side and back |

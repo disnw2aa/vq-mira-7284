@@ -1,0 +1,138 @@
+# StickClips assets
+Common things are taken from here and changed (colour, size, clothes). Main people, main place and the special object of a story are made fresh, then saved here.
+Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `real('door_open_1')` in events.py. The base kit (houses, trees, cars, ready people ...) is in the skill, kit/.
+
+- sounds/applause_1.mp3: applause, 15.0 s
+- sounds/bag_drop_1.mp3: bag drop, 0.4 s
+- sounds/bell_1.mp3: bell, 1.0 s
+- sounds/bell_2.mp3: bell, 0.4 s
+- sounds/bicycle_bell_1.mp3: bicycle bell, 1.2 s
+- sounds/bicycle_horn_1.mp3: bicycle horn, 0.8 s
+- sounds/bird_1.mp3: bird, 5.0 s
+- sounds/bird_2.mp3: bird, 5.0 s
+- sounds/bubbles_1.mp3: bubbles, 4.4 s
+- sounds/campfire_1.mp3: campfire, 15.0 s
+- sounds/car_crash_1.mp3: car crash, 1.6 s
+- sounds/car_horn_1.mp3: car horn, 0.5 s
+- sounds/car_start_1.mp3: car start, 3.0 s
+- sounds/cash_1.mp3: cash, 1.4 s
+- sounds/cat_1.mp3: cat, 0.9 s
+- sounds/cat_2.mp3: cat, 1.4 s
+- sounds/chain_1.mp3: chain, 1.9 s
+- sounds/chain_2.mp3: chain, 0.4 s
+- sounds/chicken_1.mp3: chicken, 1.6 s
+- sounds/chime_1.mp3: chime, 1.5 s
+- sounds/chime_2.mp3: chime, 1.3 s
+- sounds/clang_1.mp3: clang, 1.8 s
+- sounds/clang_2.mp3: clang, 2.1 s
+- sounds/clap_1.mp3: clap, 0.1 s
+- sounds/clap_2.mp3: clap, 0.2 s
+- sounds/click_1.mp3: click, 0.5 s
+- sounds/clock_tick_1.mp3: clock tick, 3.2 s
+- sounds/clock_tick_2.mp3: clock tick, 3.3 s
+- sounds/cloth_1.mp3: cloth, 0.6 s
+- sounds/cloth_2.mp3: cloth, 0.4 s
+- sounds/coins_1.mp3: coins, 0.8 s
+- sounds/coins_2.mp3: coins, 0.4 s
+- sounds/cow_1.mp3: cow, 1.4 s
+- sounds/creak_1.mp3: creak, 0.7 s
+- sounds/creak_2.mp3: creak, 0.9 s
+- sounds/crickets_1.mp3: crickets, 12.3 s
+- sounds/crow_1.mp3: crow, 0.6 s
+- sounds/crowd_1.mp3: crowd, 15.0 s
+- sounds/ding_1.mp3: ding, 0.6 s
+- sounds/ding_2.mp3: ding, 1.0 s
+- sounds/dishes_1.mp3: dishes, 1.4 s
+- sounds/dishes_2.mp3: dishes, 0.4 s
+- sounds/dog_1.mp3: dog, 0.3 s
+- sounds/dog_2.mp3: dog, 0.4 s
+- sounds/dog_3.mp3: dog, 0.3 s
+- sounds/door_close_1.mp3: door close, 0.7 s
+- sounds/door_close_2.mp3: door close, 0.6 s
+- sounds/door_open_1.mp3: door open, 1.0 s
+- sounds/door_open_2.mp3: door open, 1.4 s
+- sounds/doorbell_1.mp3: doorbell, 0.9 s
+- sounds/drink_1.mp3: drink, 2.2 s
+- sounds/drip_1.mp3: drip, 4.9 s
+- sounds/drumroll_1.mp3: drumroll, 2.1 s
+- sounds/eat_1.mp3: eat, 0.6 s
+- sounds/eat_2.mp3: eat, 0.9 s
+- sounds/firework_1.mp3: firework, 2.4 s
+- sounds/firework_2.mp3: firework, 5.0 s
+- sounds/frying_sizzle_1.mp3: frying sizzle, 15.0 s
+- sounds/gasp_1.mp3: gasp, 0.7 s
+- sounds/gasp_2.mp3: gasp, 0.7 s
+- sounds/gasp_3.mp3: gasp, 4.0 s
+- sounds/gate_1.mp3: gate, 5.0 s
+- sounds/gate_2.mp3: gate, 3.2 s
+- sounds/gavel_1.mp3: gavel, 2.3 s
+- sounds/generator_1.mp3: generator, 6.5 s
+- sounds/glass_break_1.mp3: glass break, 0.3 s
+- sounds/ground_slam_1.mp3: ground slam, 0.5 s
+- sounds/ground_slam_2.mp3: ground slam, 0.5 s
+- sounds/hammer_1.mp3: hammer, 0.3 s
+- sounds/hammer_2.mp3: hammer, 0.2 s
+- sounds/heartbeat_1.mp3: heartbeat, 1.0 s
+- sounds/latch_1.mp3: latch, 0.3 s
+- sounds/leaves_1.mp3: leaves, 0.9 s
+- sounds/magic_1.mp3: magic, 1.9 s
+- sounds/magic_2.mp3: magic, 1.1 s
+- sounds/matchstick_1.mp3: matchstick, 1.5 s
+- sounds/metal_hit_1.mp3: metal hit, 0.2 s
+- sounds/metal_hit_2.mp3: metal hit, 0.4 s
+- sounds/owl_1.mp3: owl, 5.0 s
+- sounds/page_turn_1.mp3: page turn, 0.6 s
+- sounds/page_turn_2.mp3: page turn, 0.7 s
+- sounds/paper_1.mp3: paper, 0.5 s
+- sounds/paper_2.mp3: paper, 0.5 s
+- sounds/phone_ring_1.mp3: phone ring, 5.0 s
+- sounds/phone_ring_2.mp3: phone ring, 5.0 s
+- sounds/pop_1.mp3: pop, 0.2 s
+- sounds/pop_2.mp3: pop, 0.2 s
+- sounds/pop_3.mp3: pop, 0.3 s
+- sounds/porcelain_1.mp3: porcelain, 0.2 s
+- sounds/porcelain_2.mp3: porcelain, 0.8 s
+- sounds/pot_1.mp3: pot, 1.4 s
+- sounds/pot_2.mp3: pot, 0.9 s
+- sounds/pour_1.mp3: pour, 1.4 s
+- sounds/pour_2.mp3: pour, 3.4 s
+- sounds/put_down_1.mp3: put down, 0.3 s
+- sounds/rain_1.mp3: rain, 15.0 s
+- sounds/rooster_1.mp3: rooster, 2.0 s
+- sounds/rooster_2.mp3: rooster, 4.0 s
+- sounds/scissors_1.mp3: scissors, 0.4 s
+- sounds/siren_1.mp3: siren, 15.0 s
+- sounds/slap_1.mp3: slap, 0.3 s
+- sounds/snore_1.mp3: snore, 5.0 s
+- sounds/snore_2.mp3: snore, 5.0 s
+- sounds/snore_3.mp3: snore, 5.0 s
+- sounds/splash_1.mp3: splash, 0.7 s
+- sounds/splash_2.mp3: splash, 0.6 s
+- sounds/spring_1.mp3: spring, 0.8 s
+- sounds/spring_2.mp3: spring, 0.4 s
+- sounds/spring_3.mp3: spring, 0.3 s
+- sounds/step_grass_1.mp3: step grass, 0.7 s
+- sounds/step_grass_2.mp3: step grass, 0.7 s
+- sounds/step_soft_1.mp3: step soft, 0.2 s
+- sounds/step_soft_2.mp3: step soft, 0.2 s
+- sounds/step_stone_1.mp3: step stone, 0.2 s
+- sounds/step_stone_2.mp3: step stone, 0.2 s
+- sounds/step_wood_1.mp3: step wood, 0.3 s
+- sounds/step_wood_2.mp3: step wood, 0.3 s
+- sounds/thunder_1.mp3: thunder, 4.1 s
+- sounds/tire_skid_1.mp3: tire skid, 0.7 s
+- sounds/tire_skid_2.mp3: tire skid, 1.1 s
+- sounds/traffic_1.mp3: traffic, 15.0 s
+- sounds/trumpet_1.mp3: trumpet, 3.1 s
+- sounds/trumpet_2.mp3: trumpet, 3.3 s
+- sounds/typing_1.mp3: typing, 5.0 s
+- sounds/unlock_1.mp3: unlock, 0.5 s
+- sounds/unlock_2.mp3: unlock, 0.6 s
+- sounds/unlock_3.mp3: unlock, 0.7 s
+- sounds/unlock_4.mp3: unlock, 0.3 s
+- sounds/water_flow_1.mp3: water flow, 3.6 s
+- sounds/whoosh_1.mp3: whoosh, 2.6 s
+- sounds/whoosh_2.mp3: whoosh, 0.1 s
+- sounds/wind_1.mp3: wind, 6.2 s
+- sounds/wood_chop_1.mp3: wood chop, 2.0 s
+- sounds/zipper_1.mp3: zipper, 5.0 s
