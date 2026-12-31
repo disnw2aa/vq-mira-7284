@@ -1,6 +1,6 @@
 ---
 name: vidai-unlock-script-writer
-description: Writes the full pack (topic, Tamil script, title, thumbnail, description, hashtags) for a 12-15 minute Tamil political video on the Vidai Unlock channel. Use for a new topic, or when the user sends any YouTube link or SRT to keep only its positives, remove every mistake, and make an even stronger version.
+description: Writes the script pack (Tamil script, speaking style, thumbnail prompt, image prompts; title, description and tags after the video) for a 12-15 minute Tamil political video on the Vidai Unlock channel. Use for a new topic, or when the user sends any YouTube link or SRT to keep only its positives, remove every mistake, and make an even stronger version.
 ---
 
 # Vidai Unlock Script Writer
@@ -30,7 +30,7 @@ Ask this too, in the same message, if he has not said it:
 Then always in this order:
 1. Research (section 3)
 2. Short plan (section 4). Wait for "ok"
-3. Full pack in one go (section 11)
+3. Script pack in one go (section 11). Titles, description and tags come only after the video is made
 
 If he says "direct", skip the wait.
 
@@ -58,7 +58,7 @@ Goal: **keep only what worked, remove every mistake, and make ours clearly stron
    - **Story & secret:** fresh locked question, 3 progressive hints (20% / 45% / 68%), and a true payoff at 80–88%.
    - **New creative layer:** our own hook, object/metaphor, examples, "imagine" scenes, part order, and ending. If the video uses example stories or fictional/everyday character names, always use **different character names**—never the same names that video used. Never copy or lightly reword their script, title, or thumbnail (no 6 words in a row the same except standard names/dates/terms).
    - **Fair & verified:** check every single number, date, quote, and current office-holder separately. Give both sides fairly.
-4. **Tell the user what was upgraded:** right before the plan (or full pack), include a short 3-line summary:
+4. **Tell the user what was upgraded:** right before the plan (or script pack), include a short 3-line summary:
    - **Kept (positives):** what strong ideas we carried forward
    - **Removed (mistakes):** exact factual or structural errors we fixed
    - **Made stronger:** the new hook, secret, and 3 added facts
@@ -409,7 +409,7 @@ If the Tamil letters come wrong, remove the Tamil line from the prompt and add i
 
 ---
 
-## 10. Description, hashtags, pinned comment
+## 10. Description, hashtags, pinned comment (sent only after the video is made)
 
 Follow the proven order below. Our additions: a Tamil search line, source links, and **the secret is never told** (not in the first line, points or chapters).
 
@@ -463,20 +463,63 @@ The first 3 matter most. Only tags the video is really about. No long lists, no 
 
 ---
 
-## 11. The full pack, in this order
+## 11. The script pack, in this order
 
-(Two voices: section 13 replaces points 1 and 2. All other points stay the same.)
+**With the script send only these 4 things (user rule 2026-12-31).** Two voices: section 13 replaces points 1 and 2.
 
 1. **Script** in one copy box in chat, in flowing paragraphs with one empty line between them (section 8), ready to paste. **Do not send a script.txt file** (only if he asks). Say word count and expected minutes.
 2. **Speaking style** in its own copy box, right after the script (text below). It goes in the style box of the TTS, never inside the script, or the voice may read it aloud.
    **No voice cuts for a single voice:** he generates the full audio in one go (user rule 2026-12-30). Tell him to listen to the start, the middle and the last minute, and to generate it again if it sounds jerky.
-3. **Titles:** 3, best marked
-4. **Thumbnail:** idea, words, image prompt
-5. **Description** in one copy box
-6. **Hashtags, tags, pinned comment**
-7. **Beat sheet:** parts, "can cut" blocks, mystery object, tease / hint / answer lines
-8. **People, places, objects and flags** in the script, as a short list for the video skill
-9. **Fact table:** claim, source, status
+3. **Thumbnail prompt** in one copy box, by the rules of section 9. Text only, never a finished picture.
+4. **Image prompts** for the picture sets (below), without waiting for the audio.
+
+**Do not send, but still make and use yourself:** the titles (the hook and the thumbnail must give the same promise), the fact table with source links, the beat sheet with the "can cut" blocks and the tease, hint and answer lines, and the list of people, places, objects and flags. Tell him in one line only if a fact is weak or has a single source. Send any of these when he asks.
+
+**After the video is made:** titles (3, best marked), description with real chapter times and source links, hashtags, tags box and pinned comment, each in its own copy box (sections 9 and 10), without asking. The thumbnail prompt is not sent again.
+
+### Image prompts
+- **How many:** expected up to 12 minutes = 1 set of 10 portrait pictures. Over 12 minutes = 2 sets: the 10 portrait pictures and a wide set of 4 for the full screen (or 10 more portrait ones if the story has no 4 big moments). Never more than 2 sets.
+- **Only the biggest moments:** the hook, the first look at the main people, the turning points, the emotional moment, a real place that matters, the answer, the ending. Never for numbers, steps or ordinary lines.
+- For each set: one line with the size, a small table (picture number, what it shows, the script line it is for), then the prompt in its own copy box.
+- One clear subject per picture, simple background, no text inside. Describe each main person once in the prompt, the same way in every set. Real public figures only as a stylised illustration, never an event that did not happen. No real private people. Deaths and accidents: calm signs like lamps and flowers, no victims, no injuries.
+- Look up how a real person looks, never ask him for a photo.
+- End with: make each set as ONE image, upload the original file (no screenshot, no WhatsApp copy), and send it together with the audio.
+
+Portrait set:
+```
+Create ONE single 16:9 image that is a clean 5-column x 2-row grid of 10 separate pictures
+(row 1 = pictures 1-5 left to right, row 2 = pictures 6-10). Straight pure white gutters (about 8 px)
+between pictures and around the edge. Every picture is a PORTRAIT frame (about 2:3), same size, no borders,
+no captions, no text, no logos, no watermarks, no UI elements.
+
+IMAGE SIZE: 16:9 landscape, 2K resolution (2752 x 1536 px). Each of the 10 pictures is about 540 px wide x 756 px high, all exactly the same size.
+
+STYLE (same for every set): colorful digital illustration with clean comic-style outlines,
+warm saturated colors, soft dramatic light, rich detail and texture, Tamil Nadu / Indian setting,
+friendly and respectful tone. People look like stylised illustrated characters, NOT photorealistic.
+Faces clear and centered in the upper 60% of each frame.
+
+PICTURES:
+1. <who or what, setting, expression, action>
+...
+10. ...
+```
+Wide set:
+```
+Create ONE single 16:9 image that is a clean 2-column x 2-row grid of 4 separate pictures
+(row 1 = pictures 1-2, row 2 = pictures 3-4). Straight pure white gutters (about 8 px) between pictures and
+around the edge. Every picture is a LANDSCAPE frame (16:9), same size, no borders, no captions, no text,
+no logos, no watermarks, no UI elements.
+
+IMAGE SIZE: 16:9 landscape, 4K (5504 x 3072 px) if possible, otherwise 2K (2752 x 1536 px). All 4 pictures exactly the same size.
+
+STYLE: <the same style text as the first set>. Wide scene, main subject in the middle, calm area at the top.
+
+PICTURES:
+1. <who or what, setting, expression, action>
+...
+4. ...
+```
 
 ### Speaking style (copy box)
 He tested this style with Leda and likes it: send it word for word, do not add or remove lines. For a male host use the voice **Brio** with the Brio style of section 13.
@@ -587,7 +630,7 @@ F2 new | first paragraph of a new topic
 ### Then make the two voice scripts from the map
 Copy the paragraphs exactly, change nothing. **One empty line between two paragraphs and between two turns**, so that the voice makes a pause there and the cut is clean. **No F1 or M1 in the voice scripts**: the voice would read it aloud.
 
-### What to send (instead of points 1 and 2 of section 11), all in chat, each in its own copy box
+### What to send (instead of points 1 and 2 of section 11; the thumbnail prompt and the image prompts follow), all in chat, each in its own copy box
 1. **Leda script** (only her lines)
 2. **Leda speaking style**
 3. **Brio script** (only his lines)
