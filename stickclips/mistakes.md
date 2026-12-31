@@ -13,3 +13,4 @@
 | 2026-12-31 | objects | furniture of a later scene stood in front of the main person | show a thing only from the scene that needs it, look at each stop for something in front of the person |
 | 2026-12-31 | motion | flying money covered the face at the reveal | let bursts start beside or behind the person, never in front of the face |
 | 2026-12-31 | camera | a crowd person stood close to the lens and blocked the last line | hide crowd people who stand between camera and subject |
+| 2026-12-31 | text | board flickered because two surfaces were at the same depth | keep at least 4 cm between a picture and its frame |
