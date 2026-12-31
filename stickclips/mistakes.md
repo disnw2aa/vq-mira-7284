@@ -9,3 +9,4 @@
 | 2026-12-31 | motion | the hand covered the face (salute, think) | look at every new pose large before using it |
 | 2026-12-31 | motion | a person whom the camera follows was blurred | use follow: in the shot, it lowers the blur |
 | 2026-12-31 | objects | car lamps and windows were hidden inside the body | look at every new object from the front, side and back |
+| 2026-12-31 | text | words on a held-up board were outside of it | after any change of a board or sign look at it large, the words must stand in the middle |
