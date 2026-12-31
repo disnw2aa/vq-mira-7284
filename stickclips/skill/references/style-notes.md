@@ -1,0 +1,45 @@
+# What the three reference videos do (checked at every half second, 2026-12-31)
+Ferrari thief 1:53, tollgate boy 1:15, prisoner's chess and rice 1:29. Learn the way of telling and showing. Never use their stories, characters, places, shots or words again.
+
+## Look
+| Part | What was seen |
+|---|---|
+| People | Flat drawn cards in a real 3D world. Big white egg head (a third of the height), thick black outline, small nose line, black hands with fingers, thin stretchy arms, coat-shaped body, stick or narrow legs. Clothes have a soft light-to-dark side and one white shine line. They cast real shadows. One strong colour a person, so everyone is known at once |
+| Faces | Half-closed eyes = calm or sly, ^ ^ = happy, big round eyes = shock, eyebrows do most of the acting. The mouth moves only while that person talks |
+| World | Rounded, thick, toy-like but rich: stones, bricks, planks and grass with real depth, window frames, sills, shutters, flower boxes, leaves one by one, gold edges. Nothing is a plain box |
+| Colour | Each story has its own small palette: cream + blue + purple, or pink + blue + gold, or lilac + yellow + teal, plus one hero colour that nothing else has (red car, red paint) |
+| Light | Low warm sun from one side, long bluish shadows, a darker picture edge. Morning, noon, evening, night and lamp-lit rooms change with the story, also in the middle of a move |
+| Sky | Strong blue, big soft cream clouds; pink and gold in the evening; stars at night |
+| Crowd | 5 to 12 people stand behind and react together: laugh, stare, open mouth |
+
+## Camera
+- One long take. Hard cuts: nearly none (one white flash and one quick jump in 113 s).
+- A fast move every 1.8 to 2.4 s, each .6 to .9 s long, with strong motion blur. Between them the camera never stands still: it creeps in or drifts sideways.
+- Ways to go on: fly over to the next person; fast turn to the side; up into the sky and down into a new day; dive into a map or a screen and come out in that place; ride past a thing close to the lens (gate, van, pillar); white flash for "he remembers"; pull back at the end so that the whole trick is seen.
+- Sizes change all the time: wide place, two people, one face with a thing in the hand, giant thing (clock, bill, cheque), wide again. Low camera for power, high camera for "how many".
+- The person who matters stands in the middle third, with ground below and sky above.
+
+## Text and graphics
+No subtitles and no floating titles. All words and numbers stand on real things: price tag on a gate, a bill that gets longer, a map with pins, a cheque, a letter, a web page, a shop board, a clock. Two to five words. They appear when they are spoken. A red cross stamps out a wrong guess.
+Time is shown, not told: clock hands spin, light goes from day to night and back in 1 s.
+Numbers are shown as amounts: sacks, a rice hill, money towers, a street full of red cars.
+
+## Movement
+People walk in and out, turn round, lean, point, hold out things, hit the table, eat, laugh with the whole body. Every new spoken idea has one new action. A small jump or squash marks each change of face. Money, coins, papers and dust fly at the high points.
+
+## Sound
+Measured, not heard by ear: the voice runs nearly without gaps, and between sentences it gets quiet, so there is no loud music under it. Fast camera moves are not louder than the rest. Keep it so: clear voice, few sounds.
+
+## Script
+| | Ferrari | Tollgate | Chess |
+|---|---|---|---|
+| First sentence | he steals the same car 365 times | he pays for every red car himself | death sentence, but play chess with the king |
+| Makes it stranger | brings it back with a full tank | not one rupee is missing | wins, but wants no gold |
+| Tries / grows | gate, tracker, guards, 2 lakh dollars | taxis, vans, half the town turn red | grains double, laughing stops |
+| Quiet moment | the car is there, an envelope on it | he takes off the uniform and leaves | the store is empty |
+| Twist | "our vehicles": only one photo | his brother owns the only paint shop | the king gives away the throne |
+| Last line | "his Ferrari" | "red paint: double price" | "a king keeps his word, no?" |
+| Twist comes | last 12 s | last 14 s | last 12 s |
+
+Speed 5.5 to 5.9 syllables a second or a little more, sentences of 5 to 9 words. The narrator never explains the trick early and never says "twist" or "secret". The victim spends more each time and the odd man treats him better each time: that is the joke.
+Mistake in one of them: it says 1.8 லட்சம் கோடி rice grains; the true sum is about 1.8 கோடி லட்சம் கோடி. So calculate every number.

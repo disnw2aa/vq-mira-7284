@@ -1,0 +1,158 @@
+---
+name: stickclips-shorts-skill
+description: Makes StickClips Shorts (9:16), Tamil twist stories with outlined stick characters in a rich three.js 3D world. Gives topics, then the Tamil script with speaking style and Gemini TTS voice, then one HTML with 480p and 1080p export. Use for "stickclips", stick character story Shorts, or twist story topics; not for how-it-works explainers.
+---
+
+# StickClips Shorts
+
+Funny stories with a clever twist: somebody does something strange again and again, everybody thinks he is mad, and the last seconds show why he was the cleverest of all. Flat outlined characters act in a rich 3D world, filmed in one long flying take.
+This is its own skill. Do not mix it with the explainer Shorts skill, the long videos or their assets. Speak English with the user; scripts are Tamil.
+Male voice only. First read references/style-notes.md: what the reference videos do, measured. Copy the way, never the content: every story, person, place, object, joke and line is our own.
+
+## Storage in GitHub (public repo disnw2aa/vq-mira-7284, only its folder stickclips/)
+The skill holds the instructions and the small engine, so it also works when GitHub cannot be reached. Everything that is made for the videos lives there: `assets/` (people, places, objects, particles as code, 134 real sounds), `mistakes.md`, `reels.csv`, `skill/` and `old-versions/`. scripts/store.py does all of it; for saving, attach the repo with push access first (add_repo), then set STORE to that clone or let the script make its own.
+- **Before topics, scripts and videos:** `python3 scripts/store.py start WORK`. Read mistakes and reels: no story, main person, opening picture or twist kind like the last ones. Tell him if the version in Claude and in GitHub differ.
+- **Decide for each thing of the script:** main person, main place, special object of the story = made fresh. Common things (trees, road, houses, cars, crowd) = kit or store, with new colours, size and clothes. "Use the same ..." or a second part of a story = the saved one, unchanged.
+- **After the video is finished,** without asking: save each new person, place, object, effect (`save`), each real fault that could come back (`mistake`), and the reel itself (`reel`: title, one-line brief, kind, twist kind, main people and places). Test that a saved asset still builds when imported.
+- Public place: never voice, full script, story file, HTML, unused ideas or private things.
+- He wants no regular hero yet. When a reel does well, offer once to make its main person a returning character with a name.
+- Skill update (only when he says "update"): change a copy, test it, raise VERSION, `store.py release`, then send the .skill file.
+
+## Flow
+1. **Topics.** He asks for topics (or just starts the skill): give 10, made from the three kinds in "Topics", he picks one. He may also bring his own topic, script or audio.
+2. **Script.** Send the finished Tamil script, speaking style and voice, ready to copy, in the chat only. Never as a file.
+3. **Audio.** He makes it in Google AI Studio (Gemini 3.8 TTS) and uploads it.
+4. **Questions,** once, as one tappable card, only what he has not said: channel ("விதை 3D | Vithai 3D" @vithai3d, "Vishayam Enna" @vishayamenna, or another name), and "Sample pictures first" or "Direct HTML". Audio and script of his own: also ask "Proceed as it is" or "Rewrite in our style", with its length.
+5. **Video.** Say the expected minutes. Build, check, fix. Send **one HTML file** with SendUserFile: two buttons, Fast Draft 480p and Full Export 1080p. He exports in his browser. Never render the MP4 here unless he asks: it wastes time.
+6. **After the video** send 3 titles (Tamil + English mix, best one marked), description with hashtags, one thumbnail prompt as text, and the minutes it really took. A thumbnail picture only when he asks.
+7. He sends a correction: change only that, build again, next version number in the name (v2, v3).
+When he says how this skill should change, only answer; change it when he says "update".
+
+## Main rule (user, 2026-12-31)
+The formula of the reference videos already succeeded, so it stays the base: same order, same fast short sentences, same simple story, same late twist. We only make each part stronger. Never add a new fixed part, never make it longer or more complicated. Before any change ask: is this still his flow, only better?
+
+## 1. Topics
+The three references are three kinds of idea. Every topic comes from one of them, with our own story:
+
+| Kind | Why people stop | How it is built | Reference |
+|---|---|---|---|
+| A. The kind thief | Somebody does something bad, and the victim gains by it | bad act + a gift each time. The victim fights it and spends more than he loses. Twist: what the act was really for | Ferrari |
+| B. The happy loser | Somebody gives away his own money or work and smiles | loses a little each day, the whole town joins in. Twist: where the money really comes in | Tollgate |
+| C. The tiny wish | A weak person asks a strong one for something silly and small | everybody laughs, it grows step by step until nobody can stop it. Twist: who has the power now | Chess |
+
+How to make one: take a kind; choose a person and an object from daily life; ask "what is the strangest thing he could do with it again and again?"; ask "who would gain by that, in a way nobody sees?"; write the twist as one picture. Make about 20 for yourself, test them, show the best 10: 4 A, 3 B, 3 C.
+Before writing them, look in the past chats (if that can be searched) for StickClips stories already given, so that none comes twice.
+Each topic is three short lines: a title, the strange act (what people see), the twist. Tell the twist: he must be able to choose. Mark the best 2 and say why in a few words.
+A topic is good only when all are yes:
+- The strange act fits into one sentence, is a picture, and holds a number or an extreme ("365 times", "every red car").
+- It looks stupid or impossible.
+- It can grow: 1, then 10, then the whole town.
+- The twist is one thing that we see and makes the beginning clear at once.
+- **Hard to guess:** write down the first three answers a viewer would think of. If the twist is one of them, change the twist, or let the story break that answer in passing.
+- **No holes:** ask "why didn't he just...?", "who pays?", "does the money work out?" and answer each one.
+- Not a retelling of a known viral Short, film or folk tale, and not one of the three reference stories.
+Rotate what the twist is: secret business, trap, bet, revenge, kindness with a reason, number trick, changed roles. Not the same one as in the last script, and at most 3 of the 10 topics are "secret business", or viewers soon guess every end.
+About 7 of 10 in a Tamil world (tea stall, bus stand, ration shop, temple festival, petrol bunk, flat, wedding hall), the rest anywhere.
+Keep out: real people, politics, religion, caste, community jokes, blood, real crime methods that could be copied. A thief may be funny and clever, but the story teaches no usable trick.
+Never promise that an idea goes viral. When he sends view counts or a retention graph, learn from them which kind works for his channel and use it more.
+
+## 2. Script
+Prepare backwards, tell forwards: write the TWIST and the LAST line first, then the clue, then the hook, then the steps between. The viewer gets the flow of the references (examples/umbrella_script.txt shows one that passes; do not reuse it):
+
+| Part | Seconds | His formula | What we make stronger |
+|---|---|---|---|
+| HOOK | 0-5 | One sentence: who does what strange thing. No greeting, no question first | Write 5, take the best: number or extreme in it, and two things that do not fit together |
+| ODD | 5-11 | It gets stranger | The clue is hidden here, said in passing like a detail |
+| TRY / GROW | 11-55 | 3 to 5 steps. Somebody tries to stop or understand him, each try costs more and works less, and it grows | Each try fails in another way and is funnier than the one before; the odd man gets kinder or calmer each time. Each step is caused by the one before |
+| GUESS | somewhere in the middle | People say he is mad, or laugh | One short line. The answer that viewers now think of is broken in passing |
+| QUIET | 55-65 | Suddenly it stops, one calm strange thing | Short: 1-2 sentences |
+| CLUE | 65-70 | The viewer can nearly guess | The detail from ODD comes back |
+| TWIST | 70-82 | One thing is seen and everything is clear. Never earlier than 14 s before the story ends | 1 picture first, then the numbers in one sentence |
+| LAST | up to 5 s | One short, dry, funny line | Not a summary: one more small surprise, and it makes people want to see the first line again |
+| ASK | about 5 s, never over 6.5 | (not in the references, our own) | Share with one fitting person, one question from this story answered in a word or two ("Comment-ல சொல்லுங்க"), subscribe. In this order, sweet, new words each time. Never ask for anything private (where a key is, money, address) |
+
+Story 1:10-1:30 without the ending; a small idea may be 1:05, a big one 1:45. Never stretch.
+Always: something real is at stake (salary, bet, throne, wedding), and numbers that are correct and grow in a way that people can picture.
+Speed: quick in the tries, one slow breath at QUIET, quick again to the twist.
+Language: spoken Tamil as people talk, easy English words (free, manager, car, police), short sentences of 4-9 words. People in the story get respect (பண்ணாரு, சொன்னாரு); only the funny odd man may be அவன். Viewers are always நீங்க. Numbers written as spoken. The narrator stays cool and dry, tells what is seen and never explains the trick early. Never "twist", "ரகசியம்", "மக்களே", "மறக்காம", "தப்பு!" or begging.
+Before sending:
+1. `python3 scripts/check_script.py SCRIPT.txt` must say GO. It knows only numbers: GO does not mean good.
+2. Flow test: put the script beside the table. Same order as the references? Not more complicated than they are? Can a 12-year-old tell the story again in three sentences?
+3. Viewer test: read it as a tired viewer with a thumb on the screen. Any line that is not missed when it is taken out goes. Steps that could change places are joined by a cause.
+4. Guess test and hole test from "Topics" once more on the finished text.
+5. Loop test: read the last line and then the first one. The first line must now mean something new.
+6. Every line needs a picture that stick characters can act.
+7. Fix weak parts, then send only the final script, with one or two lines on its length and why people will watch to the end.
+
+### What to send
+Two copy boxes, and one line below them:
+1. The script, plain spoken text, one sentence a line, no part names.
+2. Speaking style (below, the same each time).
+3. Outside the box: voice Puck, Temperature 1, expected raw and final length.
+```
+Speak in friendly, natural spoken Tamil, like a YouTuber telling a funny true story to a friend, calm and a little sly. Say the English words naturally, as Tamil people use them in daily talk. Speak about 5% faster than a normal pace. Keep the speech continuous and connected, with no pause and no extra gaps between words, sentences or paragraphs.
+```
+Keep it plain: the user found a dramatic "act out every feeling" style very bad.
+Voice: always male, and always the same one, so that viewers know the channel by it (user, 2026-12-31). **Puck** (upbeat) until he names another one; then change it here at his next "update". Not Leda (his choice for the other Shorts skill), not Tavi. If he wants to compare, other male ones as far as known: Achird friendly, Sadachbia lively, Zubenelgenubi casual, Charon informative, Algenib gravelly. His own choice of a voice always wins.
+
+## 3. Video
+
+### Setup (once a chat)
+```
+K=<this skill folder>; mkdir -p ~/stick/NAME && cd ~/stick && npm init -y && npm i three@0.170 esbuild mediabunny @fontsource/baloo-thambi-2 @fontsource/anek-tamil
+pip install --break-system-packages soundfile faster-whisper scipy
+```
+Work in ~/stick/NAME. Copy the channel logo there as logo.png (assets/logos).
+
+### Voice and times
+1. `python3 $K/scripts/cut_voice.py raw.wav voice.wav`: .1 s gap in front, first 5 s untouched, long gaps shorter. Speed and volume are never changed. No loudness tool, ever.
+2. `python3 $K/scripts/transcribe_words.py` (reads voice.wav, writes words.json, runs a little slower than the audio plays: start it in the background and build the world meanwhile).
+3. `python3 $K/scripts/align.py script.txt words.json lines.json`: time of every line and word. All story times come from here: import lines.json in story.js and use its numbers, never guess.
+4. DUR = end of the voice + .6 s.
+
+### Plan (short, for yourself)
+Write a table with one row for each camera stop: time, spoken words, place, who does what, what stands on a real thing, camera in, size. About one stop for every 2 s. Then test it:
+- Every spoken idea has its own new action. Something new every 1-2 s.
+- 3 to 5 places, all in one palette, plus one hero colour for the thing the story is about.
+- The light changes at least 3 times (day, evening, night, room, rain).
+- The first frame alone makes people stop: the strange act is already going on, big, in the middle.
+- The clue is really in the picture early on.
+- The twist gets the best and widest move of the whole video.
+
+### Build
+Write story.js. examples/umbrella.js is a small complete one, examples/gallery.js shows every ready person and object. Read kit/world.js and kit/actor.js for the exact options.
+- **People:** `S.actor(look, keys)`. PEOPLE has 14 ready ones, `extra(n)` makes crowd people. New clothes, hair, hat and colours for every story; main people never look like those of the last video. Make a new look from the same parts, and add hats, clothes, poses and hand things to the kit when the story needs them. Keep the face style: white egg head, thick outline, eyebrows that act.
+  - Keys change pose, face, look and thing in the hand on the spoken word. `talk` only for the one who speaks. Everybody else reacts.
+  - Walking feet follow the distance: 1 to 1.8 m a second is a walk, over 2.3 a run by itself (`gait: "run"`), `gait: "sneak"` is on tiptoe.
+  - Whole-body acts, `act`: fall, faint, slip, lie, hop (joy), shiver, sway, spin, roll ("-fall" = to the other side). `crouch: 0..1`. Two people hug at .55 m with pose "hug". Use at least 5 different poses or acts for each main person, and one big physical laugh (slip, faint, chase) in every reel when the story allows it.
+  - Poses besides the simple ones: knock, throw, push, pull, dance, hide, beg, whisper, shhh, torch, lift, stir, flail, sign (holds up PROPS.sign).
+  - People stand on the ground and in front of or behind things, never inside them. Somebody sitting in a car seen from behind needs look "back".
+  - Crowd: 5 to 12 people behind, `{res:.5,fps:12}` to keep the file fast, laughing or shocked together.
+- **World:** house (gable, tiled Tamil house with porch, flat roof), shop, stall, palace wall, tower, throne, room, shelf, desk, table, gate, clock, lamp, car, auto, van, tree, palm, plant, hill, road, sacks, crates, chest, cash towers, coins, bunting, signs, screens. These are building stones: new sizes, colours, order and place for each story. Whatever the script names and the kit lacks is built fresh in the same way (rounded edges, thickness, texture with depth, 10 or more small details) and looked at close up first. Special buildings that belong to the story (a shop shaped like what it sells) make the video ours.
+- **Words and numbers** only on real things: `sign`, `picture`, `screen`, `PROPS.board`, bills, cheques, maps, price tags. Tamil + easy English, 1-5 words, on the spoken word, big enough for a phone for at least 1.2 s. No subtitles, no floating titles. Amounts are shown as piles that grow (`grow`). Wrong guesses get a red cross.
+- **Camera:** `shots`, one long take. `whip` fly there, `pan` fast turn into another place, `sky` up and down into a new day, `zoom` dive into a map or screen, `glide` slow big reveal, `flash` memory, `cut` nearly never. Mix them, never the same three times in a row except whip. Vary close, middle, wide, low and high. Close stops 3-4.5 m, two people 5-6.5 m, place 9-16 m. Use `hits` (small zoom) on a punch word, `shake` on a crash, `lift` to fly over things, `follow` to ride along in a chase. Nothing solid may stand between camera and subject, except on purpose as a quick pass.
+- **Light:** `moods` morning, day, evening, night, storm, room, dream, or an own list of values. Changes may run in the middle of a move.
+- **Night:** `lampLight` at each lamp, `lightPatch` in front of lit doors, `torchBeam` for a torch, `glow` for windows. Night is dark blue, never black, and faces stay readable.
+- **Close things** get `worn(texture, .3-1)`: scratches, stains, dust. New things stay clean.
+- **Effects:** `burst` money, coins, confetti, dust, rice (once, at a high point); `stream` smoke, steam, fire, water, sparkle, leaves, snow, sparks (as long as needed); `rain`. What the script needs and the kit lacks is built fresh in the same way and saved.
+- **Marks:** small logo + handle at the top left (`marks`), `sub:` the time of the spoken word "subscribe" for the bar at the end. During the ASK the story goes on with 2 or 3 living shots; the comment question may stand on a board that somebody holds. The handle may stand small on an object in 1 or 2 shots, never in a close one.
+- Everything comes from the time t alone: no Math.random, no counters kept between frames.
+
+### Sound
+events.py with few sounds, recorded ones first: `put(8.2, real('unlock_1'), .2)`, `steps('step_stone', 5, .6)` for sneaking (names: `store.py list sounds`; long ones need `cut`). Work in the WORK folder, where assets is linked. Then `python3 $K/scripts/sfx.py voice.wav cues.json events.py mix.wav` (cues.json = [[0,0],[LENGTH,LENGTH]]). Only for something that is seen (lock, door, steps, coins, till, dog, rooster, snore, crash, rain start, crowd gasp), one at a time, at most 8 a minute, best in the small gaps, none in the first 5 s, never louder than the voice. No music and no sound for camera moves, text or cuts. Then `check_sound.py raw.wav voice.wav NAME.html` must say OK four times.
+
+### Check, then send
+1. `node $K/scripts/build.mjs . NAME`
+2. `node $K/scripts/stills.mjs NAME.html all .5` and look at **every** sheet. Then faces, hands, things in the hand, words and joins large: `S=1 node ... NAME.html 3.2 17.5 ...`.
+3. Look for: people cut off or hidden, faces covered by hands, things floating or inside others, words cut or too small, empty ground or wall filling the picture, the same background for more than about 8 s, a dull or too dark stop, the action not matching the spoken words. Write the list with times, fix all of it, look again.
+4. `node $K/scripts/check_story.mjs NAME.html` must say GO.
+5. Watch the first 5 s at .25 s steps. The hook must be understood without sound.
+6. Name the 3 weakest stops and make them better.
+7. Test one short draft export in the page if something in the player was changed.
+Then send the HTML. Tell him: make the Fast Draft first, note the times that need a fix, then the Full Export; Chrome on a computer is best. Say what was not checked: sound by ear, and playing on his own device.
+Source: the story is kept inside the HTML (script tag id "source"), so a later chat can go on from that file.
+
+## Never
+- Copying a story, character, shot or line of another channel, or using known cartoon characters, real brands or real logos.
+- An HTML with a known fault.
+- Prompts or scripts as files.
