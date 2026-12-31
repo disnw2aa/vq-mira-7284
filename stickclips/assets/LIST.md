@@ -3,6 +3,7 @@ Common things are taken from here and changed (colour, size, clothes). Main peop
 Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `real('door_open_1')` in events.py. The base kit (houses, trees, cars, ready people ...) is in the skill, kit/.
 
 - objects/locker_wall.js: locker_wall: wall of numbered lockers, doors open one by one (bank, office, school)
+- people/lock_story_people.js: LOCK_THIEF, ZAMINDAR, LOCK_SELLER of the reel Lock thief
 - sounds/applause_1.mp3: applause, 15.0 s
 - sounds/bag_drop_1.mp3: bag drop, 0.4 s
 - sounds/bell_1.mp3: bell, 1.0 s
