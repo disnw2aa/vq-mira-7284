@@ -16,4 +16,4 @@
 | 2026-12-31 | text | board flickered because two surfaces were at the same depth | keep at least 4 cm between a picture and its frame |
 | 2026-12-31 | characters | open mouths showed a small black round inside, the outline went around the tongue | after any change of a face look at a large sheet of all mouths and of a talking person |
 | 2026-12-31 | acting | people stood in one pose and the video felt stiff | give each person 2-3 small actions that fit the spoken words, extra people only when the story needs them |
-| 2026-12-31 | light | too many dark night scenes | dark frames at most 2 percent, bright moonlit nights, other times of day where the story allows it |
+| 2026-12-31 | light | too many dark night scenes | no fixed number of dark scenes: the time of day and feeling in the script decide; in a dark scene face and action must be easy to see |
