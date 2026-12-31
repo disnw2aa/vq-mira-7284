@@ -114,9 +114,11 @@ Work in ~/stick/NAME. Copy the channel logo there as logo.png (assets/logos).
 Write a table with one row for each camera stop: time, spoken words, place, who does what, what stands on a real thing, camera in, size. About one stop for every 2 s. Then test it:
 - Every spoken idea has its own new action. Something new every 1-2 s.
 - 3 to 5 places, all in one palette, plus one hero colour for the thing the story is about.
-- The light changes at least 3 times (day, evening, night, room, rain).
+- **Light comes from the script** (user, 2026-12-31): write the time of day and the feeling beside each stop first, then choose the mood. There is no fixed number of dark or bright scenes. A story that plays at night may be mostly night, a day story has no night at all. Vary the light only where the story moves on in time or place.
 - The first frame alone makes people stop: the strange act is already going on, big, in the middle.
 - The clue is really in the picture early on.
+- For each person on a stop write 2 or 3 small actions that follow the spoken words (drags the lock in, hangs it, dusts his hands), not one pose. How somebody does his trick is shown, it is the fun of the story.
+- People only when the story needs them: one or two are fine. A crowd only when the words speak of many. Never fill a scene with people to make it look full (user, 2026-12-31).
 - The twist gets the best and widest move of the whole video.
 
 ### Build
@@ -124,15 +126,19 @@ Write story.js. examples/umbrella.js is a small complete one, examples/gallery.j
 - **People:** `S.actor(look, keys)`. PEOPLE has 14 ready ones, `extra(n)` makes crowd people. New clothes, hair, hat and colours for every story; main people never look like those of the last video. Make a new look from the same parts, and add hats, clothes, poses and hand things to the kit when the story needs them. Keep the face style: white egg head, thick outline, eyebrows that act.
   - Keys change pose, face, look and thing in the hand on the spoken word. `talk` only for the one who speaks. Everybody else reacts.
   - Walking feet follow the distance: 1 to 1.8 m a second is a walk, over 2.3 a run by itself (`gait: "run"`), `gait: "sneak"` is on tiptoe.
+  - Working hands: pick, rub (with PROPS.cloth), dust, scold, scratch, count. A hand list of your own is possible: `pose: [[x, y, bend], [x, y, bend, "tap"]]`. `cover: 1` puts a checked blanket round somebody who sits; hide the stool then. More hand things: PROPS.keyring, PROPS.cloth.
   - Whole-body acts, `act`: fall, faint, slip, lie, hop (joy), shiver, sway, spin, roll ("-fall" = to the other side). `crouch: 0..1`. Two people hug at .55 m with pose "hug". Use at least 5 different poses or acts for each main person, and one big physical laugh (slip, faint, chase) in every reel when the story allows it.
   - Poses besides the simple ones: knock, throw, push, pull, dance, hide, beg, whisper, shhh, torch, lift, stir, flail, sign (holds up PROPS.sign).
   - People stand on the ground and in front of or behind things, never inside them. Somebody sitting in a car seen from behind needs look "back".
-  - Crowd: 5 to 12 people behind, `{res:.5,fps:12}` to keep the file fast, laughing or shocked together.
+  - Crowd, only if the script has one: 5 to 12 people behind, `{res:.5,fps:12}` to keep the file fast, laughing or shocked together.
 - **World:** house (gable, tiled Tamil house with porch, flat roof), shop, stall, palace wall, tower, throne, room, shelf, desk, table, gate, clock, lamp, car, auto, van, tree, palm, plant, hill, road, sacks, crates, chest, cash towers, coins, bunting, signs, screens. These are building stones: new sizes, colours, order and place for each story. Whatever the script names and the kit lacks is built fresh in the same way (rounded edges, thickness, texture with depth, 10 or more small details) and looked at close up first. Special buildings that belong to the story (a shop shaped like what it sells) make the video ours.
+- **Places look lived in:** instead of empty ground a few things that belong there (store: objects/street_bits.js has clothes line, clay pots, cycle, vegetable cart, kolam, hens; shop goods, crates, plants). Only what fits the place, a few, never in front of the action. `W.bake(group)` joins things that never move, so that the export is faster.
+- **One colour family:** choose 3 or 4 matching colours for the whole video first and use them for walls, shutters, rugs, signs and clothes of the crowd. Only the hero thing and the main person stand out.
 - **Words and numbers** only on real things: `sign`, `picture`, `screen`, `PROPS.board`, bills, cheques, maps, price tags. Tamil + easy English, 1-5 words, on the spoken word, big enough for a phone for at least 1.2 s. No subtitles, no floating titles. Amounts are shown as piles that grow (`grow`). Wrong guesses get a red cross.
 - **Camera:** `shots`, one long take. `whip` fly there, `pan` fast turn into another place, `sky` up and down into a new day, `zoom` dive into a map or screen, `glide` slow big reveal, `flash` memory, `cut` nearly never. Mix them, never the same three times in a row except whip. Vary close, middle, wide, low and high. Close stops 3-4.5 m, two people 5-6.5 m, place 9-16 m. Use `hits` (small zoom) on a punch word, `shake` on a crash, `lift` to fly over things, `follow` to ride along in a chase. Nothing solid may stand between camera and subject, except on purpose as a quick pass.
-- **Light:** `moods` morning, day, evening, night, storm, room, dream, or an own list of values. Changes may run in the middle of a move.
-- **Night:** `lampLight` at each lamp, `lightPatch` in front of lit doors, `torchBeam` for a torch, `glow` for windows. Night is dark blue, never black, and faces stay readable.
+- **Light:** `moods` morning, day, evening, night, darknight, storm, room, dream, or an own list of values. Changes may run in the middle of a move.
+- **Dark scenes:** as dark as the script wants. `night` is a bright moonlit blue, `darknight` is for a really dark or scary moment. In both the face and the action must be seen at once on a phone: a lamp, torch, window or moon edge on the person.
+- **Night:** `lampLight` at each lamp, `lightPatch` in front of lit doors, `torchBeam` for a torch, `glow` for windows. Never plain black.
 - **Close things** get `worn(texture, .3-1)`: scratches, stains, dust. New things stay clean.
 - **Effects:** `burst` money, coins, confetti, dust, rice (once, at a high point); `stream` smoke, steam, fire, water, sparkle, leaves, snow, sparks (as long as needed); `rain`. What the script needs and the kit lacks is built fresh in the same way and saved.
 - **Marks:** small logo + handle at the top left (`marks`), `sub:` the time of the spoken word "subscribe" for the bar at the end. During the ASK the story goes on with 2 or 3 living shots; the comment question may stand on a board that somebody holds. The handle may stand small on an object in 1 or 2 shots, never in a close one.
@@ -144,11 +150,14 @@ events.py with few sounds, recorded ones first: `put(8.2, real('unlock_1'), .2)`
 ### Check, then send
 1. `node $K/scripts/build.mjs . NAME`
 2. `node $K/scripts/stills.mjs NAME.html all .5` and look at **every** sheet. Then faces, hands, things in the hand, words and joins large: `S=1 node ... NAME.html 3.2 17.5 ...`.
-3. Look for: people cut off or hidden, faces covered by hands, things floating or inside others, words cut or too small, empty ground or wall filling the picture, the same background for more than about 8 s, a dull or too dark stop, the action not matching the spoken words. Write the list with times, fix all of it, look again.
+3. Look for: people cut off or hidden, faces covered by hands, things floating or inside others, words cut or too small, empty ground or wall filling the picture, the same background for more than about 8 s, a stop whose light does not fit the script or hides the face or action, a door or furniture in front of a face, somebody who vanishes between two keys, the action not matching the spoken words. Write the list with times, fix all of it, look again.
 4. `node $K/scripts/check_story.mjs NAME.html` must say GO.
-5. Watch the first 5 s at .25 s steps. The hook must be understood without sound.
-6. Name the 3 weakest stops and make them better.
-7. Test one short draft export in the page if something in the player was changed.
+   Its WARN lines are for judging, not for blind fixing: dark stops are right when the script wants them; people who hold one pose get more actions unless it is planned.
+5. Mouths: one large sheet of the talking and laughing people (`S=1`). Clean outline round the whole mouth, nothing round inside it but tongue and teeth.
+6. Put about 10 of our stops beside style-notes: as rich, clear and alive as there? What is weaker is made better before sending, not after he complains.
+7. Watch the first 5 s at .25 s steps. The hook must be understood without sound.
+8. Name the 3 weakest stops and make them better.
+9. Test one short draft export in the page if something in the player was changed.
 Then send the HTML. Tell him: make the Fast Draft first, note the times that need a fix, then the Full Export; Chrome on a computer is best. Say what was not checked: sound by ear, and playing on his own device.
 Source: the story is kept inside the HTML (script tag id "source"), so a later chat can go on from that file.
 

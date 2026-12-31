@@ -9,8 +9,9 @@ Ferrari thief 1:53, tollgate boy 1:15, prisoner's chess and rice 1:29. Learn the
 | World | Rounded, thick, toy-like but rich: stones, bricks, planks and grass with real depth, window frames, sills, shutters, flower boxes, leaves one by one, gold edges. Nothing is a plain box |
 | Colour | Each story has its own small palette: cream + blue + purple, or pink + blue + gold, or lilac + yellow + teal, plus one hero colour that nothing else has (red car, red paint) |
 | Light | Low warm sun from one side, long bluish shadows, a darker picture edge. Morning, noon, evening, night and lamp-lit rooms change with the story, also in the middle of a move |
+| Measured | Average light 126 to 141 of 255, movement 3.4 to 7.4, detail in the middle of the picture 28 to 36. The first try of our lock story felt weak at 105 light and detail 26 with people in one pose; the better one had 125, 28 and 2-3 actions a person. These numbers explain the look, they are no goals: the light of each scene comes from its script |
 | Sky | Strong blue, big soft cream clouds; pink and gold in the evening; stars at night |
-| Crowd | 5 to 12 people stand behind and react together: laugh, stare, open mouth |
+| Crowd | When the story has one: 5 to 12 people stand behind and react together: laugh, stare, open mouth |
 
 ## Camera
 - One long take. Hard cuts: nearly none (one white flash and one quick jump in 113 s).
