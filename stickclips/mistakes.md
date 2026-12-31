@@ -14,3 +14,4 @@
 | 2026-12-31 | motion | flying money covered the face at the reveal | let bursts start beside or behind the person, never in front of the face |
 | 2026-12-31 | camera | a crowd person stood close to the lens and blocked the last line | hide crowd people who stand between camera and subject |
 | 2026-12-31 | text | board flickered because two surfaces were at the same depth | keep at least 4 cm between a picture and its frame |
+| 2026-12-31 | characters | open mouths showed a small black round inside, the outline went around the tongue | after any change of a face look at a large sheet of all mouths and of a talking person |
