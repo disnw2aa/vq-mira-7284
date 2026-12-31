@@ -7,6 +7,7 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - objects/key.js: key: golden key with number plate
 - objects/locker_wall.js: locker_wall: wall of numbered lockers, doors open one by one (bank, office, school)
 - objects/padlock.js: padlock: big golden lock, opens, optional price tag
+- people/dog.js: dog: flat outlined dog, moods growl happy eat wave sleep
 - people/lock_story_people.js: LOCK_THIEF, ZAMINDAR, LOCK_SELLER of the reel Lock thief
 - sounds/applause_1.mp3: applause, 15.0 s
 - sounds/bag_drop_1.mp3: bag drop, 0.4 s
