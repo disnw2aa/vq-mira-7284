@@ -2,6 +2,7 @@
 Common things are taken from here and changed (colour, size, clothes). Main people, main place and the special object of a story are made fresh, then saved here.
 Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `real('door_open_1')` in events.py. The base kit (houses, trees, cars, ready people ...) is in the skill, kit/.
 
+- objects/beero.js: beero: steel cupboard full of jewels, doors open
 - objects/key.js: key: golden key with number plate
 - objects/locker_wall.js: locker_wall: wall of numbered lockers, doors open one by one (bank, office, school)
 - objects/padlock.js: padlock: big golden lock, opens, optional price tag
