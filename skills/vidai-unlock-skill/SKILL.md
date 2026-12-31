@@ -25,6 +25,8 @@ Infographics, board writing and acting cartoon people carry the video. Picture c
 
 Skip what he already answered. Time the voice with fast Whisper first (Single: `engine/sync.py`, guide section 1. Double: `engine/join.py`, guide section 1b). Then do guide sections 1 to 4b and plan the scenes. Say in one line which question the video carries and where it is answered; if the script does not ask or answer it, suggest 2 or 3 short lines to record (guide 4b) before the picture prompts. Do NOT render yet.
 
+**Image prompts may already be there (user rule 2026-12-31):** the script pack gives them together with the script. Then never send them again: ask only for the audio and the picture sets that are missing, and go to section 4 when they are here. If the real audio needs a second set that was not planned, or one set less, say so in one line. Make prompts yourself (sections 2 and 3) only when he has none.
+
 ## 2. Choose the picture moments
 - Number of pictures = video seconds x 0.10 / 4.5. 5 minutes = 6 or 7, 8 minutes = 10 or 11, 10 minutes = 13, 15 minutes = 20. Each stays 4 to 5 seconds, tied to spoken words.
 - **Sets: 1 set (10 pictures) up to about 12 minutes, 2 sets above that. Never more than 2.** A **wide set** (4 landscape pictures for full screen) may be the second set; it is optional. With 1 set use at most those 10 pictures. For a short video still ask for 10 and use the best ones.
@@ -37,7 +39,7 @@ Skip what he already answered. Time the voice with fast Whisper first (Single: `
   - `card` tall white frame: everything else
 - Never two picture scenes back to back. Every other person and place is drawn as a cartoon (guide section 3).
 
-## 3. Tell the user what is needed (mandatory), in the chat only, never as a .txt file
+## 3. Tell the user what is needed (only when he has no image prompts yet), in the chat only, never as a .txt file
 1. One line: "Your 8:07 video needs 10 pictures = 1 set (1 set = one big image with 10 pictures). Make it 16:9 in 2K, 2752 x 1536 px."
 2. One table per set: picture number (row 1 = 1 to 5, row 2 = 6 to 10), what it shows, the script line it is for.
 3. One copy-ready prompt per set in its own text block, from this template:
@@ -97,7 +99,7 @@ IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full
 - Change the picture as soon as the topic changes.
 
 ## 5. Check, render, deliver
-Guide sections 9 and 10. Look at stills of the freshly made people and places yourself; send them only if he asked for sample frames. `analyze.py` must show pictures at 12% or less. **In the same reply as the MP4, always send title, description and the thumbnail prompt (text only, no picture) too, without asking (user rule 2026-12-26): guide section 10.** Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
+Guide sections 9 and 10. Look at stills of the freshly made people and places yourself; send them only if he asked for sample frames. `analyze.py` must show pictures at 12% or less. **In the same reply as the MP4, always send the remaining things too, without asking: titles, description, hashtags, tags and pinned comment (user rule 2026-12-31): guide section 10.** The thumbnail prompt (text only, no picture) came with the script: send it only if he does not have it. Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
 If he later replaces pictures: cut them again, change only `IMGS`, run analyze, render again.
 
 ## 6. Idea list (only when he sends a channel link, titles or ideas, or asks for topics)

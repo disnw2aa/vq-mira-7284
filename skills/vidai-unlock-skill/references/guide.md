@@ -355,11 +355,11 @@ Speed: about 0.6 to 1 second of rendering per second of video on 2 cores.
 
 ## 10. Deliver
 Tell the user at the start how many minutes the job should take, and at the end how many it took. Send the MP4. Say: length, the measured mix (infographics / pictures / cartoon, Tamil / English), where the sounds are, and any claim in the script you could not verify. Say that the timing comes from Whisper on his own voice. 
-**Always in the same reply, without asking (user rule 2026-12-26):**
+**Always in the same reply, without asking: the things that did not come with the script (user rules 2026-12-26 and 2026-12-31):**
 1. **Titles:** 3, best marked. If the script pack of this video already has titles, use the same ones.
-2. **Description** in one copy box, complete: real chapter times (from the first phrase of each part in `phrases.json`, first one 0:00, none for the thank-you ending), sources with links, hashtags. Never leave "[time]" in it. Add "Map: DataMeet, CC BY 4.0" when a map is used. The secret is never told in title, first lines, points or chapter names.
+2. **Description** in one copy box, complete: real chapter times (from the first phrase of each part in `phrases.json`, first one 0:00, none for the thank-you ending), sources with links, hashtags. If the script was written in another chat, look the sources up again on the web; never invent a link. Never leave "[time]" in it. Add "Map: DataMeet, CC BY 4.0" when a map is used. The secret is never told in title, first lines, points or chapter names.
 3. **Tags** and **pinned comment**, each in its own copy box.
-4. **Thumbnail prompt only, never a finished picture:** one copy-ready image prompt in its own copy box in the chat. Follow section 9 of the script file exactly as it is written there; if the script pack of this video already has the prompt, send the same one. Do not change those thumbnail rules.
+4. **Thumbnail prompt: only if he did not get it with the script.** Text only, never a finished picture: one copy-ready image prompt in its own copy box in the chat. Follow section 9 of the script file exactly as it is written there. Do not change those thumbnail rules.
 If the script file is not in the chat, read it in the repo: `skills/script-writer/vidai-unlock-script-writer.md`.
 
 Only when he asks for a finished picture:
