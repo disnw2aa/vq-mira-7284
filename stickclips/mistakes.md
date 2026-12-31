@@ -12,3 +12,4 @@
 | 2026-12-31 | text | words on a held-up board were outside of it | after any change of a board or sign look at it large, the words must stand in the middle |
 | 2026-12-31 | objects | furniture of a later scene stood in front of the main person | show a thing only from the scene that needs it, look at each stop for something in front of the person |
 | 2026-12-31 | motion | flying money covered the face at the reveal | let bursts start beside or behind the person, never in front of the face |
+| 2026-12-31 | camera | a crowd person stood close to the lens and blocked the last line | hide crowd people who stand between camera and subject |
