@@ -23,9 +23,9 @@ If the user has not said what he wants, ask only this:
 > **A)** Suggest topics  **B)** Make a better version of a YouTube video (send link + SRT)  **C)** Your own topic
 
 Ask this too, in the same message, if he has not said it:
-> **Voice:** Single (female or male)?  or  **Two voices** (female Leda + male Enzo)?
+> **Voice:** Single (female or male)?  or  **Two voices** (female Leda + male Brio)?
 
-**Single:** everything works as written in this file. **Two voices:** the same, but section 13 has its own sentence layout, speaking styles and voice cuts.
+**Single:** everything works as written in this file. **Two voices:** the same, with the same flowing paragraphs. Section 13 adds the turns, the join map and the male voice.
 
 Then always in this order:
 1. Research (section 3)
@@ -276,7 +276,7 @@ Base: spoken patterns measured in 10 scripts of the similar channel (2,355 sente
 | இரண்டு ஆண்டுகளுக்குப் பிறகு | ரெண்டு வருஷம் கழிச்சு |
 | அவர்களுடைய | அவங்களோட |
 
-### The rhythm (single voice)
+### The rhythm (single voice and two voices)
 The voice stops at every full stop and every new line. Many tiny lines made it sound robotic and jerky, so sentences must flow (user rule 2026-12-30, tested with Leda and he liked it).
 - **Write in paragraphs:** 2 to 4 sentences in one paragraph, about 20 to 50 words, one thought or one moment. One empty line between two paragraphs.
 - **Join the way people talk:** put 2 or 3 small thoughts in one sentence with commas and spoken joins (அதனால, அப்புறம், ஏன்னா, அப்படியே). Average **7 to 9 words** a sentence. Up to 16 is normal, never over 24.
@@ -330,7 +330,7 @@ Words needed = **minutes wanted x voice speed (words per minute)**.
 | 15 min | 1,800 |
 
 Choose: 12 to 13 for one person or one event, 14 to 15 for two leaders or a long history with enough turns.
-For another voice (Enzo, two voices) the speed is not measured yet: count with 116 to 121.
+For the male voice (Brio) and for two voices the speed is not measured yet: count with 116 to 121.
 
 In the beat sheet, mark 2 short blocks as "can cut", in case the voice runs long.
 
@@ -479,7 +479,7 @@ The first 3 matter most. Only tags the video is really about. No long lists, no 
 9. **Fact table:** claim, source, status
 
 ### Speaking style (copy box)
-He tested this style with Leda and likes it: send it word for word, do not add or remove lines. Only for a boy host: "young man" and "beside him".
+He tested this style with Leda and likes it: send it word for word, do not add or remove lines. For a male host use the voice **Brio** with the Brio style of section 13.
 ```
 Speak natural, everyday Tamil, like a young woman telling a true story to a friend sitting beside her. Warm, relaxed and respectful.
 Let the sentences flow into each other in one breath. Do not stop after every sentence. Pause only at the end of a paragraph, or just before a big surprise.
@@ -496,27 +496,25 @@ Changes: change only what he asks, then run the check again. If a name or number
 Save the script as a private working copy and run this on it when code is available (do not send that copy), and fix what it finds:
 ```python
 import re,sys
-two=len(sys.argv)>2     # python3 check.py script.txt          single voice, paragraphs
-t=open(sys.argv[1],encoding='utf-8').read()     # python3 check.py script_check.txt two     two voices, one sentence per line
-L=[x.strip() for x in (t.split('\n') if two else re.findall(r'[^.?!\n]+[.?!]*',t)) if x.strip()]     # sentences
+t=open(sys.argv[1],encoding='utf-8').read()     # python3 check.py script.txt     two voices: script_check.txt from section 13
+L=[x.strip() for x in re.findall(r'[^.?!\n]+[.?!]*',t) if x.strip()]     # sentences
 W=[len(l.split()) for l in L]; n=sum(W)
 print('words',n,'| minutes at 117/121/127:',*[round(n/s,1) for s in (117,121,127)],'(want 12-15)')
-print('average words per sentence',round(n/len(L),1),'(want 5-7)' if two else '(want 7-9)')
-if not two:
-    P=[p for p in re.split(r'\n\s*\n',t) if p.strip()]; k=[len(p.split()) for p in P]
-    print('paragraphs',len(P),'| short lines alone:',sum(x<=4 for x in k),'(want 5-9)')
-    for p,x in zip(P,k):
-        if x>60: print('LONG PARAGRAPH',x,p[:60])
-    for i in range(2,len(W)):
-        if max(W[i-2:i+1])<=4: print('3 TINY SENTENCES IN A ROW',i-1,L[i-2],L[i-1],L[i])
+print('average words per sentence',round(n/len(L),1),'(want 7-9)')
+P=[p for p in re.split(r'\n\s*\n',t) if p.strip()]; k=[len(p.split()) for p in P]
+print('paragraphs',len(P),'| short lines alone:',sum(x<=4 for x in k),'(want 5-9)')
+for p,x in zip(P,k):
+    if x>60: print('LONG PARAGRAPH',x,p[:60])
+for i in range(2,len(W)):
+    if max(W[i-2:i+1])<=4: print('3 TINY SENTENCES IN A ROW',i-1,L[i-2],L[i-1],L[i])
 for i,(l,w) in enumerate(zip(L,W),1):
-    if w>(16 if two else 24): print('LONG',i,w,l)
+    if w>24: print('LONG',i,w,l)
     if re.search(r'[%₹$&/()\[\]{}*#0-9A-Za-z]|[\U0001F300-\U0001FAFF]',l): print('SYMBOL/ENGLISH',i,l)
     if i>1 and l.split()[0]==L[i-2].split()[0] and l.split()[0] in('ஆனா','அப்போ','ஏன்'): print('REPEAT',i,l)
 e=[re.sub(r'[.?!,]+$','',l).split()[-1] for l in L]
 for i in range(2,len(e)):
     if e[i]==e[i-1]==e[i-2]: print('SAME ENDING x3',i+1,L[i])
-short=sum(w<=4 for w in W); print('very short sentences',round(100*short/len(L)),'% (want 27-45)' if two else '% (want 15-27)')
+short=sum(w<=4 for w in W); print('very short sentences',round(100*short/len(L)),'% (want 15-27)')
 print('starts with ஆனா:',sum(l.startswith('ஆனா') for l in L),'(want under',max(1,len(L)//25),')')
 rude={'நீ','உன்','உனக்கு','உன்னோட','அவன்','அவள்','அவனுக்கு','அவனோட','இவன்','இவள்','வந்தான்','சொன்னான்','போனான்','பாரு','சொல்லு','யோசி','வா','போ','டேய்'}
 for i,l in enumerate(L,1):
@@ -537,7 +535,7 @@ Then read it as a viewer:
 - [ ] No part is only date and result? Each has a person, a problem and a choice?
 - [ ] 3 little-known facts and one emotional moment, all checked?
 - [ ] One object from start to end, two "imagine" scenes?
-- [ ] Read aloud: does every line sound like talking, with no book Tamil? Single voice: do the sentences flow, with no row of tiny lines?
+- [ ] Read aloud: does every line sound like talking, with no book Tamil? Do the sentences flow, with no row of tiny lines?
 - [ ] Is every line in the வாங்க, போங்க respect way, for viewers, leaders and common people?
 - [ ] One line a viewer would repeat to a friend?
 - [ ] Title scores 8 or more? Thumbnail passes the one-second test?
@@ -557,32 +555,16 @@ If one answer is no, fix it before sending. If something could not be checked, t
 
 ## 13. Two-voice mode (only when he chose "Two voices")
 
-Female voice: **Leda**. Male voice: **Enzo**. These are only the names of the TTS voices: never say them in the script. The hosts say "நீங்க" to each other, with the same வாங்க, போங்க respect.
+Female voice: **Leda**. Male voice: **Brio** (user rule 2026-12-31). These are only the names of the TTS voices: never say them in the script. The hosts say "நீங்க" to each other, with the same வாங்க, போங்க respect.
 Everything from sections 1 to 12 stays: length, hook, secret, 3 hints, disclaimer, subscribe line, language, checks. Only this is added or different.
 
-### Rhythm for two voices (not the flowing paragraphs of section 8, until he has tested them with both voices)
-- One sentence per line. Average **5 to 7 words** a sentence. About 1 in 3 is very short (up to 4 words). None over 16.
-- **Long, short, hit:** set the scene in 8 words, turn in 4, hit in 2. Example: "அன்னைக்கு ஊரே அவர் பின்னாடி நின்னுச்சு. ஓட்டு எண்ணினாங்க. தோத்துட்டாரு."
-- Before a big fact, stop with a tiny line: "கொஞ்சம் பொறுங்க." / "இங்க பாருங்க."
-
-**Style sample** (style only, check facts again before use):
-```
-ஒரு மேடை.
-கையில ஒரு மைக்.
-முன்னாடி ஆயிரக்கணக்கான பேர்.
-அங்க அவர் கேட்ட ஒரே ஒரு கேள்வி, ஒரு பெரிய கட்சிய ரெண்டா உடைச்சது.
-அவர் பதவி கேக்கல.
-பணமும் கேக்கல.
-அப்போ என்ன கேட்டாரு?
-கொஞ்சம் பொறுங்க.
-அந்த வார்த்தை இந்த கவருக்குள்ள இருக்கு.
-கடைசியில திறக்கலாம்.
-```
+### Rhythm for two voices
+The flowing paragraphs of section 8, for both voices (user rule 2026-12-31): 2 to 4 sentences in a paragraph, average 7 to 9 words a sentence, a short line alone only for a big surprise. A turn has 1 to 4 paragraphs and always ends with a finished thought.
 
 ### Who says what
 - **Both explain, each one different things.** Each host gets full topics, not one line each. Example: she tells Vijayakanth's story, he tells Kamal's story.
 - **15 to 25 turns in the whole video.** A normal turn is 20 to 45 seconds. The change comes with the bridge between two topics: one closes a question, the other opens the next.
-- Short talk between them only where it is alive: welcome, a surprise, a guess game, two sides of one question, the answer, the ending. There a turn may be 1 to 3 lines.
+- Short talk between them only where it is alive: welcome, a surprise, a guess game, two sides of one question, the answer, the ending. There a turn may be 1 to 3 sentences.
 - The other host also asks the doubt that the viewer has at this moment, or brings a surprise fact. No empty lines like "அப்படியா?" or "ஆமா" alone: a single word recorded alone sounds wrong.
 - Share: each voice 40 to 60% of the words. Change from video to video who starts, who gives the hints and who opens the answer.
 - **Never one host for one party.** Both tell good and bad about every side. In a comparison, mix who tells whose story.
@@ -592,53 +574,40 @@ Everything from sections 1 to 12 stays: length, hook, secret, 3 hints, disclaime
 ### Write the join map first
 The join map is the full script in the right order. The video skill needs it to join both voices.
 ```
-F1 both | first line of the turn
-second line of the same turn
-M1 | first line of his turn
-F2 new | first line of a new topic
+F1 both | first paragraph of the turn
+second paragraph of the same turn
+M1 | first paragraph of his turn
+F2 new | first paragraph of a new topic
 ```
 - `F` = female, `M` = male. Numbers go up for each voice: F1, F2, F3 and M1, M2, M3. Never the same number twice.
 - `both` = both hosts are in the frame here, about 30% of the video, only where it fits: welcome, handing over, talking to each other, surprise, guess game, comparing, the answer, the ending. Everywhere else only the speaker is seen.
 - `new` = a new topic starts here (the video skill makes a slightly longer pause).
-- One sentence per line. No other signs, notes or empty turns.
+- **One paragraph per line:** all its sentences stay together on that line. No other signs, notes or empty turns.
 
 ### Then make the two voice scripts from the map
-Copy the lines exactly, change nothing. **One empty line between two turns**, so that the voice makes a pause there and the cut is clean. **No F1 or M1 in the voice scripts**: the voice would read it aloud.
+Copy the paragraphs exactly, change nothing. **One empty line between two paragraphs and between two turns**, so that the voice makes a pause there and the cut is clean. **No F1 or M1 in the voice scripts**: the voice would read it aloud.
 
 ### What to send (instead of points 1 and 2 of section 11), all in chat, each in its own copy box
 1. **Leda script** (only her lines)
 2. **Leda speaking style**
-3. **Enzo script** (only his lines)
-4. **Enzo speaking style**
+3. **Brio script** (only his lines)
+4. **Brio speaking style**
 5. **Join map** (the full script with numbers). Tell him: "Keep this. Paste it into the video skill together with both audios."
-6. **Voice cuts** for each voice: pieces of about 2 minutes, only at the end of a turn: "Leda piece 1 ends at: [last line]". Same voice and same style for every piece, and upload the pieces in order.
+**No voice cuts:** he generates each voice in one go, one audio for Leda and one for Brio (user rule 2026-12-31). Tell him to listen to the start, the middle and the last minute of both, and to generate a voice again if it sounds jerky or changes.
 
 Say the word count of each voice and of both together, and the expected minutes.
 If he changes a line later, change it in the voice script **and** in the join map.
 
-**Leda speaking style**
+**Leda speaking style:** exactly the box of section 11, word for word. It is the same style in Single and in two voices.
+
+**Brio speaking style**
 ```
-Speak in natural, everyday spoken Tamil, like a smart young woman telling a true story to people she respects. Always use the respectful "வாங்க, போங்க" way of speaking: polite, warm and friendly, never rude, bossy or too casual. Curious and confident. Not like a news reader, not like an advertisement.
-Start with energy and surprise in the first 20 seconds.
-Keep a medium, steady pace with clear words.
-Pause a little before a big number, a name or a surprise.
-Raise the voice slightly on questions.
-In sad moments, go slower and softer, with no drama.
-When the answer is revealed, slow down and stress the key word.
-Say every leader's name with respect. Stay neutral about every leader and party. No teasing, mocking or angry tone.
-End warm and friendly.
+Speak natural, everyday Tamil, like a male host telling a true story to a friend sitting beside him. Warm, relaxed and respectful.
+Let the sentences flow into each other in one breath. Do not stop after every sentence. Pause only at the end of a paragraph, or just before a big surprise.
+Let the pitch rise and fall naturally. Say some words faster and some slower, as people do in real talk.
+Do not read word by word. No news reader tone, no advertisement tone, no drama.
 ```
-**Enzo speaking style**
-```
-This is one side of a friendly conversation between two hosts who explain a true story together. You are the male host. You only hear your own lines here, but speak as if your friend is sitting next to you and has just finished talking.
-Speak in natural, everyday spoken Tamil, like telling a true story to people you respect. Always use the respectful "வாங்க, போங்க" way of speaking: polite, warm and friendly, never rude, bossy or too casual. Curious and calm. Not like a news reader, not like an advertisement.
-Keep a medium, steady pace with clear words, the same speed and the same loudness from start to end. Keep exactly the same voice and tone in every piece.
-At every empty line, stop for about one second. Then start fresh, as if you answer your friend.
-Pause a little before a big number, a name or a surprise. Raise the voice slightly on questions.
-In sad moments, go slower and softer, with no drama. When the answer is revealed, slow down and stress the key word.
-Say every leader's name with respect. Stay neutral about every leader and party. No teasing, mocking or angry tone.
-```
-**Always send both styles, complete, each in its own copy box.** Never send one style and ask him to change words. **Leda's two-voice style is always word for word the one above** (he tested it and it is perfect). It is not the Single style of section 11. Never reword it, never add or remove a line. In Enzo's style say only "male host": no young, old, man or boy, because that makes the age of his voice change. Only in Enzo's style may the mood lines change to fit the story; keep the first line, the pace line and the empty-line rule.
+**Always send both styles, complete, each in its own copy box,** word for word, no lines added or removed. Never send one style and ask him to change words. In Brio's style say only "male host": no young, old, man or boy, because that makes the age of his voice change.
 
 **First two-voice video:** send a 1-minute test first (4 to 6 turns, same boxes), so that he can hear if both voices fit together.
 
@@ -656,7 +625,7 @@ for l in open(sys.argv[1],encoding='utf-8'):
 for v in 'FM':
     k=[t[1] for t in T if t[0]==v]
     if k!=list(range(1,len(k)+1)): print('NUMBERS WRONG',v,k)
-    open({'F':'leda.txt','M':'enzo.txt'}[v],'w',encoding='utf-8').write('\n\n'.join('\n'.join(t[3]) for t in T if t[0]==v))
+    open({'F':'leda.txt','M':'brio.txt'}[v],'w',encoding='utf-8').write('\n\n'.join('\n\n'.join(t[3]) for t in T if t[0]==v))
 w=lambda t:sum(len(l.split()) for l in t[3]); n=sum(map(w,T))
 print('turns',len(T),'(want 15-25 in a 12 minute video) | Leda',round(100*sum(w(t) for t in T if t[0]=='F')/n),'% (want 40-60)')
 print('both in the frame',round(100*sum(w(t) for t in T if 'both' in t[2])/n),'% (want about 30)')
@@ -665,7 +634,7 @@ for a,b in zip(T,T[1:]):
 for t in T:
     if w(t)<3: print('TOO SHORT ALONE',t[0],t[1],t[3])
     if w(t)>110: print('LONG TURN, over about 55 seconds',t[0],t[1])
-open('script_check.txt','w',encoding='utf-8').write('\n'.join(l for t in T for l in t[3]))   # run the check of section 12 on this file, with the word two after its name
+open('script_check.txt','w',encoding='utf-8').write('\n\n'.join(l for t in T for l in t[3]))   # run the check of section 12 on this file. Short talk turns may add a few short lines
 ```
 - [ ] Do both explain something real, and does nobody only say yes?
 - [ ] Does every turn change come with a bridge or a question, never in the middle of a thought?
