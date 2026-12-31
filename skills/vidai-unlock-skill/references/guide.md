@@ -21,18 +21,18 @@ Every new shell call needs the exports again: keep them in `env.sh` and run `. .
 
 ## 1b. Double mode: two voices (only when the user chose Double)
 Single mode never uses this section. Everything else in this guide is the same for both modes.
-1. Save the join map as `join_map.txt`, exactly as he pasted it. One turn after the other: `F` = girl, `M` = boy. `both` = both hosts in the frame here, `new` = a new topic starts.
+1. Save the join map as `join_map.txt`, exactly as he pasted it. One line = one paragraph with 2 to 4 sentences (older maps: one sentence per line, that works too). One turn after the other: `F` = girl, `M` = boy. `both` = both hosts in the frame here, `new` = a new topic starts.
 ```
-F1 both | first line of the girl
-next line of the same turn
-M1 | first line of the boy
+F1 both | first paragraph of the girl
+next paragraph of the same turn
+M1 | first paragraph of the boy
 F2 new | ...
 ```
    If he sends no map, only a script that shows who says what, write the map yourself. If nobody can tell who says a line, ask him.
 2. Set the same `VID_...` exports as in section 1, then run (instead of `prep` and `sync.py`, never after it):
 ```
-python3 engine/join.py join_map.txt --girl leda1.wav leda2.wav --boy enzo.wav --check     # only checks
-python3 engine/join.py join_map.txt --girl leda1.wav leda2.wav --boy enzo.wav             # joins
+python3 engine/join.py join_map.txt --girl leda.wav --boy brio.wav --check     # only checks
+python3 engine/join.py join_map.txt --girl leda.wav --boy brio.wav             # joins. A voice in pieces: --girl leda1.wav leda2.wav
 ```
    - Fast Whisper matches each voice only with its own lines. Doubtful lines are heard again and written down. Then each turn is cut in the silence, put in order, made equally loud, with a short pause between turns: 0.2 s, 0.15 s after a question, 0.3 s after "...", 0.36 s before a new topic. Long silences inside a turn are cut to 0.4 s; no word is touched. He asked for these little gaps. `--pause 0.8` makes all of them shorter, `--pause 1.3` longer, only when he asks.
    - It writes `voiceover.wav` (0.1 s gap included), `script.txt`, `phrases.json`, `turns.json`. The times are exact.

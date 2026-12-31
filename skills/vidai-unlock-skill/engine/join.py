@@ -1,5 +1,5 @@
 """Two voices: takes both recordings and the join map, checks every line, cuts each turn in the silence and joins them in order.
-   python3 engine/join.py join_map.txt --girl leda.wav [leda2.wav ...] --boy enzo.wav [...]        several pieces of one voice: give them in order
+   python3 engine/join.py join_map.txt --girl leda.wav [leda2.wav ...] --boy brio.wav [...]        several pieces of one voice: give them in order
    --check  only check, do not join        --pause 0.8 shorter, 1.3 longer pauses        --speed-girl 1.03 --speed-boy 1.05  small speed change (0.92 to 1.08)
 join_map.txt: one turn after the other, F = girl, M = boy. More lines without a number belong to the same turn. 'both' = both hosts in the frame here, 'new' = a new topic starts
    F1 both | first line          M1 | first line          F2 new | ...
@@ -8,7 +8,7 @@ import os, sys, re, json, wave, subprocess, argparse, difflib
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 ap = argparse.ArgumentParser(); ap.add_argument('map'); ap.add_argument('--girl', nargs='+', required=True); ap.add_argument('--boy', nargs='+', required=True); ap.add_argument('--check', action='store_true'); ap.add_argument('--speed-girl', type=float, default=1.0); ap.add_argument('--speed-boy', type=float, default=1.0); ap.add_argument('--pause', type=float, default=1.0); ap.add_argument('--relisten', type=int, default=10); a = ap.parse_args()
-OUT = {k: os.environ.get(v, d) for k, v, d in (('aud', 'VID_AUDIO', 'voiceover.wav'), ('script', 'VID_SCRIPT', 'script.txt'), ('ph', 'VID_PHRASES', 'phrases.json'))}; BASE = os.path.dirname(os.path.abspath(OUT['ph'])); NAME = {'girl': 'girl (Leda)', 'boy': 'boy (Enzo)'}
+OUT = {k: os.environ.get(v, d) for k, v, d in (('aud', 'VID_AUDIO', 'voiceover.wav'), ('script', 'VID_SCRIPT', 'script.txt'), ('ph', 'VID_PHRASES', 'phrases.json'))}; BASE = os.path.dirname(os.path.abspath(OUT['ph'])); NAME = {'girl': 'girl (Leda)', 'boy': 'boy (Brio)'}
 
 # 1. the map
 turns = []

@@ -18,7 +18,7 @@ Infographics, board writing and acting cartoon people carry the video. Picture c
 1. **Ask this one question first:** "Who speaks in this video?" with the choices **Single: girl** / **Single: boy** / **Double: girl and boy**.
 2. **After his answer, ask in one or two lines only for what is needed:**
    - **Single:** the voiceover audio and the full script.
-   - **Double:** both voices (girl = Leda, boy = Enzo, all pieces in order) and the **join map** (the F1 / M1 list from the script writer).
+   - **Double:** both voices (girl = Leda, boy = Brio, one audio each; if a voice comes in pieces, all pieces in order) and the **join map** (the F1 / M1 list from the script writer).
    - Optional, in the same message: another channel name for the greeting and ending (default விடை Unlock, spoken "விடை அன்லாக்") and the main person's name.
 
 **Fixed defaults, never ask (user rule 2026-12-28):** small sounds = few (`SOUND['mode'] = 'auto'`), and the full video directly, no sample frames sent to him first. Do it another way only when he says so himself. You still look at your own stills and sheets before rendering (guide section 9).
