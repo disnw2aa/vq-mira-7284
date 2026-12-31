@@ -409,4 +409,5 @@ def char(fr, look, cx, ground, t, pose='down', speak=False, flip=False, scale=1.
     if alpha < .99: spr = spr.copy(); spr.putalpha(spr.getchannel('A').point(lambda v: int(v * alpha)))
     sh = shadow_img(int(150 * scale)); fr.paste(sh, (int(cx - sh.width / 2), int(ground - sh.height / 2 + 4)), sh); fr.paste(spr, (int(cx - spr.width / 2), int(ground - PY * scale + b)), spr)
     import vid_core as VC
+    if VC.REC is not None and alpha > .5: h_ = tall(look, sit) * scale; q_ = PEOPLE[look]['head'] * scale; VC.FACES.append((cx - 52 * q_, ground - h_ + 48 * q_, cx + 52 * q_, ground - h_ + 146 * q_, look))
     if VC.REC is not None and alpha > .9: h = tall(look, sit) * scale; w = (96 if not PEOPLE[look].get('child') else 78) * scale; e = pose.split('>')[-1].split(':')[0]; r = {'point': 60, 'give': 100, 'vote': 90, 'wave': 34}.get(e, 0) * scale; VC.REC.append((cx - w - (r if flip else 0), ground - h, cx + w + (0 if flip else r), min(ground, 1040), 'char'))

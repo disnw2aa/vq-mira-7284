@@ -29,21 +29,28 @@ def make(n):
     if n == 'marker': t = tt(.9); return norm(band(noise(.9), 1400, 5200) * (.25 + .75 * np.clip(np.sin(t * 26) * np.sin(t * 7 + 1), 0, 1)) * np.sin(np.pi * t / .9) ** .4)
     if n == 'thud': t = tt(.4); return norm(np.sin(2 * np.pi * (70 * t - 30 * t * t)) * np.exp(-t * 11))
     if n == 'click': t = tt(.05); return norm(band(noise(.05), 1500, 7000) * np.exp(-t * 130))
+    if n == 'crowd':      # many people far away, slow swells and a few claps
+        m = int(4.5 * SR); t = np.arange(m) / SR; x = sum(band(rng.normal(0, 1, m), lo, hi) * (.65 + .35 * np.sin(2 * np.pi * sp * t + lo)) / np.sqrt(hi - lo) for lo, hi, sp in ((350, 700, .31), (700, 1300, .47), (1300, 2300, .7)))
+        for k in rng.integers(0, m - 2500, 160): x[k:k + 2400] += band(rng.normal(0, 1, 2400), 900, 3500) * np.exp(-np.arange(2400) / 420) * rng.uniform(.3, 1.1) * x.std()
+        return norm(x * np.sin(np.pi * t / 4.5) ** .6)
+    if n == 'truck': t = tt(3.4); return norm((sum(np.sin(2 * np.pi * f * t + 2 * np.sin(2 * np.pi * 3.1 * t)) / k for k, f in enumerate((62, 93, 124, 186), 1)) + band(noise(3.4), 80, 420) * 3) * ((t / 3.4) ** 1.6 * .9 + .1) * np.clip((3.4 - t) / .7, 0, 1))
+    if n == 'horn': t = tt(.75); return norm(sum(np.sin(2 * np.pi * f * k * t) / k ** 1.5 for f in (330, 415) for k in (1, 2, 3, 4)) * np.clip(np.minimum(t / .03, (.75 - t) / .12), 0, 1))
     raise ValueError(f'unknown sound {n!r}')
 
 
-NAMES = ['whoosh', 'pop', 'ding', 'stamp', 'paper', 'crack', 'coins', 'tick', 'tada', 'marker', 'rise', 'cheer', 'thud', 'click']
+NAMES = ['whoosh', 'pop', 'ding', 'stamp', 'paper', 'crack', 'coins', 'tick', 'tada', 'marker', 'rise', 'cheer', 'thud', 'click', 'crowd', 'truck', 'horn']
 INFO = {'coins': 'coins', 'split': 'coins', 'domino': 'thud', 'race': 'cheer', 'breaking': 'whoosh', 'paper': 'paper', 'gauge': 'rise', 'count': 'ding', 'assembly': 'ding', 'scale': 'thud', 'beforeafter': 'ding'}
 
 
 def plan(V):
-    """few sounds on the biggest moments only"""
+    """few sounds on the biggest moments only, never in a sad scene"""
     if V.SOUND.get('mode') == 'off': return []
     man = [(V.A(a), n, v, 99) for n, a, v in V.SND]
     if V.SOUND.get('mode') == 'manual': return sorted(man)
     c = list(man)
     for i, s in enumerate(V.SPECS):
-        if s['trans'] != 'fade' and i: c.append((V.SB[i] - .28, 'whoosh', 1, 1))
+        if s['bg'].split('@')[0] == 'rain' or any(q[0] == 'ic' and q[1] == 'ribbon' for q in s['items']) or any(len(q) > 5 and (q[5] or {}).get('face') in ('sad', 'crying') for q in s['chars']): continue      # sad = silent
+        if s['trans'] in ('up', 'flash') and i: c.append((V.SB[i] - .28, 'whoosh', 1, 1))
         for q in s['items']:
             k = q[0]
             if k == 'stamp': c.append((V.A(q[3]) + .12, 'stamp', 1, 8))

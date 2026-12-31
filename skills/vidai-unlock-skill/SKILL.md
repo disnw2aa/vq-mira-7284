@@ -7,7 +7,7 @@ description: "Builds the Vidai Unlock channel's Tamil 2D cartoon political expla
 
 Hosts: a girl (main) and a boy, both in blue, yellow and orange. The voice decides who speaks. **Single mode** = one host leads the video. **Double mode** = two voices, both explain (guide section 1b).
 
-Infographics, board writing and acting cartoon people carry the video. Picture cards are only for the biggest moments: **10% of the video time, never above 12%, 1 set of 10 pictures, 2 sets at the very most.** The host, charts and pictures never stay in the same place.
+Infographics, board writing and acting cartoon people carry the video. Picture cards are only for the biggest moments: **10% of the video time, never above 12%, 1 set of 10 pictures, 2 sets at the very most.** The host, charts and pictures never stay in the same place. **Look: guide section 5b** (big acting leaders, text up, bright, calm camera).
 
 **Read `references/guide.md` fully before working.** It holds the style, the rule that no person or place is skipped, the scene language, the checks and the render steps. This file adds only the picture work.
 
@@ -93,7 +93,7 @@ IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full
 # first phrase of the scene : [(picture, in, out, style[, (x, y)])]     style: card duo tv paper round full
 ```
 - Places come with the style (written for a host on the left): card (1570,520), duo (985,480) and (1500,505), tv (1340,500), paper (1420,550), round (1430,510). `side='R'` in `Sc(...)` moves picture and host to the other side. A fifth value `(x, y)` sets another place.
-- While a picture shows, pills, icons, badges and infographics move into the free space between host and picture and wrap by themselves. A pill written straight under a picture stays there as its name. With `duo` put pills under the pictures (y 870 to 895). Host x 330 to 380, infographics `'w': 680` or less.
+- While a picture shows, pills, icons, badges and infographics move into the free space between host and picture and wrap by themselves. A pill written straight under a picture stays there as its name. With `duo` put pills over the pictures (y 80 to 110): nothing to read goes below y 864. Host x 330 to 380, infographics `'w': 680` or less.
 - `full` hides the host and people; heading and pills stay on top. A tall picture used as `full` is shown in the middle on a soft background, so prefer the wide set.
 - `env`, `fort`, all flag items, `stamp`, `glass` do not make room by themselves: keep them clear of the picture.
 - Change the picture as soon as the topic changes.

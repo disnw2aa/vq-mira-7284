@@ -163,6 +163,7 @@ def custom(name):
 
 @lru_cache(None)
 def icon(name):
+    if name.startswith('flip:'): return icon(name[5:]).transpose(Image.FLIP_LEFT_RIGHT)      # 'flip:lorry' looks to the left
     if name in CUSTOM: return custom(name)
     simple = {'star': lambda: A.icon_star(300), 'ballot': A.icon_ballot, 'bulb': A.icon_bulb, 'chair': A.icon_chair,
               'film': A.icon_film, 'blueprint': A.icon_blueprint, 'mountain': A.icon_mountain,

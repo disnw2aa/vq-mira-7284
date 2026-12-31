@@ -17,6 +17,7 @@ from vid_people import char, folk, man, cast
 import vid_bg as VBG, vid_kit as KIT
 import vid_board as VB
 import vid_place as PL
+import vid_story as ST
 
 PH = json.load(open(os.environ['VID_PHRASES'], encoding='utf8'))
 SEQ = ['talk', 'talkR', 'down', 'talk', 'point', 'talkR']
@@ -50,7 +51,7 @@ def typed_img(text, n, size, kind): return pill(''.join(graphemes(text)[:n]), si
 def tag(fr, t, text, a, b=None, size=54, y=100, kind='gold', x=None):
     a, b = A(a), A(b)
     if t < a or (b is not None and t > b + .25): return
-    full = pill(text, size, kind); g = len(graphemes(text)); n = int(clamp((t - a) / min(.045 * g, .9)) * g) + 1; im = typed_img(text, min(n, g), size, kind); al = 1.0
+    full = pill(text, size, kind); g = len(graphemes(text)); n = int(clamp((t - a) / min(.02 * g, .3)) * g) + 1; im = typed_img(text, min(n, g), size, kind); al = 1.0
     if b is not None and t > b: al = max(0, 1 - (t - b) / .25)
     if al < .99: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * al)))
     x = (x or SPECS[CUR].get('tagx') or W / 2) - full.width / 2; fr.paste(im, (int(x), int(y - full.height / 2)), im)
@@ -83,6 +84,7 @@ def shrink(im, zw):
 
 
 CUR = 0; ZONE = None
+CAMERA = {'calm': True}      # calm = the camera stands still unless a scene asks for a move. False = the old slow zoom in every scene
 VISIBLE = set()          # what kind of content is on screen now: picture / info / cartoon (read by analyze.py)
 
 
@@ -90,6 +92,11 @@ def shown(t, a, b): a, b = A(a), A(b); return t >= a and (b is None or t < b)
 
 
 def item(fr, t, it):
+    n0 = len(VC.REC) if VC.REC is not None else 0; draw_item(fr, t, it)
+    if VC.REC is not None and it[0] not in ('ic', 'img', 'spark', 'glow', 'confetti', 'ring', 'crack', 'fort', 'glass', 'mark', 'grow'): VC.READ += [r[:4] + ((it[0] + ' ' + str(it[1] if len(it) > 1 else ''))[:34],) for r in VC.REC[n0:]]
+
+
+def draw_item(fr, t, it):
     k = it[0]; zc = (ZONE[0] + ZONE[1]) / 2 if ZONE else None; zw = ZONE[1] - ZONE[0] if ZONE else 99999
     if k == 'p':
         _, text, pos, kind, size, a, b = it[:7]; ic = it[7] if len(it) > 7 else None; im = fit_pill(text, size, kind, ic, zw) if ZONE else pill(text, size, kind, ic); put(fr, im, zc or pos[0], pos[1], t, A(a), A(b)); note(text, size * 1.15)
@@ -125,6 +132,7 @@ def item(fr, t, it):
         _, (x, y), (w, h), a, b = it[:5]; u = clamp((t - A(a)) / .55); al = 1 if b is None else 1 - clamp((t - A(b)) / .3)
         if t >= A(a) and al > 0: im = VB.strokes_img((tuple((w / 2 + w / 2 * math.cos(math.radians(-110 + 385 * j / 40)) + j * .12, h / 2 + h / 2 * math.sin(math.radians(-110 + 385 * j / 40))) for j in range(41)),), int(w), int(h), it[5] if len(it) > 5 else '#d3202f', int(40 * u), 9); im = im if al >= 1 else (lambda o: (o.putalpha(o.getchannel('A').point(lambda v: int(v * al))), o)[1])(im.copy()); fr.paste(im, (int(x - im.width / 2), int(y - im.height / 2)), im)
     elif k == 'write': VB.write(fr, t, it, A, SPECS[CUR]['bg'])
+    elif k in ST.KINDS: ST.draw(sys.modules[__name__], fr, t, it)
     elif not FX.fx(fr, t, it, A): raise ValueError(f'unknown item {k!r}')
 
 
@@ -142,6 +150,7 @@ def shine(im, u):
 
 def hold_zoom(sp, i, t):
     """slow camera move to the chart from the moment it is complete until it goes"""
+    if CAMERA['calm']: return 0, .5, .5
     if '_h' not in sp:
         q = [x for x in sp['items'] if x[0] in ('info', 'write')]; sp['_h'] = None
         if q: x = max(q, key=done_at); a = done_at(x); e = A(x[5] if x[0] == 'info' else x[3]); e = SB[i + 1] if e is None else min(e, SB[i + 1]); sp['_h'] = (a, e, x[3] if x[0] == 'info' else (1130, 430)) if e - a > 1.5 else None
@@ -152,9 +161,10 @@ def hold_zoom(sp, i, t):
 def draw_char(fr, c, t, feet):
     look, x, pose, speak, a = c[:5]; ex = c[5] if len(c) > 5 else {}; ta = A(a)
     if ta is not None and t < ta - .05: return
+    ts = ta if ta is not None else SB[CUR]
     al = clamp((t - ta + .05) / .4) if ta is not None else 1.0; inn = False
     if ex.get('enter'): t0 = ta if ta is not None else SB[CUR]; x, feet, inn = PL.enter(ex['enter'], t, t0, x, ex.get('feet', feet)); al = 1.0; ex = {**ex, 'feet': feet}
-    if 'slide' in ex: x0, dur = ex['slide']; x = x0 + (x - x0) * ease_out((t - ta) / dur); al = clamp(al * 2)
+    if 'slide' in ex: x0, dur = ex['slide']; x = x0 + (x - x0) * ease_out((t - ts) / dur); al = clamp(al * 2)
     if 'move' in ex: x1, t0, dur = ex['move']; x += (x1 - x) * ease_out((t - A(t0)) / dur)
     if 'out' in ex: al *= clamp((A(ex['out']) + .3 - t) / .3)
     if al <= .01: return
@@ -168,14 +178,18 @@ def draw_char(fr, c, t, feet):
         if c[2] is None and 'pose2' not in ex: pose = (auto_pose(u, SEQ, 1.5) if on else auto_pose(u, low, 2.4)) if u > .25 or t0 <= 0 else ('down' if on else 'talk', 'talk' if on else 'down', clamp(u / .25))
     dim = ex.get('dim', False); face = ex.get('face', 'normal'); walk = bool(ex.get('walk')) or inn
     for a_, f_ in ex.get('faces', []): face = f_ if t >= A(a_) else face
-    if 'slide' in ex and t < ta + ex['slide'][1] * .8 and not ex.get('sit'): walk = True
+    if 'slide' in ex and t < ts + ex['slide'][1] * .8 and not ex.get('sit'): walk = True
     if 'move' in ex and A(ex['move'][1]) <= t < A(ex['move'][1]) + ex['move'][2] * .8: walk = True
     if dim == 'shadow' and 'reveal' in ex and t > A(ex['reveal']): dim = False
     sc = ex.get('scale', 1.0); f = ex.get('feet', feet)
     if tw is not None and ex.get('duo'): sc *= .93 + .07 * ez(tw); f += 7 * math.sin(math.pi * clamp((u % 2.7 - 1.5) / .4)) if not speak else 0      # the speaker is a little bigger, the listener nods
+    for a_ in ex.get('nod', []): u_ = t - A(a_); f += 9 * sc * abs(math.sin(u_ * 5.2)) if 0 < u_ < 1.208 else 0      # nod=['S12'] = two small nods
     look = VD.look(ex.get('who') or HOST['who'], ex['dress'], ex.get('mix')) if look == 'host' and ex.get('dress') else look; char(fr, look, x, f, t, pose, speak=speak, flip=ex.get('flip', False), scale=sc, alpha=al, dim=dim, phase=ex.get('phase', .5), bob=ex.get('bob', 1.0), face=face, walk=walk, sit=ex.get('sit'))
     if 'desk' in ex: dk = PL.desk_img(ex['desk'] if isinstance(ex['desk'], str) else ''); fr.paste(dk, (int(x - 310), int(f - 262)), dk)
-    if ex.get('name') and dim != 'shadow': put(fr, pill(ex['name'], 40), x, f + 44, t, (ta if 'reveal' not in ex else A(ex['reveal'])) or 0, A(ex.get('out')))
+    if ex.get('name') and dim != 'shadow': 
+        ny = f - VP.tall(look, ex.get('sit')) * sc - 54; ny = ny if ny >= 60 else f - VP.tall(look, ex.get('sit')) * sc + 235 * sc      # near the head; no room there = on the chest
+        n0 = len(VC.REC) if VC.REC is not None else 0; put(fr, pill(ex['name'], 40), x, ny, t, (ta if 'reveal' not in ex else A(ex['reveal'])) or 0, A(ex.get('out')))
+        if VC.REC is not None: VC.READ += [r[:4] + ('name ' + ex['name'],) for r in VC.REC[n0:]]
 
 
 # ---------------------------------------------------------------- scenes
@@ -201,9 +215,10 @@ SPECS = []; IMGS = {}; SND = []; SOUND = {'mode': 'auto'}
 def Snd(name, at, vol=1.0): """extra sound: Snd('ding', 'T12.3')"""; SND.append((name, at, vol))
 
 
-def Sc(p, bg, chars, items, z=(1.0, 1.05), cx=.5, trans='fade', punch=(), side='L', tagx=None):
+def Sc(p, bg, chars, items, z=None, cx=.5, trans='fade', punch=(), side='L', tagx=None, cam=None, soft=0, back=(), crowd=None, light=()):
     """p first phrase | bg | chars | items | trans = fade slide up iris flash | punch = anchors where the camera gives a short push-in | side='R' turns the scene around: host right, content left (write it as always, host left) | tagx = centre of the heading"""
-    SPECS.append(dict(p=p, bg=bg, chars=list(chars), items=list(items), z=z, cx=cx, trans=trans, punch=[punch] if isinstance(punch, str) else list(punch), side=side, tagx=tagx))
+    z = z or ((1.0, 1.0) if CAMERA['calm'] else (1.0, 1.05))
+    SPECS.append(dict(p=p, bg=bg, chars=list(chars), items=list(items), z=z, cx=cx, trans=trans, punch=[punch] if isinstance(punch, str) else list(punch), side=side, tagx=tagx, cam=cam, soft=soft, back=list(back), crowd=crowd, light=list(light)))
 
 
 import vid_dress as VD
@@ -214,6 +229,11 @@ HSCALE = 1.16
 def HS(x=400, look='host', speak=True, a=None, pose=None, shot='normal', **ex):
     """shot = normal | close (big face, from the waist up) | small    enter = walk | up | peek    desk = True or a word"""
     return (look, x, pose, speak, a, {'scale': HSCALE, 'shot': shot, **PL.SHOTS[shot], **ex})
+
+
+def LD(look, x, pose=None, a=None, shot='half', **ex):
+    """a leader or story person who fills the screen: shot = half (from the belt up) | full (whole body) | mid"""
+    return (look, x, pose, False, a, {**ST.SHOT[shot], **ex})
 
 
 TURNS = []
@@ -234,7 +254,7 @@ def DUO(left=360, right=1560, swap=False, near=False, girl=None, boy=None, **ex)
 
 
 cream, gold, red, dark, green, blue, white, teal, chalk = 'cream', 'gold', 'red', 'dark', 'green', 'blue', 'white', 'teal', 'chalk'
-_ns = dict(HOST=HOST, PEOPLE_IN_SCRIPT=PEOPLE_IN_SCRIPT, PLACES_IN_SCRIPT=PLACES_IN_SCRIPT, FLAGS_IN_SCRIPT=FLAGS_IN_SCRIPT, OBJECTS_IN_SCRIPT=OBJECTS_IN_SCRIPT, newflag=VFL.newflag, newsym=VFL.VS.newsym, symkit=VFL.VS, MYSTERY=MYSTERY, folk=folk, man=man, newbg=newbg, newicon=newicon, K=KIT, math=math, Snd=Snd, SOUND=SOUND, Sc=Sc, HS=HS, DUO=DUO, IMGS=IMGS, cast=cast, cream=cream, gold=gold, red=red, dark=dark, green=green, blue=blue, white=white, teal=teal, chalk='chalk')
+_ns = dict(HOST=HOST, PEOPLE_IN_SCRIPT=PEOPLE_IN_SCRIPT, PLACES_IN_SCRIPT=PLACES_IN_SCRIPT, FLAGS_IN_SCRIPT=FLAGS_IN_SCRIPT, OBJECTS_IN_SCRIPT=OBJECTS_IN_SCRIPT, newflag=VFL.newflag, newsym=VFL.VS.newsym, symkit=VFL.VS, MYSTERY=MYSTERY, folk=folk, man=man, newbg=newbg, newicon=newicon, K=KIT, math=math, Snd=Snd, SOUND=SOUND, Sc=Sc, HS=HS, LD=LD, CAMERA=CAMERA, DUO=DUO, IMGS=IMGS, cast=cast, cream=cream, gold=gold, red=red, dark=dark, green=green, blue=blue, white=white, teal=teal, chalk='chalk')
 # items made for earlier videos and saved on GitHub: every file has its own names, so they cannot disturb each other or the scenes
 for _g in sorted(__import__('glob').glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'saved', '*.py'))): exec(compile(open(_g, encoding='utf8').read(), _g, 'exec'), {**_ns, 'newdress': VD.newdress})
 _f = os.environ['VID_SCENES']; exec(compile(open(_f, encoding='utf8').read(), _f, 'exec'), _ns)
@@ -280,7 +300,11 @@ def _vig():
 
 def draw_scene(i, t):
     global ZONE, CUR
-    CUR = i; sp = SPECS[i]; lt = t - SB[i]; p = lt / max(SB[i + 1] - SB[i], .1); fr = background(sp['bg'], max(lt, 0), p, sp['z'][0], sp['z'][1], sp['cx']); n = sp['bg'].split('@')[0]; VISIBLE.clear()
+    CUR = i; sp = SPECS[i]; lt = t - SB[i]; p = lt / max(SB[i + 1] - SB[i], .1); fr = background(sp['bg'], max(lt, 0), p, sp['z'][0], sp['z'][1], sp['cx']); n = sp['bg'].split('@')[0]; VISIBLE.clear(); fr = ST.world(fr, sp['bg'], sp['soft']); keep = VC.REC
+    if keep is not None: VC.FACES.clear(); VC.READ.clear()
+    VC.REC = None
+    for q in sp['back']: item(fr, t, q)
+    VC.REC = keep
     if n == 'stage': fr.paste(crowd_layer(), (-50, int(H - 190 + math.sin(t * 3) * 6)), crowd_layer())
     feet = FEET.get(n, 930)
     under = [q for q in sp['items'] if q[0] in ('glow', 'fort', 'confetti')]; top = [q for q in sp['items'] if q[0] in ('cine', 'stamp', 'ring')]
@@ -288,6 +312,9 @@ def draw_scene(i, t):
     for q in under: item(fr, t, q)
     fu = [q for q in sp['items'] if q[0] == 'img' and q[4] == 'full' and A(q[2]) <= t < A(q[3]) + .3]; hid = any(A(q[2]) + .35 <= t < A(q[3]) for q in fu)
     if not hid: [draw_char(fr, c, t, feet) for c in sp['chars']]
+    if sp['light']: fr = ST.lights(sys.modules[__name__], fr, t, sp['light'])
+    fr = ST.camera(sys.modules[__name__], fr, sp, t, SB[i], SB[i + 1])
+    if sp['crowd']: fr.paste(ST.crowd_front(), (-90, int(sp['crowd'] + 9 * math.sin(t * 7))), ST.crowd_front())
     for q in fu: item(fr, t, q)
     for q in sp['items']:
         if q not in under and q not in top and q not in fu: ZONE = zone_of(sp, q); item(fr, t, q)

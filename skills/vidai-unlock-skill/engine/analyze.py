@@ -5,12 +5,19 @@ import vid_core as VC, vid_main as V
 step = float(sys.argv[1]) if len(sys.argv) > 1 else .5; only = {int(x) for x in sys.argv[2:]}; WITH = any(q[0] == 'img' for s in V.SPECS for q in s['items'])
 res = collections.defaultdict(list); mix = collections.Counter(); ERR = []; WRN = []; thin = collections.defaultdict(float)
 def body(r): return r[4] not in ('char',)
+LOWT = {}; FACE = {}; DARK = collections.defaultdict(list)      # new checks 2026-12-31: text too low, text over a face, screen too dark
+import numpy as np, vid_story as ST
 t = .25
 while t < V.DUR - .3:
     i = V.scene_at(t); p = V.SPECS[i]['p']
     if not only or p in only:
-        VC.REC = []; V.draw_scene(i, t); R = VC.REC; VC.REC = None; mix['picture' if 'picture' in V.VISIBLE else 'info' if 'info' in V.VISIBLE else 'cartoon'] += 1; edge = t < V.SB[i + 1] - .35 and t > V.SB[i] + .2
+        VC.REC = []; fr_ = V.draw_scene(i, t); R = VC.REC; VC.REC = None; mix['picture' if 'picture' in V.VISIBLE else 'info' if 'info' in V.VISIBLE else 'cartoon'] += 1; edge = t < V.SB[i + 1] - .35 and t > V.SB[i] + .2
         if edge:
+            DARK[p].append(float(np.asarray(fr_.convert('L').resize((160, 90))).mean()))
+            for r in VC.READ:
+                if r[3] > ST.SAFE + 4: LOWT.setdefault((p, r[4]), (t, r[3]))
+                for f in VC.FACES:
+                    if min(r[2], f[2]) - max(r[0], f[0]) > 10 and min(r[3], f[3]) - max(r[1], f[1]) > 10: FACE.setdefault((p, r[4], f[4]), t)
             for a in range(len(R)):
                 for b in range(a + 1, len(R)):
                     x, y = R[a], R[b]
@@ -26,6 +33,11 @@ while t < V.DUR - .3:
 for (p, k, a, b), v in sorted(res.items(), key=lambda q: q[1][0]):
     if k == 'OFF SCREEN char' and len(v) < 3: continue      # walking in or out
     (WRN if k == 'char x char' and len(v) <= 2 else ERR).append(f'scene {p}: {k} {a} {b}  t={v[0]:.1f}..{v[-1]:.1f}')
+for (p, k), (t_, y_) in LOWT.items(): ERR.append(f'scene {p}: TEXT TOO LOW, {k} ends at y {y_:.0f} (limit {ST.SAFE}): the time line of YouTube hides it, move it up  t={t_:.1f}')
+for (p, k, f), t_ in FACE.items(): ERR.append(f'scene {p}: TEXT OVER A FACE, {k} covers {f}  t={t_:.1f}')
+for p, v in DARK.items():
+    m_ = sum(v) / len(v)
+    if m_ < 90: (ERR if m_ < 78 else WRN).append(f'scene {p}: SCREEN TOO DARK, {m_:.0f} (at least 90): use a brighter place or time of day')
 for w in sorted(VC.WARN): ERR.append(w)
 for p, s in thin.items():
     if s >= 1: ERR.append(f'scene {p}: EMPTY SCREEN for {s:.1f} s (nothing beside the characters)')
@@ -40,7 +52,7 @@ def anchors(o):
 bgs = collections.Counter()
 for i, s in enumerate(V.SPECS):
     if only and s['p'] not in only: continue
-    a, b = V.SB[i], V.SB[i + 1]; ev = sorted({a, b} | {x for x in anchors([s['items'], s['chars'], s['punch']]) if a <= x <= b}); n = s['bg'].split('@')[0]; bgs[n] += b - a
+    a, b = V.SB[i], V.SB[i + 1]; ev = sorted({a, b} | {x for x in anchors([s['items'], s['chars'], s['punch'], s.get('back') or []]) if a <= x <= b}); n = s['bg'].split('@')[0]; bgs[n] += b - a
     for x, y in zip(ev, ev[1:]):
         if y - x > 5: WRN.append(f'scene {s["p"]}: SLOW, nothing new for {y - x:.1f} s from t={x:.1f}')
     if not any(c[0] == 'host' for c in s['chars']) and not s['chars'] and not any(q[0] == 'img' for q in s['items']): WRN.append(f'scene {s["p"]}: no host, no people and no picture')
@@ -98,7 +110,13 @@ if not only and len(V.SPECS) > 3:
     for i in range(1, len(imgs)):
         if imgs[i][1:] == imgs[i - 1][1:]: ERR.append(f'scene {imgs[i][0]}: picture has the same style and place ({imgs[i][1]} {imgs[i][2]}) as the one before')
     if len(imgs) >= 5 and len({q[1] for q in imgs}) < 4: ERR.append('pictures use fewer than 4 styles: mix card duo tv paper round full')
-    if hp.count('voice only') > max(1, .2 * len(hp)): WRN.append(f'{hp.count("voice only")} scenes without the host: at most 20%')
+    alone = sum(h == 'voice only' and not s['chars'] for h, s in zip(hp, V.SPECS))
+    if alone > max(1, .2 * len(hp)): WRN.append(f'{alone} scenes with nobody on screen: at most 20%')
+    if tot > 60:      # the host is the face of the channel
+        on = [(V.SB[i], V.SB[i + 1]) for i, h in enumerate(hp) if h != 'voice only']; sh = sum(b - a for a, b in on) / tot; print(f'HOST on screen {sh:.0%} of the time   target about half (40-70%)')
+        if not .40 <= sh <= .80: WRN.append(f'the host is on screen {sh:.0%} of the time: about half is best')
+        for x, y in zip([(0, 0)] + on, on + [(tot, tot)]):
+            if y[0] - x[1] > 35: WRN.append(f'the host is away for {y[0] - x[1]:.0f} s from t={x[1]:.0f}: bring the host back within 20-30 s')
     if tot > 60:
         ex = [c[5] for s in V.SPECS for c in s['chars'] if c[0] == 'host']; act = sum(('move' in e) + bool(e.get('enter')) for e in ex)
         if act < tot / 60: WRN.append(f'the host walks or enters only {act} times: use move or enter about once a minute')
@@ -167,8 +185,8 @@ for i, s in enumerate(V.SPECS):
         if q[0] in ('info', 'write'):
             has = True; got = out(q[5] if q[0] == 'info' else q[3]) - V.done_at(q); hold.append(got); name = 'board' if q[0] == 'write' else q[1]
             need = 1.5 if hook else 3.5 if q[0] == 'write' else 3 if q[1] in SMALL or len(q[2].get('at', [])) <= 2 else 4; quick(s['p'], f'{name} after it is complete', got, need) if got < need else None
-        elif q[0] in ('p', 'tag'):
-            t0, t1 = (q[5], q[6]) if q[0] == 'p' else (q[2], q[3]); got = out(t1) - V.A(t0); need = 1.3 if hook or end else 2.5 if len(str(q[1]).split()) <= 3 else 3.5; nt += 1; quick(s['p'], f'text "{q[1]}"', got, need) if got < need else None
+        elif q[0] in ('p', 'tag', 'pl', 'lb'):
+            t0, t1 = (q[5], q[6]) if q[0] == 'p' else (q[4], q[5]) if q[0] in ('pl', 'lb') else (q[2], q[3]); got = out(t1) - V.A(t0); need = 1.3 if hook or end else 2.5 if len(str(q[1]).split()) <= 3 else 3.5; nt += 1; quick(s['p'], f'text "{q[1]}"', got, need) if got < need else None
     if b - a < 6 and not hook and not end: (ERR if b - a < 5 else WRN).append(f'scene {s["p"]}: only {b - a:.1f} s long, join it with the next one (at least 6 s)')
     if b - a > (16 if has else 12): WRN.append(f'scene {s["p"]}: {b - a:.1f} s in one place is long: give it a new picture, face or a mark, or cut it')
     if nt > 5: WRN.append(f'scene {s["p"]}: {nt} texts, at most 4 and a heading')

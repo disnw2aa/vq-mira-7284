@@ -121,7 +121,7 @@ Creativity rules:
   - Text: short (1 to 3 words) 2.5 seconds or more, longer 3.5 seconds or more. At most 4 texts and the heading in one scene.
   - Scene length by what it holds: hook (first 20 s) 4 to 6 s, simple scene 6 to 9 s, sad or strong feeling 8 to 12 s, chart, map or board 10 to 14 s. Mix them; about 65 to 70 scenes in 12 minutes.
   - Too little time? Start the chart earlier in the voice, let the scene run over the next phrase, or show fewer rows. Never squeeze it.
-- **Longer is not still.** While a chart or board stays, something small happens every 3 to 4 seconds: the engine adds a slow zoom and a light over the finished chart by itself; you add a `mark` ring round the key row when the voice says it, a new face or pose of the host, or a pill. Nothing may cover, cut or shake the text. `analyze.py` warns for `SLOW` and for a scene that is long in one place.
+- **Longer is not still.** While a chart or board stays, something small happens every 3 to 4 seconds: the engine adds a light over the finished chart by itself; you add a `mark` ring round the key row when the voice says it, a new face or pose of the host, or a pill. Nothing may cover, cut or shake the text. `analyze.py` warns for `SLOW` and for a scene that is long in one place.
 - Use at least 12 different infographic types in a video of 8 minutes or more, no type more than 3 to 5 times, and never the same type twice in a row.
 - Use at least 14 different backgrounds in a video of 8 minutes or more. Pick the place from the script line. Never the same one twice in a row, `wall` and `paper` at most 10%, any other at most 20%. Add `@morning @evening @night` for a fresh look of an outdoor place.
 - Card colours, palettes and textures change by themselves. Party or brand colours must be right, so always write those colours yourself in the row.
@@ -137,9 +137,9 @@ Every video over 2 minutes has ONE big question. It is asked in the first 25 s, 
 ```
 ('mystery', 'box', (1300,560), 'S3', None)                                                              closed, first time
 ('mystery', 'box', (1300,560), 'S30', None, {'shake':'S30+0.5', 'hint':'இது காரணம் இல்ல', 'hint_at':'S31'})   comes back
-('mystery', 'box', (1300,620), 'S79', None, {'open':'S80', 'reveal':'Dollar\nவிலை'})                         opens
+('mystery', 'box', (1300,560), 'S79', None, {'open':'S80', 'reveal':'Dollar\nவிலை'})                         opens
 ```
-`jigsaw` also takes `'pieces': (2,4)`: 2 pieces are there, up to 4 come in at hint_at; 9 = full. `scale` changes the size. The object needs about 520 x 400 px, the open box and envelope 520 x 560: keep y 560 closed, 620 to 640 open. The hint sits under the object, about 220 px below y.
+`jigsaw` also takes `'pieces': (2,4)`: 2 pieces are there, up to 4 come in at hint_at; 9 = full. `scale` changes the size. The object needs about 520 x 400 px, the open box and envelope 520 x 560: keep y 530 to 560, closed and open. The hint sits under the object, about 220 px below y.
 See `references/mystery.jpg`.
 
 ## 5. Look
@@ -153,32 +153,56 @@ See `references/mystery.jpg`.
   - **shot**: `'close'` = big face for a shock or a big question (x 420, content from x 960), `'small'` beside a big chart or map, normal for the rest. A close-up in the first scene is a strong hook.
   - **enter**: `HS(340, enter='walk')`, `'up'` (pops up), `'peek'` (looks in from the edge first). `move=(620,'S9',.8)` walks to the chart. About once a minute, not in every scene. She stands still while a number is read.
   - `desk=True` or `desk='செய்தி'` = news desk in front of the host. `sit='chair'` for a calm story part.
-  - **Voice only**: at most 20% of the scenes have no host: a full-screen picture, or story people acting alone. Lip-sync needs no host.
-  - Charts: `(x, y)` changes too: right, left (side='R'), middle (host small or voice only), higher or lower. They already come in from a different side every scene.
+  - **Without the host** (section 5b): story people and leaders may act alone; at most 20% of the scenes show nobody at all (only a chart or picture). Lip-sync needs no host.
+  - Charts: `(x, y)` changes too: right, left (side='R'), middle (host small or voice only), higher or lower, but never into the bottom 20%. They already come in from a different side every scene.
 - The host talks with lip-sync and is already drawn 16% bigger.
 - **Double mode uses section 1b, not this line.** Only when ONE finished recording already holds both voices: the script must show who says each line. Add both, each only talks in his own lines: `HS(300, lines=[('S1','E3')])` and `('boy', 620, None, True, None, {'scale':1.16, 'lines':[('S4','E6')]})`. If the script does not show it, ask the user.
 - In a one-voice video the other host may appear as a silent partner who reacts, now and then.
 - **The face follows the story.** The host never keeps one face all the time: question = worried or shocked, good news = happy, injustice = angry, loss = sad. Use at least 4 different faces in a normal video.
 - People ready to use: see `references/people.jpg`. People in a story **act**: they walk in (`slide`), give money, vote, clap, sit, cry. Use at least 6 different people in a video of 8 minutes or more, women and men, young and old. A group is 3 to 5 different people, 200 px apart.
 - Faces must match the line: `face` normal happy sad angry shocked worried crying, and `faces=[('S14','sad')]` to change on a word. For the host: `HS(300, face='worried', faces=[('S14','happy')])`.
-- Name tags with `name='அண்ணா'`, for named people the first time they appear.
-- Headings at the top (y 100). No captions at the bottom. At most 4 text pills at once. Text never smaller than 32 px.
+- Name tags with `name='அண்ணா'`, for named people the first time they appear. The engine puts it near the head.
+- Headings at the top (y 100). **Nothing to read below y 864** (section 5b). At most 4 text pills at once. Text never smaller than 32 px.
 - Sad events: `rain` or `night`, black `ribbon` icon, neutral words, no sound, no confetti. Nothing graphic.
 - Real people are simple cartoons with a name tag. No invented quotes, no mockery. `paper` and `breaking` carry our own summary line only: never a real newspaper or channel name, never a fake headline or quote. `chat` is for imaginary people only.
 - Treat all parties the same way: same style, same size, no insulting symbols. **The pose `give` holds cash: never use it for voters, party workers or a polling booth.**
 - Use the user's pictures exactly as he sent them. If something looks wrong in one, tell him, do not repair it yourself.
 
+## 5b. Story look (user approved 2026-12-31). Where an older line says the opposite, this section wins
+He compared the same minute old and new and chose the new one. **It only improves: charts, maps, boards, characters, places, dresses and pictures stay as they are.**
+**Strict**
+1. Nothing to read in the bottom 20% (below y 864): the YouTube time line is there. Charts, maps and boards move up, their design stays.
+2. Text never covers a face.
+3. The screen is bright. Night and sad scenes may be darker, but faces and text stay clear. Use day places when the script does not say night.
+4. **Real leaders are never shown doing something that did not happen.** A picture that everybody sees as an example (two brothers on a road) is fine; two real leaders shaking hands, bowing or meeting when it did not happen is not.
+
+**Guides (the story decides, nothing is forced)**
+5. **The host is the face of the channel:** opening, questions, charts, hints, reactions, ending. On screen about half of the time and back within 20 to 30 seconds. The host can stand inside the story scene.
+6. **Leaders are big and act** when the line is about them: `LD('seeman', 430)` = half body, `LD(..., shot='full')` = whole body, `shot='mid'` for two or three people. Then name, pose, `nod=['S12']`, `slide`, `move`, `face`. A walk only where it looks natural.
+7. **The picture matches the words.** The most important thing of the line is big on the screen: in the test a small lorry far away spoiled the main moment, he wanted it big. Objects face the way they move (`flip:lorry`).
+8. Text: `pl` for the main words, `lb` for names, dates, places. 1 or 2 at a time, size 56 to 92. It appears fast and stays long enough. Old `p` pills are fine for small extra words, not next to `pl`. Keep `pl` and `lb` clear of pictures yourself.
+9. **The camera stands still.** `cam=` only for a feeling, a big reveal or a new place: `cam=('S12', 1.1, x, y)` goes slowly nearer from that word, `cam=('wide', 1.16, 960, 480)` opens a place. A few times in a video.
+10. Special light `light=[('glow', x, y, 420, 'S12')]` or `('spot', x, 260, 'S12')` only for 2 to 4 big moments of a whole video, so that it stays special.
+11. No empty screen and nothing growing out of a head: look at what stands behind people (the coloured tower in `partyground` and `smalltown`).
+```
+Sc(112, 'emptystage', [LD('seeman', 430, 'talkR', face='angry')], [('info', 'tug', {...}, (1270,390), 'S112', None, 1.25), ('lb', 'சீமான்', (430,130), 58, 'S112', None), ('pl', 'ஒண்ணு *சேராது*', (1270,735), 84, 'T113.3', None)], soft=8)
+Sc(120, 'road@night', [LD('vijaytvk', 900, 'down', shot='mid', face='worried')], [...], back=[('grow', 'flip:lorry', (2250,730), (1480,730), 1.7, 1.7, 'S122', 'S123')])
+```
+`soft=8` blurs the place behind a half body or a chart. `back`, `light` and `cam` do not work with `side='R'`, and a scene without the host is not turned with it either: write the places by hand. `back` = things behind the people; `grow` drives in and stops when both sizes are the same, or comes nearer when the second size is bigger. `crowd=860` = heads of a crowd in front. Half body: feet are out of the frame, so keep x 430 or 1490 and the content on the other side.
+`CAMERA['calm'] = False` at the top of `scenes.py` brings the old slow zoom back, only when he asks.
+
 ## 6. Scene language (`scenes.py`)
 Anchors: `S12` start of phrase 12, `E12` end, `T12.3` word 3 of phrase 12 (counting from 0), and offsets `S12+0.4`. Never guess seconds.
 ```
-Sc(first_phrase, 'background@time', [characters], [items], z=(1.0,1.05), trans='fade|slide|up|iris|flash', punch='S13', side='L|R', tagx=960)
+Sc(first_phrase, 'background@time', [characters], [items], trans='fade|slide|up|iris|flash', punch='S13', side='L|R', tagx=960, cam=None, soft=8, back=[...], crowd=860, light=[...])      the last five: section 5b
 HS(400)                      the host at x 400. HS(400, pose='wave')
 ('farmer', x, pose|None, speaks, 'S9', {'slide':(from_x,.7), 'move':(to_x,'S10',.8), 'scale':.8, 'name':'பெயர்', 'dim':'shadow', 'reveal':'S11', 'out':'S12', 'flip':True, 'face':'sad', 'faces':[('S10','happy')], 'sit':'chair' or 'wheelchair', 'walk':True})
 poses: down talk talkR point up think wave namaste clap hip phone give vote cry hold(baby) book stick
 items:
 ('tag', 'text', t_in, t_out)                                    typed heading on top
 ('p', 'text', (x,y), kind, size, t_in, t_out[, 'check'|'cross'])  kinds: cream gold red dark green blue white teal chalk (chalk only on board / class)
-('ic', 'icon', (x,y), t_in, t_out[, scale])                     star ballot bulb chair film blueprint mountain drop factory shield med ball bottle house ribbon books bell thumb bubble play pin heart flag megaphone donut:35 cal:FEB|2 crowd:#e0873a|24
+('pl', 'text *key word*', (x,y), size, t_in, t_out)             main text: white on dark, *key word* yellow      ('lb', 'text', (x,y), size, t_in, t_out)  names, dates, places: dark on cream
+('ic', 'icon', (x,y), t_in, t_out[, scale])                     'flip:lorry' looks to the left. star ballot bulb chair film blueprint mountain drop factory shield med ball bottle house ribbon books bell thumb bubble play pin heart flag megaphone donut:35 cal:FEB|2 crowd:#e0873a|24
 ('bd', 'NUM\nLABEL', diameter, (x,y), t_in, t_out, ring_hex, size, ink_hex)
 ('info', kind, {params}, (x,y), t_in, t_out[, scale])           see section 7
 ('mystery', kind, (x,y), t_in, t_out[, {...}])                  section 4b
@@ -331,11 +355,11 @@ Drawings: house person crowd bulb coin up down heart star tick x question bang s
 Every op needs its own anchor, so the writing follows the voice. 3 to 5 things on a board, with enough time between two anchors for the pen to finish (about 1 to 2 s each); if they are closer the pen does the next one late. Use 2 or 3 marker colours per board, 1 big drawing or up to 3 smaller ones, and keep the host at x 250. Write inside x 480-1800, y 90-780. No `tag` on a board: write the heading by hand.
 
 ## 8. Sounds
-Sounds are made by the engine, so there is no copyright. `SOUND['mode'] = 'auto'` (the default, do not ask: few sounds on the biggest moments: stamp, envelope, crack, key numbers), `'manual'` (only your `Snd('ding','T12.3')` lines) or `'off'`. Names: whoosh pop ding stamp paper crack coins tick tada marker rise cheer thud click.
-Rules that are built in: none in the first 5 s, at most 3 per minute, 9 s apart, peak at most 10% of the voice while he speaks and 18% in a pause. The tool measures the result and stops if the voice is not clearly louder. Never raise these limits. `python3 engine/sound.py` prints the plan. No sound on sad lines.
+Sounds are made by the engine, so there is no copyright. `SOUND['mode'] = 'auto'` (the default, do not ask: few sounds on the biggest moments: stamp, envelope, crack, key numbers; a whoosh only for a new part `up` or a reveal `flash`), `'manual'` (only your `Snd('ding','T12.3')` lines) or `'off'`. Names: whoosh pop ding stamp paper crack coins tick tada marker rise cheer thud click crowd truck horn (the last three only by hand, when the scene really has a crowd, a lorry, a horn).
+Rules that are built in: none in the first 5 s, at most 3 per minute, 9 s apart, peak at most 10% of the voice while he speaks and 18% in a pause. The tool measures the result and stops if the voice is not clearly louder. Never raise these limits. `python3 engine/sound.py` prints the plan. No sound on sad lines: the engine keeps scenes with a sad or crying face, `rain` or `ribbon` silent. A sound must belong to something on screen, one at a time.
 
 ## 9. Check, then render
-1. `python3 engine/analyze.py 0.5` must print `total errors 0`. It finds overlaps, text off screen, missing letters, tiny text, empty screens, wrong Tamil share, wrong mix, too many pictures, things that leave too quickly or stay too still, skipped or look-alike people, skipped places, repeated backgrounds and infographics, and a host, chart or picture that stays in the same place. Fix warnings too, unless there is a reason.
+1. `python3 engine/analyze.py 0.5` must print `total errors 0`. It finds overlaps, text off screen, missing letters, tiny text, empty screens, wrong Tamil share, wrong mix, too many pictures, things that leave too quickly or stay too still, skipped or look-alike people, skipped places, repeated backgrounds and infographics, and a host, chart or picture that stays in the same place, TEXT TOO LOW, TEXT OVER A FACE, SCREEN TOO DARK. The line `HOST on screen` shows the host's share. Fix warnings too, unless there is a reason.
 2. `python3 engine/render.py sheet` and **look at every sheet**: wrong picture for the line, text hidden behind a character, dull scene, wrong party colour. Remake dull scenes.
 3. Check every number on screen against the script, and 5 headings against `phrases.json`.
 4. Default: no sample frames, go straight to the full video. Only if he asked for sample frames himself: `VID_STILLS=samples python3 engine/vid_main.py still S5+1 S20+1 S41+1`, send 3, and wait.
