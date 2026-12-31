@@ -13,6 +13,16 @@ Ferrari thief 1:53, tollgate boy 1:15, prisoner's chess and rice 1:29. Learn the
 | Sky | Strong blue, big soft cream clouds; pink and gold in the evening; stars at night |
 | Crowd | When the story has one: 5 to 12 people stand behind and react together: laugh, stare, open mouth |
 
+## How the world is built (second look, sharpest picture of every 2 seconds)
+| | Ferrari | Chess | Tollgate |
+|---|---|---|---|
+| Home place | front yard of one house, about two thirds of the video | palace yard, about two thirds | toll gate and the office above it |
+| Visited | room with map or screen, old street | grain store, hill, field | town square, bus yard, paint shop |
+| Traces that stay | gate with price tag, guards, coffee table, tyres and cans, cheque on the car | sacks up to the wall, cracks, rice up to the throne | coins on the ground, more and more red cars |
+| Theme in the world | everything cream and blue so that only the car is red | pawn trees, pawn banners, board floor, pawn on every sack | round monitors with the same boy, balance with coins |
+| Answer hidden early | the driver's cap and suit | the empty throne beside him | the paint shop in the background long before the end |
+Shadows are clearly blue to violet, never grey. Long shadows of things outside the picture lie over the lower part. Something stands near the lens at the edge in many stops. One person is about a quarter to a third of the picture high in normal stops, with house and sky above; in the emotional ones the head fills a third.
+
 ## Camera
 - One long take. Hard cuts: nearly none (one white flash and one quick jump in 113 s).
 - A fast move every 1.8 to 2.4 s, each .6 to .9 s long, with strong motion blur. Between them the camera never stands still: it creeps in or drifts sideways.

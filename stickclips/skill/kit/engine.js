@@ -5,8 +5,8 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, k) 
 export { clamp, mix, io }; export const seg = (t, a, b) => clamp((t - a) / (b - a)), sm = (a, b, t) => { const u = seg(t, a, b); return u * u * (3 - 2 * u); }, back = u => (u = clamp(u), 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2));
 /* moods: sky top / middle / low, cloud light and shade, sun colour, sun power, sun direction, fill sky, fill ground, fill power, people tint, stars */
 export const MOOD = {
-  morning: ["#3f9be8", "#9fd4f5", "#fdebc8", "#fffaf0", "#d9c9ea", "#fff0cf", 3.5, [7, 7, 6], "#cfe0ff", "#d9b08c", 1.35, "#ffffff", 0],
-  day: ["#0f6fd6", "#3f9df0", "#bfe3fb", "#fffdf4", "#b9c9e8", "#fff3da", 3.8, [6, 9, 5], "#bcd2ff", "#c9a68c", 1.35, "#ffffff", 0],
+  morning: ["#3f9be8", "#9fd4f5", "#fdebc8", "#fffaf0", "#d9c9ea", "#fff0cf", 3.5, [7, 7, 6], "#a9c2ff", "#cda6c0", 1.6, "#ffffff", 0],
+  day: ["#0f6fd6", "#3f9df0", "#bfe3fb", "#fffdf4", "#b9c9e8", "#ffefcf", 3.8, [6, 9, 5], "#94b4ff", "#bfa3cc", 1.65, "#ffffff", 0],
   evening: ["#8c5fb0", "#ee8f94", "#ffd98a", "#ffe7c0", "#c08fd0", "#ffca96", 3.3, [8, 4.6, 5], "#c4b2f0", "#d3a08c", 1.4, "#ffeada", 0],
   darknight: ["#050b2c", "#0f2157", "#24427c", "#34487e", "#1c2a5c", "#93a9e8", 1.25, [-5, 8, 6], "#5f74c0", "#2f3158", 1.05, "#b9c6f2", 1],
   night: ["#0c1c5e", "#1f3f94", "#5b86cf", "#6c86cc", "#3a5098", "#c4d4ff", 2.3, [-5, 8, 6], "#93a9f0", "#5d5f94", 1.75, "#e2e9ff", 1],

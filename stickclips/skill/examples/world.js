@@ -1,0 +1,19 @@
+// How a world is built from its theme (here: tea). Six stops in ONE home place that keeps changing. Not a story, only for looking up the parts in kit/scene.js.
+import * as W from "kit/world.js"; import * as X from "kit/scene.js"; import { fr, marks, seg, io } from "kit/engine.js"; import { PEOPLE as P, PROPS, extra } from "kit/actor.js";
+const cup = (g, w, h) => { g.fillStyle = "#ffd25e"; g.beginPath(); g.moveTo(w * .24, h * .2); g.lineTo(w * .76, h * .2); g.lineTo(w * .66, h * .86); g.lineTo(w * .34, h * .86); g.fill(); g.fillStyle = "#b8482e"; g.fillRect(w * .3, h * .36, w * .4, h * .1); };
+export default {
+  DUR: 13.2, moods: [{ t: 0, m: "day" }, { t: 6.2, m: "evening", d: .8 }, { t: 8.6, m: "day", d: .6 }],
+  shots: [{ t: 0, tr: "cut", a: fr(0, 2.3, 0, 13, 7, 4), b: fr(0, 2, 0, 11, 3, 4) }, { t: 2.2, a: fr(-.2, 1.25, 2, 5.4, -10, 5), b: fr(-.2, 1.2, 2, 4.8, -5, 4) }, { t: 4.3, a: fr(1.7, 1.2, 1.6, 4.4, 14, 3), b: fr(1.7, 1.1, 1.6, 4, 9, 3) }, { t: 6.4, tr: "glide", a: fr(0, 2.2, 0, 12, -8, 9), b: fr(0, 2.1, 0, 10.5, -3, 8) }, { t: 8.7, tr: "whip", a: fr(0, 3.4, -21, 14, 4, 2), b: fr(0, 3, -21, 11, 1, 2) }, { t: 11, tr: "pan", a: fr(100, 1.6, -1.4, 6.6, 8, 4), b: fr(100, 1.6, -1.4, 5.8, 3, 3) }],
+  build(S) {
+    const s = S.scene, m = W.mat, t2 = W.tex; W.ground(s, m(t2.grass("#6fb552")), 300, 200, 6, 0, -40, -.03); W.ground(s, m(t2.brick("#ead3ae", "#b9966d", 8, 4)), 16, 12, 3, 0, 2.6, .015); W.hill(s, -30, -60, 26, 14, "#8fc768"); W.hill(s, 26, -70, 30, 17, "#7db85c");
+    X.street(s, 0, -3.2, { n: 3, w: 7.4, signs: ["TAILOR", "", "", "BAKERY"] }); const shop = X.giant(s, 0, -24.5, { s: "pot", h: 8.6, text: "டீ கடை" }); W.cashStack(shop.inside, -.7, .1, -.5, { nx: 2, nz: 2, ny: 12 }); W.cashStack(shop.inside, .75, .1, -.6, { nx: 2, nz: 2, ny: 15, seed: 3 });
+    for (const q of [-1, 1]) { X.hedge(s, q * 3.1, -1.4, { s: "glass", h: 1.9, seed: q + 3 }); W.lamp(s, q * 4.2, 1, {}); } const bn = [-1, 1].map(q => X.banner(s, q * 3.4, 4.2, -2.9, { mark: cup, c: "#b8482e" })); for (const q of [-1, 1]) W.add(s, W.cyl(.06, .08, 4.4, 12), m("#22304f"), q * 3.4, 2.2, -2.95);
+    X.shadowOf(s, 3.4, 7.2, g => { W.gate(g, 0, 0, { w: 5, h: 2.6 }); }); X.snackTable(s, -.3, 2.2); const bl = X.bill(s, 1.95, 1.13, 1.95, { title: "டீ பில்", rows: [["சர்க்கரை", "₹4,000"], ["பால்", "₹9,000"], ["கிளாஸ்", "₹2,000"], ["வடை", "₹6,000"]], total: ["மொத்தம்", "₹21,000"], w: .8 }), hill = X.mound(s, 1, -1.5, { r: 3.6, h: 2.6 });
+    W.room(s, 100, 0, { w: 8, d: 5, wall: "#1f7f78", rug: "#b8482e", panel: "#6a3a20", lamp: false }); X.chandelier(s, 101.2, 3, -.9, { drop: .6 }); const po = X.portraits(s, 99.8, 2.45, -2.35, { cols: 5, rows: 2, draw: (g, w, h) => { cup(g, w, h); } }), ba = X.balance(s, 101.6, -1.3); W.coins(ba.pan[1], 0, 0, 24, { r: .2, y: -.72, s: .05 }); W.desk(s, 99.4, -1, {});
+    S.actor(P.boss || Object.values(P)[0], [{ t: 0, at: [.2, .8], face: "happy", pose: "wave" }, { t: 2.1, at: [1.95, 1.7], face: "calm", look: -.5, pose: "both" }, { t: 4.4, face: "doubt", look: 0 }, { t: 5.3, face: "shock", jump: .1 }, { t: 6.3, at: [.55, 1.2], pose: "facepalm", face: "sad" }, { t: 10.8, at: [100.6, -.9], pose: "point", look: .7, face: "angry" }, { t: 12.2, pose: "shock", face: "shock", look: 0 }]);
+    S.actor(extra(4), [{ t: 0, at: [-1.15, 2.2], sit: true, look: .8, face: "laugh", pose: "hold", prop: PROPS.tea || null }, { t: 3.2, face: "smile", pose: "wave" }]); S.actor(extra(9), [{ t: 0, at: [.55, 2.2], sit: true, look: -.8, face: "smile", pose: "hold" }, { t: 3, face: "laugh", pose: "laugh" }, { t: 4, hide: true }]);
+    for (const q of [-1.15, .55]) W.chair(s, q, 2.12, { c: "#1f8f88" });
+    return t => { bn.forEach(b => b.update(t)); bl.visible = t > 2.1 && t < 6.2; bl.live(t, .16 + .84 * io(seg(t, 3.6, 5.2))); hill.grow(io(seg(t, 5.9, 7.6))); shop.open(io(seg(t, 9.2, 10.2))); po.live(0); ba.tilt(io(seg(t, 11.6, 12.4)) * .9); };
+  },
+  hud: marks({ handle: "@stickclips" }),
+};
