@@ -52,7 +52,7 @@ python3 engine/join.py join_map.txt --girl leda.wav --boy brio.wav             #
 ## 2. The mix (measured by analyze.py)
 | Screen time | Target |
 |---|---|
-| Infographics and board writing | 50% (42-60%) |
+| Infographics and board writing | 50% (47-60%, user rule 2027-01-01: 43% was too low) |
 | Pictures | **about 11%, never above 13%**: 20 pictures in 12 to 15 minutes (SKILL.md section 2) |
 | Cartoon scenes (host, people acting, effects) | 40% |
 
@@ -199,6 +199,7 @@ He compared the same minute old and new and chose the new one. **It only improve
 13. **No lonely chart.** A chart is big, or the leader or the object it is about stands beside it.
 14. **Every chart says something true and clear from the script.** No chart only for decoration, no numbers without a meaning (`scale` writes a number only when you give it as a third value). The years or names stand under the numbers.
 15. **No empty "..." bubble.** Use `say` with real words, or nothing.
+   **Infographics in every part, not only where numbers are (user rule 2027-01-01).** Never more than 20 s without one in the first 2 minutes, never more than 30 s later (the opening of the mystery counts as one); `analyze.py` stops it with `NO INFOGRAPHIC from ... to ...`. Plan it before the scenes are written: go through the script part by part and give every part its charts first. Story lines without numbers get one too: two sides or a split party = `vs`, `tug`, `flow`; a day with many events = 3 steps in `flow` or `timeline`; somebody who changes sides = `beforeafter` or `cards`; an order, a list or reasons = `clip`; a date = `cal`; a place = `map`; cause and result = `domino`. The leaders stand beside the chart and keep acting. A sad or very strong moment may stay free, inside these limits. It is never decoration: point 14 stays.
 16. **No blank moment (user rule 2027-01-01).** From the first half second of a scene something of the spoken line is on the screen: a chart, an object, a number or a text, not only people and a place. Let the first item start at `S12-0.3`. A chart does not stand there empty: it starts just before its first value is spoken, and until then an icon or a text shows the line. `analyze.py` prints `BLANK` and `EMPTY CHART`.
 17. **A little lower (user rule 2027-01-01).** The engine moves every scene 40 px down (`LAYOUT['down'] = 40`), so the top texts are not at the edge and the floor at the bottom is not so empty. Write all places as before; what you write at y 110 is shown at y 150. So nothing to read below y 820 in `scenes.py` (the limit 864 is for the finished picture), and the name under a `round` picture at y 790 with the picture at (1430, 468).
 18. Nothing growing out of a head: look at what stands behind people (the coloured tower in `partyground` and `smalltown`).

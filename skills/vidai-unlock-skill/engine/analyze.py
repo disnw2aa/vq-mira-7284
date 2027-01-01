@@ -62,6 +62,13 @@ if len(_s) > 5 and not .3 <= sum(_s) / len(_s) <= .7: WRN.append(f'leaders are a
 _c = [(s['p'], sum(len(q) > 2 and q[2] == 'clap' for q in s['chars'])) for s in V.SPECS]; _c = [q for q in _c if q[1]]; _a = sum(q[0] == 'applause' for q in V.SND)
 if len(_c) > 2 or any(n > 1 for _, n in _c): ERR.append(f'TOO MUCH CLAPPING: people clap in scenes {", ".join(str(p) for p, _ in _c)}. At most 2 scenes, one person each (user rule 2027-01-01)')
 if _a > 1: ERR.append(f'TOO MUCH CLAPPING: {_a} applause sounds, at most 1')
+# --- no long stretch without an infographic (user rule 2027-01-01)
+_g = sorted((V.A(q[4]) if q[0] == 'info' else V.A(q[2]) if q[0] == 'write' else V.A(q[3]), (lambda z: V.SB[i + 1] if z is None else min(V.SB[i + 1], V.A(z)))(q[5] if q[0] == 'info' else q[3] if q[0] == 'write' else q[4])) for i, s in enumerate(V.SPECS) for q in s['items'] if q[0] in ('info', 'write') or q[0] == 'mystery' and len(q) > 5 and q[5].get('open'))
+_e = max([p['end'] for p in V.PH]); _c0 = 0.0
+for x, y in _g + [(_e, _e)]:
+    lim = 20 if _c0 < 120 else 30
+    if x - _c0 > lim - 6 and not only and V.DUR > 300: (ERR if x - _c0 > lim else WRN).append(f'NO INFOGRAPHIC from {int(_c0 // 60)}:{int(_c0 % 60):02d} to {int(x // 60)}:{int(x % 60):02d} ({x - _c0:.0f} s, limit {lim} s): show the spoken facts there as a split, steps, before/after, cards, count, list, map or a board')
+    _c0 = max(_c0, y)
 # --- rhythm, host, backgrounds
 def anchors(o):
     if isinstance(o, str):
@@ -279,7 +286,7 @@ if not only and tot > 60:
     if tot > 300 and not 6.3 <= len(V.SPECS) / tot * 60 <= 8.2: WRN.append(f'{len(V.SPECS) / tot * 60:.1f} shots in a minute: about 7 is best')
     if len(pics) > 20: ERR.append(f'{len(pics)} pictures: the limit is 20 (2 sets)')
     ps = [any(q[0] == 'img' for q in s['items']) for s in V.SPECS]; [WRN.append(f'scene {V.SPECS[i]["p"]}: two picture scenes back to back') for i in range(1, len(ps)) if ps[i] and ps[i - 1]]
-    if not .42 <= mix['info'] / n <= .60: ERR.append(f'infographics are on screen {mix["info"] / n:.0%} of the time: target is 50%')
+    if not .47 <= mix['info'] / n <= .60: ERR.append(f'infographics are on screen {mix["info"] / n:.0%} of the time: target is 50%, at least 47% (user rule 2027-01-01)')
     kinds = collections.Counter('board writing' if q[0] == 'write' else q[1] for s in V.SPECS for q in s['items'] if q[0] in ('info', 'write')); need = min(12, max(3, int(tot / 40))); print('INFOGRAPHICS', '  '.join(f'{k} x{v}' for k, v in kinds.most_common()))
     if len(kinds) < need: ERR.append(f'only {len(kinds)} different infographic types: use at least {need}')
     for k, v in kinds.items():
