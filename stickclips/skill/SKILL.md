@@ -22,7 +22,7 @@ The skill holds the instructions and the small engine, so it also works when Git
 1. **Topics.** He asks for topics (or just starts the skill): give 10, made from the three kinds in "Topics", he picks one. He may also bring his own topic, script or audio.
 2. **Script.** Send the finished Tamil script, speaking style and voice, ready to copy, in the chat only. Never as a file.
 3. **Audio.** He makes it in Google AI Studio (Gemini 3.8 TTS) and uploads it.
-4. **Questions,** once, as one tappable card, only what he has not said: channel ("விதை 3D | Vithai 3D" @vithai3d, "Vishayam Enna" @vishayamenna, "Tamilclipstar", or another name), and "Sample pictures first" or "Direct HTML". Audio and script of his own: also ask "Proceed as it is" or "Rewrite in our style", with its length.
+4. **Questions,** once, as one tappable card, only what he has not said: "Sample pictures first" or "Direct HTML". **The channel is always Tamilclipstar** (handle @tamilclipstar, assets/logos/tamilclipstar.png; user, 2027-01-01): do not ask, name it in one word. Another channel only when he names it ("விதை 3D | Vithai 3D" @vithai3d, "Vishayam Enna" @vishayamenna, or a new one). The star logo is a stand-in: when he sends his own logo or another handle, use it from then on and put it into the skill. Audio and script of his own: also ask "Proceed as it is" or "Rewrite in our style", with its length.
 5. **Video.** Say the expected minutes. Build, check, fix. Send **one HTML file** with SendUserFile: two buttons, Fast Draft 480p and Full Export 1080p. He exports in his browser. Never render the MP4 here unless he asks: it wastes time.
 6. **Title and description, mandatory, without being asked:** in the same reply as the HTML, as in "Title and description" below. The video is not finished without them. Also say the minutes it really took. A thumbnail prompt or picture only when he asks.
 7. He sends a correction: change only that, build again, next version number in the name (v2, v3).
@@ -127,7 +127,7 @@ Voice: always male, and always the same one, so that viewers know the channel by
 K=<this skill folder>; mkdir -p ~/stick/NAME && cd ~/stick && npm init -y && npm i three@0.170 esbuild mediabunny @fontsource/baloo-thambi-2 @fontsource/anek-tamil
 pip install --break-system-packages soundfile faster-whisper scipy
 ```
-Work in ~/stick/NAME. Copy the channel logo there as logo.png (assets/logos).
+Work in ~/stick/NAME. Copy the channel logo there as logo.png (assets/logos, default tamilclipstar.png).
 
 ### Voice and times
 1. `python3 $K/scripts/cut_voice.py raw.wav voice.wav`: .1 s gap in front, first 5 s untouched, long gaps shorter. Speed and volume are never changed. No loudness tool, ever.
