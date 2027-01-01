@@ -5,7 +5,7 @@ cues.json = [[planned_time, actual_time], ...]; events.py calls put(t, sound, le
 Then: ffmpeg -i out.wav -ar 48000 -b:a 320k out.mp3   (never loudnorm or another automatic loudness tool: the voice keeps the volume of the recording)
 Only ONE sound plays at a time: when a new one starts, the one before it fades out. The first 5 seconds have the voice alone (OPENING).
 Levels .08-.3 only set the sounds against each other (a softer one stays a little softer). Every sound is brought up until it can be heard, always
-under the voice: at most 15% of the voice while it speaks, 30% in pauses. The result is measured again; a sound that a phone could not play loud enough is named."""
+under the voice: at most 22% of the voice while it speaks, 45% in pauses. The result is measured again; a sound that a phone could not play loud enough is named."""
 import sys, json, numpy as np, soundfile as sf
 voice, cuef, events, out = sys.argv[1:5]
 v, sr = sf.read(voice, dtype='float32')
@@ -77,6 +77,10 @@ exec(open(events).read())
 vv = np.zeros(N, np.float32); vv[:len(v)] = v   # the voice exactly as it is: same volume, never changed
 OPENING = False   # True only when the user asks for sounds in the first 5 seconds
 PLACED = []
+seen = {}
+for i, x in SOUNDS: seen.setdefault((len(x), round(float(np.abs(x).sum()/(np.abs(x).max()+1e-9)), 1)), []).append(i/sr)
+for q in seen.values():
+    if len(q) > 3: print(f"ANNOYING: the same sound {len(q)} times ({', '.join('%.1f s' % k for k in q)}): at most 3, take some out or use another one")
 def one_at_a_time(fx):
     # a sound written straight into fx (such as a pour of the events file) counts as a sound too
     on = np.flatnonzero(np.abs(fx) > 1e-6)
@@ -100,7 +104,7 @@ def one_at_a_time(fx):
     return out
 fx = one_at_a_time(fx)*np.abs(v).max()/.85
 # The voice always wins: every effect is turned down by itself to a fixed distance under the voice around it. The voice is never changed.
-UNDER, GAP, START = 16.5, 10.5, 26.1   # dB below the voice: while it speaks (15%) / in its pauses (30%) / in the first 5 s, only with OPENING (5%)
+UNDER, GAP, START = 13.2, 7.0, 26.1   # dB below the voice: while it speaks (22%) / in its pauses (45%) / in the first 5 s, only with OPENING (5%)
 def under_voice(fx, vv):
     H = int(.02*sr); K = -(-N//H); db = lambda d: 10**(-d/20)
     rms = lambda x: np.sqrt((np.pad(x, (0, K*H-N)).reshape(K, H)**2).mean(1)+1e-12)

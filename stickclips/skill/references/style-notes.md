@@ -39,7 +39,7 @@ Numbers are shown as amounts: sacks, a rice hill, money towers, a street full of
 People walk in and out, turn round, lean, point, hold out things, hit the table, eat, laugh with the whole body. Every new spoken idea has one new action. A small jump or squash marks each change of face. Money, coins, papers and dust fly at the high points.
 
 ## Sound
-Measured, not heard by ear: the voice runs nearly without gaps, and between sentences it gets quiet, so there is no loud music under it. Fast camera moves are not louder than the rest. Keep it so: clear voice, few sounds.
+Measured, not heard by ear: the voice runs nearly without gaps, and between sentences it gets quiet, so there is no loud music under it. Fast camera moves are not louder than the rest. Keep it so: clear voice, short sounds of what is seen (how many and how loud: SKILL.md, Sound).
 
 ## Script
 | | Ferrari | Tollgate | Chess |

@@ -41,5 +41,5 @@ export default {
     [[-3.6, 2.2], [3.4, .2], [5.4, 1.2]].forEach(([x, z], i) => S.actor(extra(40 + i * 7), [{ t: 0, at: [x, z], look: i ? -.6 : .6, face: "calm" }, { t: 7.9, face: "laugh", pose: "laugh" }, { t: 12, face: "calm", pose: "idle" }, { t: 21, face: "shock", pose: "shock" }], { res: .7, fps: 15 }));
     return t => { wet.update(t, t < 5.6 ? seg(t, .9, 1.5) : t > 16.7 && t < 21.4 ? 1 : 0, S.cam); money.update(t); bill.live(t); const d = 12 - t * 3; au.position.x = d; au.roll(12 - d); tops.forEach((g, i) => { g.visible = t > 16.7 && t < 21.3; g.position.y = Math.sin(t * 5 + i) * .03; g.rotation.y = Math.sin(t * 1.4 + i) * .04; }); };
   },
-  hud: (() => { let m; return (g, t) => (m ||= marks({ handle: "@vithai3d", logo: window.LOGO }))(g, t); })(),
+  hud: (() => { let m; return (g, t) => (m ||= marks({ handle: "@Tamilclipstar", logo: window.LOGO }))(g, t); })(),
 };
