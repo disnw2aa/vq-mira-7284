@@ -10,7 +10,7 @@ This is its own skill. Do not mix it with the explainer Shorts skill, the long v
 Male voice only. First read references/style-notes.md: what the reference videos do, measured. Copy the way, never the content: every story, person, place, object, joke and line is our own.
 
 ## Storage in GitHub (public repo disnw2aa/vq-mira-7284, only its folder stickclips/)
-The skill holds the instructions and the small engine, so it also works when GitHub cannot be reached. Everything that is made for the videos lives there: `assets/` (people, places, objects, particles as code, 134 real sounds), `mistakes.md`, `reels.csv`, `skill/` and `old-versions/`. scripts/store.py does all of it; for saving, attach the repo with push access first (add_repo), then set STORE to that clone or let the script make its own.
+The skill holds the instructions and the small engine, so it also works when GitHub cannot be reached. Everything that is made for the videos lives there: `assets/` (people, places, objects, particles as code, 134 real sounds, 9 own tunes in `music`), `mistakes.md`, `reels.csv`, `skill/` and `old-versions/`. scripts/store.py does all of it; for saving, attach the repo with push access first (add_repo), then set STORE to that clone or let the script make its own.
 - **Before topics, scripts and videos:** `python3 scripts/store.py start WORK`. Read mistakes and reels: no story, main person, opening picture or twist kind like the last ones. Tell him if the version in Claude and in GitHub differ.
 - **Decide for each thing of the script:** main person, main place, special object of the story = made fresh. Common things (trees, road, houses, cars, crowd) = kit or store, with new colours, size and clothes. "Use the same ..." or a second part of a story = the saved one, unchanged.
 - **After the video is finished,** without asking: save each new person, place, object, effect (`save`), each real fault that could come back (`mistake`), and the reel itself (`reel`: title, one-line brief, kind, twist kind, main people and places). Test that a saved asset still builds when imported.
@@ -137,6 +137,7 @@ Work in ~/stick/NAME. Copy the channel logo there as logo.png (assets/logos, def
 
 ### Plan (short, for yourself)
 Write a table with one row for each camera stop: time, spoken words, place, who does what, what stands on a real thing, camera in, size. About one stop for every 2 s. Then test it:
+- Write the view into every row too (front, slanting, side, back, top) and how the camera gets there.
 - Every spoken idea has its own new action. Something new every 1-2 s.
 - **4 to 5 places, one of them is home** (user, 2027-01-01; he found 2 places too few; 7 in the lock thief reel jumped about). The home place carries about half of the video, never more than 8 to 10 s in a row; then the camera goes somewhere else for 2 to 5 s and comes back. 3 or 4 other places, each really another world (other ground, colours and light: market street, big office, road at night, field, roof), not only the other side of the same wall.
   - Each place comes from a spoken line. "The whole town laughs" = tea stall and market street, not the yard of the home place. "News from the head office" = that office. "He comes every night" = his way through the dark street. "The jeep comes" = the road through the town. Never a place the words do not carry. A very small story (one room, one night) may have 3.
@@ -156,7 +157,7 @@ Write a table with one row for each camera stop: time, spoken words, place, who 
 - **The 3 best moments first** (user, 2027-01-01): the hook, the biggest laugh and the twist are planned before everything else and get the most work: their own camera stop, room for the whole movement (a falling person needs 2 m more to his side), nothing in front, a short wait before it and the faces after it. Write them into the story as `big: [[t, "hook"], [t, "laugh"], [t, "twist"]]`, t = the moment the picture is at its best. Look at each every .1 s, 1 s before and after. Nobody who acts in them is cut by the edge.
 
 ### Build
-Write story.js. examples/umbrella.js is a small complete one, examples/gallery.js shows every ready person and object. Read kit/world.js and kit/actor.js for the exact options.
+Write story.js. examples/umbrella.js is a small complete one, examples/gallery.js shows every ready person and object, examples/around.js the camera moves in a place that is built on all sides. Read kit/world.js and kit/actor.js for the exact options.
 - **People:** `S.actor(look, keys)`. PEOPLE has 14 ready ones, `extra(n)` makes crowd people. New clothes, hair, hat and colours for every story; main people never look like those of the last video. Make a new look from the same parts, and add hats, clothes, poses and hand things to the kit when the story needs them. Keep the face style: white egg head, thick outline, eyebrows that act.
   - Keys change pose, face, look and thing in the hand on the spoken word. `talk` only for the one who speaks. Everybody else reacts.
   - Walking feet follow the distance: 1 to 1.8 m a second is a walk, over 2.3 a run by itself (`gait: "run"`), `gait: "sneak"` is on tiptoe.
@@ -188,6 +189,11 @@ Write story.js. examples/umbrella.js is a small complete one, examples/gallery.j
 - **Two sides, two worlds:** when two people or shops compete, each side has its own two colours everywhere (walls, counter, awning, clothes, lamps) and they face each other, so that one is seen through the door or window of the other. `hall` and `counter` with a and b.
 - **Rooms with life** (user, 2027-01-01): no bare wall and no big ceiling. `W.wallBits` (tube light, framed picture, switch board with wire, poster, crack, lizard), `W.fan` with .spin(t), `W.sunbeam` from window or door (day warm, night "#9db8ff" with a lamp near the person), shelf, calendar, hooks with clothes. The ceiling fills at most the top sixth, except when the story is up there. At night inside: less sun, lamps at half power, one warm pool of light where the action is.
 - **Inside is a real inside:** the camera goes in through the door or window, the street is seen from inside and the people inside from the street.
+- **Places that can be seen from every side** (user, 2027-01-01): the home place has no empty back. `X.square` = streets or a square with houses on all four sides (`skip` leaves a slot free for the hero house, `.slot(side, n)` gives its place); single houses there with `all: true` (windows on the sides, back door). A room that the camera enters or looks back out of gets its front wall with `X.fourth` (`.door(k)`, `.live(S.cam, keep)`). Before building write down which sides the camera will see; only those are built. Every side has one thing of its own (shop, tree, lamp, parked cycle), so viewers know where they are.
+- **The hero thing changes with the story:** `X.states([clean, wet, broken, golden])`, one new state at each step, each with its trace (leaves, puddle, sleeping dog, spider web, price tag).
+- **One home place, always new:** weather and time go on with the story (sun, rain, sunset, night with lit windows, fresh morning). When view and light change like this, the camera may stay there up to 16 s.
+- **Small jokes at the back:** in 3 or 4 wide stops somebody or something does a small funny thing far from the action (a hen on the stairs, a cat on the roof, faces in the windows, a neighbour who copies him). Silent, small, never in front of the action.
+- **A wish or wrong idea is seen for a second on the real thing** (the thief sees a golden one, then it is the old one again).
 - **Things build themselves:** a road rolls out (`rollRoad`), fences and lamps `pop` up one by one with a `puff`, a cloth falls from the new house. Never "suddenly it is there".
 - **Time in one picture:** pages fly off the `calendar`; or the same frame again and again: sun, rain, sick, older face with grey hair, the ditch deeper each time.
 - **Show the reason, do not only say it.** The sentence with the fact gets its own picture: dive into the thing until a crumb is as big as a house, or the reason becomes a small person (`buddy` with BODY.brain, heart, ball or any own group: awake, asleep with cap, angry, shocked). One such moment in a reel, at the TWIST of kind D.
@@ -202,6 +208,14 @@ Write story.js. examples/umbrella.js is a small complete one, examples/gallery.j
 - **Three faces in one frame:** when the victim reads or sees something, hold the frame and let the face go through two or three feelings on the words (angry, proud smile, shock).
 - **Words and numbers** only on real things: `sign`, `picture`, `screen`, `PROPS.board`, bills, cheques, maps, price tags. Tamil + easy English, 1-5 words, on the spoken word, big enough for a phone for at least 1.2 s. No subtitles, no floating titles. Amounts are shown as piles that grow (`grow`). Wrong guesses get a red cross.
 - **Camera:** `shots`, one long take. `whip` fly there, `pan` fast turn into another place, `sky` up and down into a new day, `zoom` dive into a map or screen, `glide` slow big reveal, `flash` memory, `cut` nearly never. Mix them, never the same three times in a row except whip. Vary close, middle, wide, low and high. Close stops 3-4.5 m, two people 5-6.5 m, place 9-16 m. Use `hits` (small zoom) on a punch word, `shake` on a crash, `lift` to fly over things, `follow` to ride along in a chase. Nothing solid may stand between camera and subject, except on purpose as a quick pass.
+- **The camera lives inside the world** (user, 2027-01-01: ours only went from side to side in front of a stage). Do what the references do, no full circle round a person: the same thing is seen from the front, slanting, from the side, from behind and from above, and the way from one view to the next is a curve or a flight. examples/around.js shows every move.
+  - `arc` curves round the thing that both shots look at: `{ t, tr: "arc", way: 1 | -1, a: fr(0, 1.2, 0, 5, 150, 6), b: ... }` (yaw 0 front, ±90 sides, 180 behind; pitch 70 from above). A slow move inside a shot from one yaw to another bends by itself.
+  - `through` flies along points and looks where it goes: `{ t, tr: "through", d: 1.2, via: [[x, y, z], ...], turn: .7 }`: in at a door, out of a window, close past a lamp, tree or back of a person, over a wall. `turn` = when it starts to look at the new thing (.5 early, .8 late; late for a door).
+  - **Top view: not too much** (user, 2027-01-01). Only when the words need it (how many, how big, how alone, a plan seen from above): none to two in a reel, 1 to 2 s each, together under about 8%. `arc` to pitch 65 to 78, then down again on another side.
+  - Into a phone, pipe, mind or app: `zoom` into the screen, 0.9 s in `X.tunnel`, `zoom` out into the other world. At most once or twice a reel.
+  - **Every view only when it is needed** (user, 2027-01-01): first ask what this line must show (his face = front or slanting; what he sees = from behind him; two against each other = side; where he goes = follow or fly along; how many = high), then choose. No view is there to fill a list. When it is right, a reel is straight from the front about half of the time or less, and has a curve or flight about every 10 to 15 s; a small story in one room may have less. The fast move every 2 s stays, then a slow drift. In a close picture with a feeling the camera stays calm. Every move has a reason in the words (who speaks, where he goes, what is behind it).
+  - People: give `dir` (where he faces in the world: degrees, a point, or another person) in every stop that is seen from the side or from behind; then his front, side and back turn by themselves. Who must show his face gets a `dir` towards that camera or a shot from his front.
+  - check_story.mjs measures the views and says where the camera goes through a wall, roof or sign. Fix it with `via`, `way` or a shorter distance, never leave it.
 - **Light:** `moods` morning, day, evening, night, darknight, storm, room, dream, or an own list of values. Changes may run in the middle of a move.
 - **Dark scenes:** as dark as the script wants. `night` is a bright moonlit blue, `darknight` is for a really dark or scary moment. In both the face and the action must be seen at once on a phone: a lamp, torch, window or moon edge on the person.
 - **Night:** `lampLight` at each lamp, `lightPatch` in front of lit doors, `torchBeam` for a torch, `glow` for windows. Never plain black.
@@ -211,19 +225,39 @@ Write story.js. examples/umbrella.js is a small complete one, examples/gallery.j
 - Everything comes from the time t alone: no Math.random, no counters kept between frames.
 
 ### Sound
-Every reel gets sound effects: they entertain, but never too much and never annoying (user, 2027-01-01).
+Sound effects and music entertain, but never cover the voice and never annoy (user, 2027-01-01: the earlier effects were too few and too soft to notice; he wants more of them, and lively music of different kinds with many instruments, only where it is needed, not through the full video).
 - **How:** events.py, recorded ones first: `put(8.2, real('unlock_1'), .2)`, `steps('step_stone', 5, .6)` for sneaking (names: `store.py list sounds`; long ones need `cut`). Work in the WORK folder, where assets is linked. Then `python3 $K/scripts/sfx.py voice.wav cues.json events.py mix.wav` (cues.json = [[0,0],[LENGTH,LENGTH]]).
-- **Which:** only for something that is seen (lock, door, steps, coins, till, dog, rooster, snore, crash, rain start, crowd gasp), on the exact moment it happens. About 5 to 8 a minute, spread over the whole story, best in the small gaps. Short ones, mostly under 1 s.
+- **Which:** only for something that is seen (lock, door, steps, coins, till, dog, rooster, snore, crash, rain start, crowd gasp), on the exact moment it happens. About 9 to 14 a minute, spread over the whole story, best in the small gaps. Short ones, mostly under 1 s. Every action of a main person that makes a noise in real life is looked at first: put down, pull, open, sit, run, write, tear.
 - **Where it entertains most:** the strange act, each failed try, one funny reaction (snore, dog, crowd gasp), and the twist, which always gets one clear sound that fits it (lock click, till, door).
 - **Never annoying:** one at a time; the same sound at most 3 times; no shrill, long or shocking sounds; none in the quiet moment before the clue, except one soft real one; no funny sound under a sad or serious line.
-- **Loudness** is set by sfx.py: up to 22% of the voice while it speaks, up to 45% in pauses, so that a phone plays it and the voice still wins. None in the first 5 s. No music and no sound for camera moves, text or cuts. He says too loud or too soft: change only UNDER and GAP in sfx.py.
-Read what sfx.py prints (too many, same sound too often, too soft) and fix it. Then `check_sound.py raw.wav voice.wav NAME.html` must say OK four times.
+- **Loudness** is set by sfx.py: up to 32% of the voice while it speaks, up to 63% in pauses, so that a phone plays it and the voice still wins. No effects in the first 5 s (the voice itself is never changed anywhere). No sound for camera moves, text or cuts. He says too loud or too soft: change only UNDER and GAP (effects) or MUNDER and MGAP (music) in sfx.py.
+
+**Music: only where the story needs it.** In events.py: `music('comedy', 12.0, 21.5, 'build')` = tune, from, to, part. All tunes are our own, composed in code (`scripts/compose.py`) and played with recorded instruments of an open licence, so there is no song of anybody in them.
+
+| Tune | Feeling | Instruments | Use it for |
+|---|---|---|---|
+| kuthu | street dance, very lively | parai-like drums, nadaswaram, brass, accordion | celebration, crowd, big win |
+| comedy | silly walk | tuba, clarinet, xylophone, banjo | strange act, failed tries |
+| heist | sly and cool | slap bass, muted guitar, vibraphone, sax, brass | thief, plan, trick |
+| festival | bright feast | trumpet, accordion, fiddle, flute, claps | town joins in, things grow |
+| chase | fast run | strings, xylophone, timpani, brass | running, hurry, search |
+| suspense | something is wrong | ticking wood, low strings, harp, oboe | night, doubt, before the clue |
+| feeling | warm, touching | piano, flute, fiddle, cello | a kind act, sad or true moment |
+| victory | proud and big | brass, timpani, strings, bells | twist, last picture |
+| village | green and light | flute, sitar, hand drums, guitar | morning, daily life |
+
+- **Where:** 3 to 5 pieces, together about 35 to 55% of the reel: usually the strange act, the growing tries, the twist with the last line. Every piece starts and ends at a turn of the story, at the start of a sentence or an action, never in the middle of a word. Silence is part of it: no music in the QUIET moment, just before the twist, and under a line that must be understood well.
+- **Kinds:** 2 or 3 different tunes that fit the feeling of their scene, never one for everything, and not the same main tune as the last reel. A sad or serious scene never gets a funny tune.
+- **Parts:** `build` (light, then groove, then all: best for the growing tries), `groove` (drums, bass, chords: best under many words), `light`, `tune` (melody in front), `full` (short, for a big moment). `start=8` begins with the second half of the tune, which has other instruments.
+- It lies at about 15% of the voice while it speaks, comes up in pauses and after the last word, and goes down by itself under a sound effect.
+- A tune is missing (store not reached): comedy and suspense are in this skill. A new kind is needed: write it in compose.py like the others, run it, look at it with the clash test (long notes one half tone beside the chord), save the folder in assets/music.
+Read what sfx.py prints (too many, same sound too often, too soft, share of music) and fix it. Then `check_sound.py raw.wav voice.wav NAME.html` must say OK four times (it takes fx.wav, which sfx.py writes, out of the mix and proves that the voice is unchanged).
 
 ### Check, then send
 1. `node $K/scripts/build.mjs . NAME`
 2. `node $K/scripts/stills.mjs NAME.html all .5` and look at **every** sheet. Then faces, hands, things in the hand, words and joins large: `S=1 node ... NAME.html 3.2 17.5 ...`.
 3. Look for: people cut off or hidden, faces covered by hands, things floating or inside others, words cut or too small, empty ground or wall filling the picture, the same-looking picture for more than about 8 s (one place at most 8 to 10 s in a row, see "4 to 5 places"), a stop whose light does not fit the script or hides the face or action, a door or furniture in front of a face, somebody who vanishes between two keys, the action not matching the spoken words. Write the list with times, fix all of it, look again.
-4. `node $K/scripts/check_story.mjs NAME.html` must say GO.
+4. `node $K/scripts/check_story.mjs NAME.html` must say GO. It takes 3 to 8 minutes for a full reel: start it in the background and look at the sheets meanwhile.
    Its WARN lines are for judging, not for blind fixing: dark stops are right when the script wants them; people who hold one pose get more actions unless it is planned.
    "feelings" should be under 1.8 s over all. Look at a close picture of the main person every .25 s for 3 s: can the story be read from the face alone, without words?
 5. Mouths: one large sheet of the talking and laughing people (`S=1`). Clean outline round the whole mouth, nothing round inside it but tongue and teeth.

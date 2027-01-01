@@ -74,3 +74,11 @@ The voice is slow where the story is big (canal 1.9 words a second) and quick wh
 - The boss with the pizza, 1.8 s: evil look, round eyes, tongue out, angry, eyes closed. The old woman beside him opens her mouth one picture later, the man behind him two pictures later.
 - Mayor and engineer: the angry one moves his hand from cheek to chest to waist and blinks; the calm one only smiles, half closes his eyes and lets one hand come forward before he speaks.
 - Guest at the table: looks over the card, closes his eyes, lifts the arm with the head thrown back. The waiter beside him only gets sadder, in three steps.
+
+## Two more references: free shop in a cinema (91 s) and the old sofa (90 s), every half second, fast moves every .1 s (2027-01-01)
+- Fast camera move about every 2.2 s and every 1.7 s, then a slow drift. No hard cut that is felt. No full circle round a person in either.
+- **Cinema:** hall, lobby and street are one building that is really joined: the camera goes from the stage down the aisle into the lobby, out of the glass door and looks back at the front of the house; later in again. The lobby is shown from all four walls, each wall with its own thing (stairs and pictures, shelf, popcorn cart and green wall, doors to the street). Long queue seen from above along the street. Dive into the QR picture, tunnel of light rings, blue world of the app with shelves and a counter wheel; gold tunnel to the money room; round window out into the night town.
+- **Sofa:** nearly all of it in one street, and never boring: front, slanting along the houses, close from above, straight down from the roofs, low across the road; leaves, sun, cloud shadows, rain with umbrellas, pink evening, lit windows, night with moon, morning. Side places: cellar workshop, dark lane with washing and a clock, round room of the thief, village at night.
+- The sofa itself tells the time: under leaves, clean, with a board, with bugs, wet with a sleeping dog and mushrooms, golden in the eyes of the thief, gone (only the clean patch on the ground is left).
+- Jokes that the words do not tell: shadow monster behind the sofa, faces in all windows, a hen on the stairs, neighbours who copy the trick with a clock and a boot.
+- When a place is left, the camera passes something near the lens (door frame, lamp post, tree top, washing line).

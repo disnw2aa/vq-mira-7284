@@ -4,8 +4,9 @@ usage: python3 sfx.py voice.wav cues.json events.py out.wav
 cues.json = [[planned_time, actual_time], ...]; events.py calls put(t, sound, level) / bed(a, b, cutoff, level) / rain(a, b, level) in planned time.
 Then: ffmpeg -i out.wav -ar 48000 -b:a 320k out.mp3   (never loudnorm or another automatic loudness tool: the voice keeps the volume of the recording)
 Only ONE sound plays at a time: when a new one starts, the one before it fades out. The first 5 seconds have the voice alone (OPENING).
+MUSIC only where the story needs it: music('comedy', 12.0, 21.5, 'build') in events.py (see SKILL.md, Music). Also written: fx.wav = everything that is not the voice (check_sound.py needs it).
 Levels .08-.3 only set the sounds against each other (a softer one stays a little softer). Every sound is brought up until it can be heard, always
-under the voice: at most 22% of the voice while it speaks, 45% in pauses. The result is measured again; a sound that a phone could not play loud enough is named."""
+under the voice: at most 32% of the voice while it speaks, 63% in pauses. The result is measured again; a sound that a phone could not play loud enough is named."""
 import sys, json, numpy as np, soundfile as sf
 voice, cuef, events, out = sys.argv[1:5]
 v, sr = sf.read(voice, dtype='float32')
@@ -73,6 +74,37 @@ def bed(a,b,f,level,wob=.3):
     d=T(b)-T(a); t=tt(d); x=norm(lp(noise(d),f))*(1+wob*np.sin(2*np.pi*.23*t))*np.minimum(1,np.minimum(t/.8,(d-t)/.8)); i=int(T(a)*sr); n=min(len(x),N-i); SOUNDS.append((i,(x[:n]*level).astype(np.float32)))
 def rain(a,b,level):
     d=T(b)-T(a); t=tt(d); n=noise(d); x=norm(n-lp(n,1800))*np.minimum(1,np.minimum(t/1.2,(d-t)/1.2)); i=int(T(a)*sr); m=min(len(x),N-i); SOUNDS.append((i,(x[:m]*level).astype(np.float32)))
+# ── music: our own tunes, six layers each (drums perc bass chords tune spice), in assets/music (store) or the skill folder
+import os
+TUNES = []
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+PARTS = {   # which layers play. The tune itself stays low under words, so it never fights the voice
+    'full': dict(drums=1, perc=1, bass=1, chords=1, tune=.8, spice=.8), 'groove': dict(drums=.9, perc=1, bass=1, chords=.8),
+    'light': dict(perc=.8, chords=.9, bass=.6), 'tune': dict(chords=.8, tune=1, bass=.7, perc=.6), 'build': None}
+def music(name, a, b, part='full', level=1, start=0):
+    """tune name from a to b (planned time). part: full, groove, light, tune or build (light -> groove -> full, one step every third). start = bar of the tune to begin with (0-15; 8 = the second half, other instruments)"""
+    d = next((q for q in (f'assets/music/{name}', f'{HERE}/assets/music/{name}') if os.path.isdir(q)), None)
+    if not d: print(f"NO MUSIC: {name} is not in the store (store.py start WORK), the piece at {a} s is left out"); return
+    TUNES.append((T(a), T(b), name, d, part, level, start))
+def tune_track():
+    import subprocess
+    m = np.zeros(N, np.float32); on = np.zeros(N, bool); last = -9
+    for a, b, name, d, part, level, start in sorted(TUNES):
+        b = min(b, N/sr)
+        if b-a < 1.5: print(f"music at {a:.1f} s is under 1.5 s: left out"); continue
+        if a < last-.01: sys.exit(f"two pieces of music at the same time at {a:.1f} s")
+        I = json.load(open(d+'/info.json')); n = int((b-a)*sr); L = int(I['length']*sr); bar = I['bar']; x = np.zeros(n, np.float32)
+        for lay in 'drums perc bass chords tune spice'.split():
+            if part == 'build':
+                third = np.round((b-a)/3/bar)*bar or bar; t = np.arange(n)/sr; g = np.select([t < third, t < 2*third], [PARTS['light'].get(lay, 0), PARTS['groove'].get(lay, 0)], PARTS['full'].get(lay, 0)).astype(np.float32); k = int(.03*sr); g = np.convolve(np.pad(g, k, mode='edge'), np.ones(k)/k, 'same')[k:-k]
+            else: g = PARTS[part].get(lay, 0)
+            if np.max(g) <= 0: continue
+            q = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{d}/{lay}.mp3', '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32); q = np.pad(q, (0, max(0, L-len(q))))[:L]
+            x += np.take(q, np.arange(int(start*bar*sr), int(start*bar*sr)+n), mode='wrap')*g
+        t = np.arange(n)/sr; fo = min(.9, (b-a)*.25); x = norm(x)*level*np.minimum(1, t/.04)*np.minimum(1, (t[-1]-t)/fo); i = int(a*sr); k = min(n, N-i); m[i:i+k] += x[:k]; on[i:i+k] = True; last = b
+    share = on.mean()
+    if TUNES: print(f"music: {', '.join(f'{q[2]} {q[0]:.1f}-{min(q[1], N/sr):.1f} s ({q[4]})' for q in sorted(TUNES))} = {100*share:.0f}% of the video"+("  : TOO MUCH, music only where it is needed (about 35 to 60%)" if share > .65 else "")+("" if len({q[2] for q in TUNES}) > 1 or len(TUNES) < 3 else "  : always the same tune, take a second kind"))
+    return m
 exec(open(events).read())
 vv = np.zeros(N, np.float32); vv[:len(v)] = v   # the voice exactly as it is: same volume, never changed
 OPENING = False   # True only when the user asks for sounds in the first 5 seconds
@@ -100,11 +132,12 @@ def one_at_a_time(fx):
         if k+1 < len(L) and i+n > L[k+1][0]:
             n = L[k+1][0]-i; y = y[:n]; m = min(f, n); y[n-m:] *= np.linspace(1, 0, m)
         out[i:i+n] = y; PLACED.append((i, i+n))
-    print(f"{len(L)} sounds, {60*len(L)/(N/sr):.0f} a minute"+(" : TOO MANY, take out what is not needed (at most about 8 a minute)" if len(L)/(N/sr) > .142 else ""))
+    print(f"{len(L)} sounds, {60*len(L)/(N/sr):.0f} a minute"+(" : TOO MANY, take out what is not needed (at most about 15 a minute)" if len(L)/(N/sr) > .25 else " : FEW, about 9 to 14 a minute keep it alive" if len(L)/(N/sr) < .12 else ""))
     return out
+mus = tune_track()
 fx = one_at_a_time(fx)*np.abs(v).max()/.85
 # The voice always wins: every effect is turned down by itself to a fixed distance under the voice around it. The voice is never changed.
-UNDER, GAP, START = 13.2, 7.0, 26.1   # dB below the voice: while it speaks (22%) / in its pauses (45%) / in the first 5 s, only with OPENING (5%)
+UNDER, GAP, START = 9.9, 4.0, 26.1   # dB below the voice: while it speaks (32%) / in its pauses (63%) / in the first 5 s, only with OPENING (5%)
 def under_voice(fx, vv):
     H = int(.02*sr); K = -(-N//H); db = lambda d: 10**(-d/20)
     rms = lambda x: np.sqrt((np.pad(x, (0, K*H-N)).reshape(K, H)**2).mean(1)+1e-12)
@@ -134,6 +167,20 @@ def under_voice(fx, vv):
     if over.any(): sys.exit(f"effects too loud for the voice at {np.argmax(over)*.02:.2f} s")
     return fx
 fx = under_voice(fx, vv)
+MUNDER, MGAP = 16.5, 9.0   # music, dB below the voice: while it speaks (15%) / in pauses of more than .35 s and after the last word (35%)
+def music_under(m, vv, fx):
+    if not np.abs(m).max() > 0: return m
+    H = int(.02*sr); K = -(-N//H); rms = lambda x: np.sqrt((np.pad(x, (0, K*H-N)).reshape(K, H)**2).mean(1)+1e-12); db = lambda d: 10**(-d/20)
+    V = rms(vv); level = np.sqrt((V[V > V.max()*.1]**2).mean()); W = np.lib.stride_tricks.sliding_window_view
+    near = W(np.pad(V, 9, mode='edge'), 19, axis=0).max(1); talk = near > level*.12; F = rms(fx) > level*.06
+    M = rms(m-lp(m, 180)); play = rms(m) > 1e-4; wide = np.sqrt(W(np.pad(M**2, 50, mode='edge'), 101).mean(1))   # loudness a phone can play, over 2 s
+    goal = level*np.where(talk, db(MUNDER), db(MGAP))*np.where(F, .6, 1)   # a sound effect pushes the music down too
+    g = np.where(play, np.minimum(goal/np.maximum(wide, 1e-5), 40), 0)
+    g = W(np.pad(g, 8, mode='edge'), 17).mean(1); m = m*np.interp(np.arange(N), np.arange(K)*H+H/2, g)
+    top = level*db(MUNDER-7); q = rms(m); lim = np.where(talk, top, level*db(MGAP-5)); k = W(np.pad(np.minimum(1, lim/np.maximum(q, 1e-9)), 1, mode='edge'), 3).min(1); m = m*np.interp(np.arange(N), np.arange(K)*H+H/2, k)   # no single drum hit over a word
+    q = rms(m); a = play & talk; b = play & ~talk; r0 = lambda w: 100*np.sqrt((q[w]**2).mean())/level if w.any() else 0
+    print(f"music under the voice: {r0(a):.0f}% while it speaks, {r0(b):.0f}% in pauses"); return m.astype(np.float32)
+fx = fx+music_under(mus, vv, fx)
 mix = vv+fx
 while np.abs(mix).max() > max(.99, np.abs(vv).max()+1e-4): fx = fx*.7; mix = vv+fx   # if it gets too loud the effects go down, never the voice
-sf.write(out, mix, sr)
+sf.write(out, mix, sr); sf.write(os.path.join(os.path.dirname(os.path.abspath(out)), 'fx.wav'), fx.astype(np.float32), sr)
