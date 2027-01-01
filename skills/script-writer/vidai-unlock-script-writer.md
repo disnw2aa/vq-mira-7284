@@ -478,8 +478,9 @@ The first 3 matter most. Only tags the video is really about. No long lists, no 
 **After the video is made:** titles (3, best marked), description with real chapter times and source links, hashtags, tags box and pinned comment, each in its own copy box (sections 9 and 10), without asking. The thumbnail prompt is not sent again.
 
 ### Image prompts
-- **How many:** expected up to 12 minutes = 1 set of 10 portrait pictures. Over 12 minutes = 2 sets: the 10 portrait pictures and a wide set of 4 for the full screen (or 10 more portrait ones if the story has no 4 big moments). Never more than 2 sets.
-- **Only the biggest moments:** the hook, the first look at the main people, the turning points, the emotional moment, a real place that matters, the answer, the ending. Never for numbers, steps or ordinary lines.
+- **How many (user rule 2027-01-01):** every video of 12 to 15 minutes = **2 sets of 10 portrait pictures = 20 pictures**. Never more than 2 sets. Only when the story has 3 or 4 really big full-screen moments, a wide set of 4 may take the place of the second set. Plan 4 or 5 of the 20 for the first 2 minutes.
+- **20 different pictures:** mix leaders, places, events, crowds, feelings and objects. The same person up to 5 times, in a story about one person up to 8 times (a guide, the story decides), each time with another place, angle and feeling.
+- **Only moments that matter:** the hook, the first look at the main people, the turning points, the emotional moment, a real place that matters, the answer, the ending. Never for numbers, steps or ordinary lines.
 - For each set: one line with the size, a small table (picture number, what it shows, the script line it is for), then the prompt in its own copy box.
 - One clear subject per picture, simple background, no text inside. Describe each main person once in the prompt, the same way in every set. Real public figures only as a stylised illustration, never an event that did not happen. No real private people. Deaths and accidents: calm signs like lamps and flowers, no victims, no injuries.
 - Look up how a real person looks, never ask him for a photo.
