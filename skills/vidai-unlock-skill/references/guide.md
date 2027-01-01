@@ -53,7 +53,7 @@ python3 engine/join.py join_map.txt --girl leda.wav --boy brio.wav             #
 | Screen time | Target |
 |---|---|
 | Infographics and board writing | 50% (42-60%) |
-| Pictures | **10%, never above 12%**, important scenes only |
+| Pictures | **about 11%, never above 13%**: 20 pictures in 12 to 15 minutes (SKILL.md section 2) |
 | Cartoon scenes (host, people acting, effects) | 40% |
 
 - On-screen text: **75% Tamil, 25% English**, counted in words, numbers not counted. Allowed 68-85%.
@@ -119,7 +119,7 @@ Creativity rules:
 - **Give people time to see it (user rule 2026-12-26: in the Kolathur video half of the finished charts were gone after 2 seconds and he could not read them).** `analyze.py` checks this (`TOO QUICK`, line `SPEED`):
   - Chart: after its LAST part has appeared it stays 3 seconds or more, 4 seconds with 3 or more rows and for maps. Board: 3.5 to 4 seconds after the pen has finished.
   - Text: short (1 to 3 words) 2.5 seconds or more, longer 3.5 seconds or more. At most 4 texts and the heading in one scene.
-  - Scene length by what it holds: hook (first 20 s) 4 to 6 s, simple scene 6 to 9 s, sad or strong feeling 8 to 12 s, chart, map or board 10 to 14 s. Mix them; about 65 to 70 scenes in 12 minutes.
+  - Scene length by what it holds: hook (first 20 s) 4 to 6 s, simple scene 6 to 9 s, sad or strong feeling 8 to 12 s, chart, map or board 10 to 14 s. Mix them; **about 84 scenes in 12 minutes, 105 in 15 (about 7 in a minute, the Seeman video had 6.6; user rule 2027-01-01: slightly more shots than before, the video must not feel fast).** The reading times above always come first: make more shots by cutting long talking scenes, never by cutting a chart.
   - Too little time? Start the chart earlier in the voice, let the scene run over the next phrase, or show fewer rows. Never squeeze it.
 - **Longer is not still.** While a chart or board stays, something small happens every 3 to 4 seconds: the engine adds a light over the finished chart by itself; you add a `mark` ring round the key row when the voice says it, a new face or pose of the host, or a pill. Nothing may cover, cut or shake the text. `analyze.py` warns for `SLOW` and for a scene that is long in one place.
 - Use at least 12 different infographic types in a video of 8 minutes or more, no type more than 3 to 5 times, and never the same type twice in a row.
@@ -189,7 +189,11 @@ He compared the same minute old and new and chose the new one. **It only improve
    Old `p` pills are fine for small extra words, not next to `pl`. Keep `pl` and `lb` clear of pictures yourself.
 9. **The camera stands still in most scenes.** `cam='slow'` = a very light zoom (3.5%) in about 1 of 4 scenes (15 to 28%): a long talk, a sad or serious line, the wait before an answer, a place where nothing else moves. Never with a chart, map or board, never two scenes in a row, not where a leader or object already moves (user rule 2027-01-01: not in the full video, but sometimes like the old one). The stronger moves `cam=(...)` only for a feeling, a big reveal or a new place: `cam=('S12', 1.1, x, y)` goes slowly nearer from that word, `cam=('wide', 1.16, 960, 480)` opens a place. A few times in a video.
 10. Special light `light=[('glow', x, y, 420, 'S12')]` or `('spot', x, 260, 'S12')` only for 2 to 4 big moments of a whole video, so that it stays special.
-11. No empty screen and nothing growing out of a head: look at what stands behind people (the coloured tower in `partyground` and `smalltown`).
+11. **Mix wide, middle and close (user rule 2027-01-01: not always zoomed in, many things on the screen too).** `analyze.py` prints `SHOT MIX`.
+   - Wide, about 40%: the whole place, full bodies, 3 to 5 people or things (crowd, road, lorry, buildings, `crowd=860`). The screen looks rich, not like an empty road. A new place starts wide. The main thing of the line is still big and clear. Only 1 or 2 texts.
+   - Middle, about 40%: 1 to 3 people with a chart, picture or object.
+   - Close, about 20%: a half body `LD`, or the host with `shot='close'`, for anger, shock or a strong line. Never more than 2 in a row.
+12. No empty screen and nothing growing out of a head: look at what stands behind people (the coloured tower in `partyground` and `smalltown`).
 ```
 Sc(112, 'emptystage', [LD('seeman', 430, 'talkR', face='angry')], [('info', 'tug', {...}, (1270,390), 'S112', None, 1.25), ('lb', 'சீமான்', (430,130), 58, 'S112', None), ('pl', 'ஒண்ணு *சேராது*', (1270,735), 84, 'T113.3', None)], soft=8)
 Sc(120, 'road@night', [LD('vijaytvk', 900, 'down', shot='mid', face='worried')], [...], back=[('grow', 'flip:lorry', (2250,730), (1480,730), 1.7, 1.7, 'S122', 'S123')])

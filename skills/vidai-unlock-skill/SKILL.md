@@ -1,13 +1,13 @@
 ---
 name: vidai-unlock-skill
-description: "Builds the Vidai Unlock channel's Tamil 2D cartoon political explainer video with the girl or boy host, infographics and a few picture cards (10%) from a voiceover and script: plans 1-2 picture sets, gives copy-ready prompts, waits for the sets, renders the MP4. Also saves video ideas with view counts when he sends a YouTube channel link or titles."
+description: "Builds the Vidai Unlock channel's Tamil 2D cartoon political explainer video with the girl or boy host, infographics and up to 20 picture cards (about 11%) from a voiceover and script: plans 1-2 picture sets, gives copy-ready prompts, waits for the sets, renders the MP4. Also saves video ideas with view counts when he sends a YouTube channel link or titles."
 ---
 
 # Vidai Unlock: cartoon video with images
 
 Hosts: a girl (main) and a boy, both in blue, yellow and orange. The voice decides who speaks. **Single mode** = one host leads the video. **Double mode** = two voices, both explain (guide section 1b).
 
-Infographics, board writing and acting cartoon people carry the video. Picture cards are only for the biggest moments: **10% of the video time, never above 12%, 1 set of 10 pictures, 2 sets at the very most.** The host, charts and pictures never stay in the same place. **Look: guide section 5b** (big acting leaders, text up, bright, calm camera).
+Infographics, board writing and acting cartoon people carry the video. Picture cards are for the moments that matter: **about 11% of the video time, never above 13%; 20 pictures (2 sets of 10) in a video of 12 minutes or more, never more than 20 (user rule 2027-01-01).** The host, charts and pictures never stay in the same place. **Look: guide section 5b** (big acting leaders, text up, bright, calm camera).
 
 **Read `references/guide.md` fully before working.** It holds the style, the rule that no person or place is skipped, the scene language, the checks and the render steps. This file adds only the picture work.
 
@@ -28,8 +28,11 @@ Skip what he already answered. Time the voice with fast Whisper first (Single: `
 **Image prompts may already be there (user rule 2026-12-31):** the script pack gives them together with the script. Then never send them again: ask only for the audio and the picture sets that are missing, and go to section 4 when they are here. If the real audio needs a second set that was not planned, or one set less, say so in one line. Make prompts yourself (sections 2 and 3) only when he has none.
 
 ## 2. Choose the picture moments
-- Number of pictures = video seconds x 0.10 / 4.5. 5 minutes = 6 or 7, 8 minutes = 10 or 11, 10 minutes = 13, 15 minutes = 20. Each stays 4 to 5 seconds, tied to spoken words.
-- **Sets: 1 set (10 pictures) up to about 12 minutes, 2 sets above that. Never more than 2.** A **wide set** (4 landscape pictures for full screen) may be the second set; it is optional. With 1 set use at most those 10 pictures. For a short video still ask for 10 and use the best ones.
+- **12 to 15 minutes = 20 pictures. It is the target, not a must:** if only 17 fit the story, use 17 and leave out the weak ones. Shorter videos: 5 minutes = 6 or 7, 8 minutes = 10 or 11, 10 minutes = 14 or 15.
+- **4 or 5 of the 20 come in the first 2 minutes**, the others about one every 40 seconds.
+- **20 different pictures:** mix leaders, places, events, crowds, feelings and objects. The same person up to 5 times, in a story about one person up to 8 times (a guide, the story decides), each time with another place, angle and feeling.
+- Each stays 4 to 5 seconds, tied to spoken words.
+- **Sets: 2 portrait sets (20 pictures) from 12 minutes, 1 set (10 pictures) for a video under 9 minutes, in between what the count needs. Never more than 2.** A **wide set** (4 landscape pictures for full screen) may take the place of the second set when the story has 3 or 4 really big full-screen moments; then there are 14 pictures. For a short video still ask for 10 and use the best ones.
 - Only these moments: the hook, the main person's first appearance, the biggest event or turning point, the most emotional moment, a real place that matters, the final result. Never for numbers, steps, comparisons or ordinary lines.
 - **Give every picture a style, chosen by the scene** (see `references/layouts.jpg`). Never the same style and place twice in a row, at least 4 styles when there are 5 or more pictures:
   - `full` whole screen, no host, only the voice: the 1 to 3 biggest moments. Needs the wide set (w00 w01 w10 w11)
@@ -40,7 +43,7 @@ Skip what he already answered. Time the voice with fast Whisper first (Single: `
 - Never two picture scenes back to back. Every other person and place is drawn as a cartoon (guide section 3).
 
 ## 3. Tell the user what is needed (only when he has no image prompts yet), in the chat only, never as a .txt file
-1. One line: "Your 8:07 video needs 10 pictures = 1 set (1 set = one big image with 10 pictures). Make it 16:9 in 2K, 2752 x 1536 px."
+1. One line: "Your 13:10 video needs 20 pictures = 2 sets (1 set = one big image with 10 pictures). Make it 16:9 in 2K, 2752 x 1536 px."
 2. One table per set: picture number (row 1 = 1 to 5, row 2 = 6 to 10), what it shows, the script line it is for.
 3. One copy-ready prompt per set in its own text block, from this template:
 ```
@@ -99,7 +102,7 @@ IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full
 - Change the picture as soon as the topic changes.
 
 ## 5. Check, render, deliver
-Guide sections 9 and 10. Look at stills of the freshly made people and places yourself; send them only if he asked for sample frames. `analyze.py` must show pictures at 12% or less. **In the same reply as the MP4, always send the remaining things too, without asking: titles, description, hashtags, tags and pinned comment (user rule 2026-12-31): guide section 10.** The thumbnail prompt (text only, no picture) came with the script: send it only if he does not have it. Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
+Guide sections 9 and 10. Look at stills of the freshly made people and places yourself; send them only if he asked for sample frames. `analyze.py` must show pictures at 13% or less. **In the same reply as the MP4, always send the remaining things too, without asking: titles, description, hashtags, tags and pinned comment (user rule 2026-12-31): guide section 10.** The thumbnail prompt (text only, no picture) came with the script: send it only if he does not have it. Also tell him which pictures were used and which were left out, that he needs the rights to any real photo, and to mark realistic AI content when he uploads to YouTube.
 If he later replaces pictures: cut them again, change only `IMGS`, run analyze, render again.
 
 ## 6. Idea list (only when he sends a channel link, titles or ideas, or asks for topics)

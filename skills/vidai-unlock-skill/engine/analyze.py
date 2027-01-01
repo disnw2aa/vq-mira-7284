@@ -108,6 +108,21 @@ if V.DUR > 60 and not only:
         run = run + 1 if st == {'pl'} else 0
         if run == 4: WRN.append(f'scene {s["p"]}: the dark box 4 scenes in a row: use word, say or old where it fits')
     if nb > 5: ERR.append(f'{nb} big boxes: at most 5, or they are not special')
+# --- wide, middle, close: not always zoomed in
+def shot(s):
+    sc = [max((q[5] or {}).get('scale', 1) if len(q) > 5 else 1, 2.15 if len(q) > 5 and (q[5] or {}).get('shot') == 'close' else 0) for q in s['chars']]
+    if any(q[0] == 'img' and q[4] == 'full' for q in s['items']): return 'wide'
+    if sc and max(sc) >= 1.8: return 'close'
+    if any(q[0] in ('info', 'write', 'img') for q in s['items']): return 'middle'
+    return 'wide' if len(sc) + sum(q[0] in ('ic', 'fort', 'glass', 'env', 'mystery', 'flag', 'flagrow', 'grow') for q in list(s['items']) + list(s.get('back') or [])) + 2 * bool(s.get('crowd')) >= 3 or (s.get('cam') or ' ')[0] == 'wide' else 'middle'
+if V.DUR > 60 and not only:
+    sm = [shot(s) for s in V.SPECS]; mt = collections.Counter()
+    for i, k in enumerate(sm): mt[k] += (V.SB[i + 1] - V.SB[i]) / V.SB[-1]
+    print('SHOT MIX ', '  '.join(f'{k} {mt[k]:.0%}' for k in ('wide', 'middle', 'close')), '  target about 40 / 40 / 20')
+    if mt['wide'] < .25: WRN.append(f'wide shots fill only {mt["wide"]:.0%}: show the whole place with 3 or more people or things more often (about 40%)')
+    if mt['close'] > .30: WRN.append(f'close shots fill {mt["close"]:.0%}: too zoomed in, about 20% is best')
+    for i in range(2, len(sm)):
+        if sm[i] == sm[i - 1] == sm[i - 2] == 'close': ERR.append(f'scene {V.SPECS[i]["p"]}: 3 close shots in a row: make one of them wide')
 # --- the host, the charts and the pictures change their place
 import vid_place as PL
 def bucket(x): return 'left' if x < 780 else 'right' if x > 1140 else 'middle'
@@ -218,8 +233,11 @@ r = ta / max(ta + en, 1); print(f'TEXT MIX  Tamil {r:.0%}  English {1 - r:.0%}  
 if ta + en > 25 and not .68 <= r <= .85: ERR.append(f'Tamil share is {r:.0%}: must be 68-85%')
 n = sum(mix.values()) or 1; print('SCREEN TIME ', '  '.join(f'{k} {mix[k] / n:.0%}' for k in ('info', 'picture', 'cartoon')), '  target', '50 / 10 / 40' if WITH else '50 / 0 / 50')
 if not only and tot > 60:
-    if WITH and mix['picture'] / n > .12: ERR.append(f'pictures are on screen {mix["picture"] / n:.0%} of the time: target 10%, limit 12%')
+    if WITH and mix['picture'] / n > .13: ERR.append(f'pictures are on screen {mix["picture"] / n:.0%} of the time: target 11%, limit 13%')
     pics = {q[1] for s in V.SPECS for q in s['items'] if q[0] == 'img'}
+    print(f'PICTURES {len(pics)} different, {len({q[1] for s, a in zip(V.SPECS, V.SB) if a < 120 for q in s["items"] if q[0] == "img"})} in the first 2 minutes   SHOTS {len(V.SPECS) / tot * 60:.1f} in a minute, about 7')
+    if WITH and tot > 690 and len(pics) < 14: WRN.append(f'only {len(pics)} pictures: a video of 12 minutes or more has about 20')
+    if tot > 300 and not 6.3 <= len(V.SPECS) / tot * 60 <= 8.2: WRN.append(f'{len(V.SPECS) / tot * 60:.1f} shots in a minute: about 7 is best')
     if len(pics) > 20: ERR.append(f'{len(pics)} pictures: the limit is 20 (2 sets)')
     ps = [any(q[0] == 'img' for q in s['items']) for s in V.SPECS]; [WRN.append(f'scene {V.SPECS[i]["p"]}: two picture scenes back to back') for i in range(1, len(ps)) if ps[i] and ps[i - 1]]
     if not .42 <= mix['info'] / n <= .60: ERR.append(f'infographics are on screen {mix["info"] / n:.0%} of the time: target is 50%')
