@@ -18,3 +18,4 @@
 | 2026-12-31 | acting | people stood in one pose and the video felt stiff | give each person 2-3 small actions that fit the spoken words, extra people only when the story needs them |
 | 2026-12-31 | light | too many dark night scenes | no fixed number of dark scenes: the time of day and feeling in the script decide; in a dark scene face and action must be easy to see |
 | 2026-12-31 | places | the story jumped through seven places, none of them told what it was about | one home place for half to two thirds of the video that changes and keeps traces, theme shapes in the world, twist building seen early in the background |
+| 2027-01-01 | acting | one pose had only one face, so people looked like pictures | feel chain for the main person in close pictures, watch for listeners, S.react for people around |
