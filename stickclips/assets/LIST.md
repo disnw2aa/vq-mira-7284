@@ -11,6 +11,7 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - people/dog.js: dog: flat outlined dog, moods growl happy eat wave sleep
 - people/lock_story_people.js: LOCK_THIEF, ZAMINDAR, LOCK_SELLER of the reel Lock thief
 - places/safe_shop.js: safe_shop: shop building shaped like a giant safe, open way in
+- places/tamil_wedding.js: Tamil wedding: hall with arch front, real inside and stage (cloth colour changes), marigold strings, banana tree, brass lamp, gift table, banana-leaf meal (dishes come one by one), big notebook with turning pages, cycle to ride
 - sounds/applause_1.mp3: applause, 15.0 s
 - sounds/bag_drop_1.mp3: bag drop, 0.4 s
 - sounds/bell_1.mp3: bell, 1.0 s
