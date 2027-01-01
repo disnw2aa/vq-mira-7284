@@ -30,3 +30,4 @@
 | 2027-01-01 | place | people behind a barred window were hidden by the wall, bars crossed the face | window panel in front of the wall, people between panel and bars, a wider gap in the middle |
 | 2027-01-01 | camera | the camera only went from side to side in front of the scene | arc and through moves, views from the side, behind and above, each only when the line needs it; top view rarely |
 | 2027-01-01 | sound | effects were too few and too soft to be noticed | 9 to 14 a minute, louder limits in sfx.py, music of 2 or 3 kinds only where it is needed |
+| 2027-01-01 | acting | hands stopped in the air, bodies stayed straight at heavy work, things simply appeared in a hand | touch / S.use / S.handOver, work poses with the whole body, a walk style for each main person, listen for listeners |
