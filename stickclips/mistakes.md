@@ -32,3 +32,4 @@
 | 2027-01-01 | sound | effects were too few and too soft to be noticed | 9 to 14 a minute, louder limits in sfx.py, music of 2 or 3 kinds only where it is needed |
 | 2027-01-01 | acting | hands stopped in the air, bodies stayed straight at heavy work, things simply appeared in a hand | touch / S.use / S.handOver, work poses with the whole body, a walk style for each main person, listen for listeners |
 | 2027-01-01 | people | long hair was drawn over the chin and chest, a man with long hair looked bearded | two side locks with a gap in the middle (actor.js, hair long) |
+| 2027-01-01 | sound | he had the music taken out of the finished reel | ask nothing, but have a mix without music ready |
