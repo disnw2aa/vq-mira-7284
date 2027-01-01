@@ -4,7 +4,7 @@ usage: python3 sfx.py voice.wav cues.json events.py out.wav
 cues.json = [[planned_time, actual_time], ...]; events.py calls put(t, sound, level) / bed(a, b, cutoff, level) / rain(a, b, level) in planned time.
 Then: ffmpeg -i out.wav -ar 48000 -b:a 320k out.mp3   (never loudnorm or another automatic loudness tool: the voice keeps the volume of the recording)
 Only ONE sound plays at a time: when a new one starts, the one before it fades out. The first 5 seconds have the voice alone (OPENING).
-MUSIC only where the story needs it: music('comedy', 12.0, 21.5, 'build') in events.py (see SKILL.md, Music). Also written: fx.wav = everything that is not the voice (check_sound.py needs it).
+MUSIC only where the story needs it and only a tune that fits the scene: music('comedy', 12.0, 21.5, 'build', feel='funny', scene='he sells air again') in events.py (see SKILL.md, Music). Also written: fx.wav = everything that is not the voice (check_sound.py needs it).
 Levels .08-.3 only set the sounds against each other (a softer one stays a little softer). Every sound is brought up until it can be heard, always
 under the voice: at most 32% of the voice while it speaks, 63% in pauses. The result is measured again; a sound that a phone could not play loud enough is named."""
 import sys, json, numpy as np, soundfile as sf
@@ -81,11 +81,22 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PARTS = {   # which layers play. The tune itself stays low under words, so it never fights the voice
     'full': dict(drums=1, perc=1, bass=1, chords=1, tune=.8, spice=.8), 'groove': dict(drums=.9, perc=1, bass=1, chords=.8),
     'light': dict(perc=.8, chords=.9, bass=.6), 'tune': dict(chords=.8, tune=1, bass=.7, perc=.6), 'build': None}
-def music(name, a, b, part='full', level=1, start=0):
+FITS = {   # which feelings of a scene each tune may carry. Anything else is refused
+    'kuthu': 'celebration crowd win dance', 'comedy': 'funny silly failing strange', 'heist': 'sly plan trick thief cool', 'festival': 'celebration crowd growing happy',
+    'chase': 'running hurry search panic', 'suspense': 'doubt danger night waiting mystery', 'feeling': 'sad kind love true', 'victory': 'proud win reveal big', 'village': 'calm morning daily nature happy'}
+def music(name, a, b, part='full', level=1, start=0, feel=None, scene=''):
     """tune name from a to b (planned time). part: full, groove, light, tune or build (light -> groove -> full, one step every third). start = bar of the tune to begin with (0-15; 8 = the second half, other instruments)"""
+    fit = FITS.get(name, '').split(); every = sorted({w for v in FITS.values() for w in v.split()})
+    if not feel or not scene: sys.exit(f"music {name} at {a} s: say what it is for: feel='...' (the one feeling of this scene: {', '.join(every)}) and scene='what is seen and said'. No clear feeling = no music there")
+    if name in FITS and feel not in fit: sys.exit(f"music {name} at {a} s does not fit a scene that is {feel}. Tunes that fit: {', '.join(k for k, v in FITS.items() if feel in v.split()) or 'none, leave it without music'}")
     d = next((q for q in (f'assets/music/{name}', f'{HERE}/assets/music/{name}') if os.path.isdir(q)), None)
     if not d: print(f"NO MUSIC: {name} is not in the store (store.py start WORK), the piece at {a} s is left out"); return
-    TUNES.append((T(a), T(b), name, d, part, level, start))
+    TUNES.append((T(a), T(b), name, d, part, level, start)); print(f"music {name} {a:.1f}-{b:.1f} s, {feel}: {scene}")
+    if os.path.exists('lines.json'):   # a piece begins and ends with a sentence, never in the middle of one
+        q = [float(v) for l in json.load(open('lines.json')) for v in LINE(l)]
+        for w, v in (('begins', a), ('ends', b)):
+            if q and v > .3 and v < max(q) and min(abs(v-k) for k in q) > .45: print(f"  {w} in the middle of a sentence at {v:.1f} s: move it to {min(q, key=lambda k: abs(v-k)):.1f} s")
+def LINE(l): return [l[k] for k in ('t', 't0', 'start', 'a', 'end', 't1', 'b') if isinstance(l, dict) and isinstance(l.get(k), (int, float))]
 def tune_track():
     import subprocess
     m = np.zeros(N, np.float32); on = np.zeros(N, bool); last = -9
@@ -103,7 +114,7 @@ def tune_track():
             x += np.take(q, np.arange(int(start*bar*sr), int(start*bar*sr)+n), mode='wrap')*g
         t = np.arange(n)/sr; fo = min(.9, (b-a)*.25); x = norm(x)*level*np.minimum(1, t/.04)*np.minimum(1, (t[-1]-t)/fo); i = int(a*sr); k = min(n, N-i); m[i:i+k] += x[:k]; on[i:i+k] = True; last = b
     share = on.mean()
-    if TUNES: print(f"music: {', '.join(f'{q[2]} {q[0]:.1f}-{min(q[1], N/sr):.1f} s ({q[4]})' for q in sorted(TUNES))} = {100*share:.0f}% of the video"+("  : TOO MUCH, music only where it is needed (about 35 to 60%)" if share > .65 else "")+("" if len({q[2] for q in TUNES}) > 1 or len(TUNES) < 3 else "  : always the same tune, take a second kind"))
+    if TUNES: print(f"music: {', '.join(f'{q[2]} {q[0]:.1f}-{min(q[1], N/sr):.1f} s ({q[4]})' for q in sorted(TUNES))} = {100*share:.0f}% of the video"+("  : TOO MUCH, music only where it is needed (about 20 to 40%)" if share > .45 else "")+("" if len({q[2] for q in TUNES}) > 1 or len(TUNES) < 3 else "  : always the same tune, take a second kind"))
     return m
 exec(open(events).read())
 vv = np.zeros(N, np.float32); vv[:len(v)] = v   # the voice exactly as it is: same volume, never changed
@@ -167,7 +178,7 @@ def under_voice(fx, vv):
     if over.any(): sys.exit(f"effects too loud for the voice at {np.argmax(over)*.02:.2f} s")
     return fx
 fx = under_voice(fx, vv)
-MUNDER, MGAP = 16.5, 9.0   # music, dB below the voice: while it speaks (15%) / in pauses of more than .35 s and after the last word (35%)
+MUNDER, MGAP = 20.5, 14.5   # music, dB below the voice: while it speaks (9%) / in pauses of more than .35 s and after the last word (19%). Lowered by the user on 2027-01-01 (before: 15% and 35%)
 def music_under(m, vv, fx):
     if not np.abs(m).max() > 0: return m
     H = int(.02*sr); K = -(-N//H); rms = lambda x: np.sqrt((np.pad(x, (0, K*H-N)).reshape(K, H)**2).mean(1)+1e-12); db = lambda d: 10**(-d/20)

@@ -244,7 +244,7 @@ Sound effects and music entertain, but never cover the voice and never annoy (us
 - **Never annoying:** one at a time; the same sound at most 3 times; no shrill, long or shocking sounds; none in the quiet moment before the clue, except one soft real one; no funny sound under a sad or serious line.
 - **Loudness** is set by sfx.py: up to 32% of the voice while it speaks, up to 63% in pauses, so that a phone plays it and the voice still wins. No effects in the first 5 s (the voice itself is never changed anywhere). No sound for camera moves, text or cuts. He says too loud or too soft: change only UNDER and GAP (effects) or MUNDER and MGAP (music) in sfx.py.
 
-**Music: only where the story needs it.** In events.py: `music('comedy', 12.0, 21.5, 'build')` = tune, from, to, part. All tunes are our own, composed in code (`scripts/compose.py`) and played with recorded instruments of an open licence, so there is no song of anybody in them.
+**Music: only where the story needs it, and only a tune that matches the scene perfectly** (user, 2027-01-01: lower, and never irrelevant). In events.py: `music('comedy', 12.0, 21.5, 'build', feel='funny', scene='he sells air for the third time')` = tune, from, to, part, the one feeling of this scene, what is seen and said there. sfx.py refuses a tune that does not fit the feeling. All tunes are our own, composed in code (`scripts/compose.py`) and played with recorded instruments of an open licence, so there is no song of anybody in them.
 
 | Tune | Feeling | Instruments | Use it for |
 |---|---|---|---|
@@ -258,10 +258,17 @@ Sound effects and music entertain, but never cover the voice and never annoy (us
 | victory | proud and big | brass, timpani, strings, bells | twist, last picture |
 | village | green and light | flute, sitar, hand drums, guitar | morning, daily life |
 
-- **Where:** 3 to 5 pieces, together about 35 to 55% of the reel: usually the strange act, the growing tries, the twist with the last line. Every piece starts and ends at a turn of the story, at the start of a sentence or an action, never in the middle of a word. Silence is part of it: no music in the QUIET moment, just before the twist, and under a line that must be understood well.
+- **Match first, then place.** Before events.py write a small table: lines of the script, what is seen, what the viewer should feel there (one word), tune or "no music". Rules for it:
+  - The feeling comes from the scene itself, not from the whole story: a funny story has sad, tense and proud scenes too.
+  - No clear feeling, or two at once = no music. An explaining line, a question, a number that must be understood = no music.
+  - The speed fits what is seen: people run = chase, somebody sneaks = heist, he sits and waits = suspense or nothing. Never a fast tune over a still picture.
+  - The feeling changes = the music ends there. It never runs on into the next scene. The next piece is another tune or silence.
+  - The twist gets `victory` only when somebody really wins; a funny twist gets `comedy` or only its sound effect, a touching one `feeling`.
+  - At the end ask for each piece: if it were taken out, would the scene lose something? If not, take it out.
+- **Where:** 2 to 4 pieces, together about 20 to 40% of the reel: the places where the feeling is strongest (often the growing tries and the twist). Every piece starts and ends at a turn of the story, at the start of a sentence or an action, never in the middle of a word. Silence is part of it: no music in the QUIET moment, just before the twist, and under a line that must be understood well.
 - **Kinds:** 2 or 3 different tunes that fit the feeling of their scene, never one for everything, and not the same main tune as the last reel. A sad or serious scene never gets a funny tune.
 - **Parts:** `build` (light, then groove, then all: best for the growing tries), `groove` (drums, bass, chords: best under many words), `light`, `tune` (melody in front), `full` (short, for a big moment). `start=8` begins with the second half of the tune, which has other instruments.
-- It lies at about 15% of the voice while it speaks, comes up in pauses and after the last word, and goes down by itself under a sound effect.
+- It lies low: about 10% of the voice while it speaks, up to about 19% in pauses and after the last word, and goes down by itself under a sound effect. It is felt more than heard; the sound effects stay clearly above it.
 - A tune is missing (store not reached): comedy and suspense are in this skill. A new kind is needed: write it in compose.py like the others, run it, look at it with the clash test (long notes one half tone beside the chord), save the folder in assets/music.
 Read what sfx.py prints (too many, same sound too often, too soft, share of music) and fix it. Then `check_sound.py raw.wav voice.wav NAME.html` must say OK four times (it takes fx.wav, which sfx.py writes, out of the mix and proves that the voice is unchanged).
 
