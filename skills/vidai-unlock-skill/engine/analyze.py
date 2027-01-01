@@ -113,6 +113,13 @@ if V.DUR > 60 and not only:
     print(f'LIGHT ZOOM {sum(sz)} of {len(sz)} scenes ({sum(sz) / len(sz):.0%}, about 15-28%)   BIG BOXES {nb} (at most 5)')
     if not .10 <= sum(sz) / len(sz) <= .30: WRN.append(f'light zoom in {sum(sz) / len(sz):.0%} of the scenes: about 1 of 4 is best, for a long talk, a sad or serious line, or the wait before an answer')
     tk = collections.Counter(q[0] for s in V.SPECS for q in s['items'] if q[0] in ('pl', 'lb', 'big', 'word', 'say', 'old')); print('TEXT STYLES', '  '.join(f'{k} x{v}' for k, v in tk.most_common()))
+    gold = V._ns.get('gold'); old = [any(q[0] == 'tag' or q[0] == 'p' and q[3] == gold for q in s['items']) for s in V.SPECS]; print(f'YELLOW HEADINGS in {sum(old)} of {len(old)} scenes (at most 1 of 5)')      # user rule 2027-01-01: not one colour and style in the full video
+    if sum(old) > max(1, .2 * len(old)): ERR.append(f'the old yellow heading (tag, p gold) is in {sum(old) / len(old):.0%} of the scenes, at most 20%: use pl lb word say old, or no heading when the picture is clear')
+    for i in range(1, len(old)):
+        if old[i] and old[i - 1]: ERR.append(f'scene {V.SPECS[i]["p"]}: yellow heading two scenes in a row')
+    if V.DUR > 300 and len(tk) < 5: ERR.append(f'only {len(tk)} of the 6 text styles are used: use at least 5 (pl lb big word say old)')
+    main = {k: v for k, v in tk.items() if k != 'lb'}; top = max(main, key=main.get) if main else None
+    if top and sum(main.values()) >= 10 and main[top] / sum(main.values()) > .55: WRN.append(f'text style {top} is {main[top] / sum(main.values()):.0%} of the main texts: mix more, about half at most')
     run = 0
     for s in V.SPECS:
         st = {q[0] for q in s['items'] if q[0] in tk} - {'lb'}

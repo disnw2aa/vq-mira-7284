@@ -163,7 +163,7 @@ See `references/mystery.jpg`.
 - People ready to use: see `references/people.jpg`. People in a story **act**: they walk in (`slide`), give money, vote, clap, sit, cry. Use at least 6 different people in a video of 8 minutes or more, women and men, young and old. A group is 3 to 5 different people, 200 px apart.
 - Faces must match the line: `face` normal happy sad angry shocked worried crying, and `faces=[('S14','sad')]` to change on a word. For the host: `HS(300, face='worried', faces=[('S14','happy')])`.
 - Name tags with `name='அண்ணா'`, for named people the first time they appear. The engine puts it near the head.
-- Headings at the top (y 100). **Nothing to read below y 864** (section 5b). At most 4 text pills at once. **Every text is easy to read on a phone (user rule 2027-01-01): on the screen at least 42 px high, numbers and % in a chart at least 54 px, better 60 to 90.** The check counts the size of the chart too (`TINY TEXT`): use shorter words, fewer rows or a bigger chart, normally scale 1.1 to 1.3.
+- Headings at the top (y 100), in changing styles (section 5b, point 8). **Nothing to read below y 864** (section 5b). At most 4 text pills at once. **Every text is easy to read on a phone (user rule 2027-01-01): on the screen at least 42 px high, numbers and % in a chart at least 54 px, better 60 to 90.** The check counts the size of the chart too (`TINY TEXT`): use shorter words, fewer rows or a bigger chart, normally scale 1.1 to 1.3.
 - Sad events: `rain` or `night`, black `ribbon` icon, neutral words, no sound, no confetti. Nothing graphic.
 - Real people are simple cartoons with a name tag. No invented quotes, no mockery. `paper` and `breaking` carry our own summary line only: never a real newspaper or channel name, never a fake headline or quote. `chat` is for imaginary people only.
 - Treat all parties the same way: same style, same size, no insulting symbols. **The pose `give` holds cash: never use it for voters, party workers or a polling booth.**
@@ -187,6 +187,7 @@ He compared the same minute old and new and chose the new one. **It only improve
    - `word` big letters without a box = one strong or sad line, on a calm part of the picture.
    - `say` speech bubble over the speaker's head (`'l'` or `'r'` = side of the tail) = the host's question or reaction. **A real leader gets a bubble only with words he really said.**
    - `old` torn paper = an old story or news of the past. Our own words, never a fake headline.
+   - **Not one colour and style in the full video (user rule 2027-01-01, `analyze.py` stops it):** the old yellow heading `tag` (and `p` in gold) in at most 1 of 5 scenes and never 2 scenes in a row. The other scenes take the style that fits the line, or no heading when the picture is clear by itself. At least 5 of the 6 styles in every full video, no main style in more than about half of the texts. No new colours and always the same font: it must look like one channel.
    Old `p` pills are fine for small extra words, not next to `pl`. Keep `pl` and `lb` clear of pictures yourself.
 9. **The camera stands still in most scenes.** `cam='slow'` = a very light zoom (3.5%) in about 1 of 4 scenes (15 to 28%): a long talk, a sad or serious line, the wait before an answer, a place where nothing else moves. Never with a chart, map or board, never two scenes in a row, not where a leader or object already moves (user rule 2027-01-01: not in the full video, but sometimes like the old one). The stronger moves `cam=(...)` only for a feeling, a big reveal or a new place: `cam=('S12', 1.1, x, y)` goes slowly nearer from that word, `cam=('wide', 1.16, 960, 480)` opens a place. A few times in a video.
 10. Special light `light=[('glow', x, y, 420, 'S12')]` or `('spot', x, 260, 'S12')` only for 2 to 4 big moments of a whole video, so that it stays special.
@@ -214,7 +215,7 @@ HS(400)                      the host at x 400. HS(400, pose='wave')
 ('farmer', x, pose|None, speaks, 'S9', {'slide':(from_x,.7), 'move':(to_x,'S10',.8), 'scale':.8, 'name':'பெயர்', 'dim':'shadow', 'reveal':'S11', 'out':'S12', 'flip':True, 'face':'sad', 'faces':[('S10','happy')], 'sit':'chair' or 'wheelchair', 'walk':True})
 poses: down talk talkR point up think wave namaste clap hip phone give vote cry hold(baby) book stick
 items:
-('tag', 'text', t_in, t_out)                                    typed heading on top
+('tag', 'text', t_in, t_out)                                    typed yellow heading on top, at most 1 of 5 scenes (section 5b)
 ('p', 'text', (x,y), kind, size, t_in, t_out[, 'check'|'cross'])  kinds: cream gold red dark green blue white teal chalk (chalk only on board / class)
 ('pl', 'text *key word*', (x,y), size, t_in, t_out)             main text: white on dark, *key word* yellow      ('lb', 'text', (x,y), size, t_in, t_out)  names, dates, places: dark on cream
 ('big' | 'word' | 'say' | 'old', 'text *key*', (x,y), size, t_in, t_out[, 'yellow' for big, 'l'|'r' for say])      section 5b
