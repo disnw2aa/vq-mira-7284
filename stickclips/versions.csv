@@ -13,3 +13,4 @@ Date,Version,What changed
 2027-01-01,1.12,his own Tamilclipstar logo and the handle @Tamilclipstar
 2027-01-01,1.13,"new Tamil Clipstar logo (TC with star); sound effects in every reel, a little louder (22% / 45%), rules against annoying ones"
 2027-01-01,1.14,"4 to 5 places instead of 2: home about half, at most 10 s in a row, each place from a spoken line; check_story counts places"
+2027-01-01,1.15,"full pictures without empty floor, real actions (climb, search, drag, tug, trip, carry ...), the 3 best moments planned first, rooms with life (wallBits, fan, sunbeam), soft smoke steam and dust; check_story measures floor, best moments and actions"

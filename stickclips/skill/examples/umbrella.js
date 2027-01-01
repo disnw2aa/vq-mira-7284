@@ -3,7 +3,7 @@ import * as W from "kit/world.js"; import { fr, marks, seg, io, back } from "kit
 const U = ["#e4473c", "#f0b02a", "#2fa36b", "#3f8ae0", "#e07bb0"], TOP = [0, 60], RM = 200;      // places: street x 0, office x 200
 const teaman = PEOPLE.teaman, rich = PEOPLE.rich, boy = PEOPLE.boy, amma = PEOPLE.amma;
 export default {
-  DUR: 24,
+  DUR: 24, big: [[3.2, "hook"], [11, "laugh"], [20, "twist"]],   // the 3 best moments: planned first, checked most
   moods: [{ t: 0, m: "day" }, { t: .9, m: "storm", d: .8 }, { t: 5.6, m: "evening", d: .5 }, { t: 12.4, m: "room", d: .2 }, { t: 17, m: "storm", d: .2 }, { t: 21.3, m: "evening", d: 1 }],
   shots: [
     { t: 0, tr: "cut", a: fr(-.4, 1.75, 1.4, 9, 14, 7), b: fr(-1, 1.5, 1.6, 6, 5, 5) },
