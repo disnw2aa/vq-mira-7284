@@ -2,6 +2,15 @@
 Common things are taken from here and changed (colour, size, clothes). Main people, main place and the special object of a story are made fresh, then saved here.
 Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `real('door_open_1')` in events.py. The base kit (houses, trees, cars, ready people ...) is in the skill, kit/.
 
+- music/chase: own tune, fast run, strings, xylophone, timpani, brass
+- music/comedy: own tune, funny walk, tuba, clarinet, xylophone, banjo
+- music/feeling: own tune, warm, touching, piano, flute, fiddle, cello
+- music/festival: own tune, bright feast, trumpet, accordion, fiddle, flute
+- music/heist: own tune, sly, slap bass, muted guitar, vibraphone, sax
+- music/kuthu: own tune, street dance, drums, nadaswaram, brass
+- music/suspense: own tune, something is wrong, ticking wood, low strings, harp
+- music/victory: own tune, proud and big, brass, timpani, strings, bells
+- music/village: own tune, green and light, flute, sitar, hand drums
 - objects/bed.js: bed: wooden cot with pillow and blanket
 - objects/beero.js: beero: steel cupboard full of jewels, doors open
 - objects/horse.js: flat outlined horse, moods calm, no (shakes the head), laugh, proud, trot

@@ -1,0 +1,1 @@
+All tunes are our own, composed in code on 2027-01-01 (skill/scripts/compose.py). Instruments: FluidR3 GM sound set by Frank Wen, open licence (MIT; listed as CC BY 3.0 at github.com/paulrosen/midi-js-soundfonts), free for commercial videos. No song, melody or recording of anybody else is used.
