@@ -208,16 +208,16 @@ if V.HOST.get('dress', 'auto') == 'auto' and V.DUR > 180:
 if V.HOST.get('dress_max', 15) and sum(a[1] != b[1] for a, b in zip(dr, dr[1:])) > 15: WRN.append('more than 15 dress changes: take some dress=... out of the scenes')
 # --- reading time (user rule 2026-12-26): nothing may go before people can read it
 SMALL = {'count', 'waffle', 'gauge', 'people', 'cal', 'tug', 'range', 'thermo', 'battery', 'donut'}; hold = []; LEN = []
-def quick(p, what, got, need): (ERR if got < .8 * need else WRN).append(f'scene {p}: TOO QUICK, {what} stays {got:.1f} s, needs {need:.1f} s')
+def quick(p, what, got, need): (ERR if got < .9 * need else WRN).append(f'scene {p}: TOO QUICK, {what} stays {got:.1f} s, needs {need:.1f} s')
 for i, s in enumerate(V.SPECS):
     a, b = V.SB[i], V.SB[i + 1]; hook = a < 20; end = b > V.DUR - 15; LEN.append(b - a); has = False; nt = 0
     out = lambda x: b if x is None else min(b, V.A(x))
     for q in s['items']:
         if q[0] in ('info', 'write'):
             has = True; got = out(q[5] if q[0] == 'info' else q[3]) - V.done_at(q); hold.append(got); name = 'board' if q[0] == 'write' else q[1]
-            need = 1.5 if hook else 3.5 if q[0] == 'write' else 3 if q[1] in SMALL or len(q[2].get('at', [])) <= 2 else 4; quick(s['p'], f'{name} after it is complete', got, need) if got < need else None
+            need = 1.5 if hook else 3 if q[0] == 'write' else 2.5 if q[1] in SMALL or len(q[2].get('at', [])) <= 2 else 3.5; quick(s['p'], f'{name} after it is complete', got, need) if got < need else None
         elif q[0] in ('p', 'tag', 'pl', 'lb', 'big', 'word', 'say', 'old'):
-            t0, t1 = (q[5], q[6]) if q[0] == 'p' else (q[4], q[5]) if q[0] in ('pl', 'lb', 'big', 'word', 'say', 'old') else (q[2], q[3]); got = out(t1) - V.A(t0); need = 1.3 if hook or end else 2.5 if len(str(q[1]).split()) <= 3 else 3.5; nt += 1; quick(s['p'], f'text "{q[1]}"', got, need) if got < need else None
+            t0, t1 = (q[5], q[6]) if q[0] == 'p' else (q[4], q[5]) if q[0] in ('pl', 'lb', 'big', 'word', 'say', 'old') else (q[2], q[3]); got = out(t1) - V.A(t0); need = 1.3 if hook or end else 2 if len(str(q[1]).split()) <= 3 else 3; nt += 1; quick(s['p'], f'text "{q[1]}"', got, need) if got < need else None
     if b - a < 6 and not hook and not end: (ERR if b - a < 5 else WRN).append(f'scene {s["p"]}: only {b - a:.1f} s long, join it with the next one (at least 6 s)')
     if b - a > (16 if has else 12): WRN.append(f'scene {s["p"]}: {b - a:.1f} s in one place is long: give it a new picture, face or a mark, or cut it')
     if nt > 5: WRN.append(f'scene {s["p"]}: {nt} texts, at most 4 and a heading')
