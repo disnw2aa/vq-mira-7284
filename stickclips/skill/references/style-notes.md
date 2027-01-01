@@ -67,3 +67,9 @@ Mistake in one of them: it says 1.8 லட்சம் கோடி rice grains;
 | Last picture | the list of the chosen people | the plan for one more curved road | the two men small over the saved village | he puts in the small table again, as in the first second |
 The light follows the story: two are bright all through, one is a warm room, one is mostly night and fire. None of the four asks for a like or a follow; the short ask at the end is our own.
 The voice is slow where the story is big (canal 1.9 words a second) and quick where it is funny.
+
+## Acting, looked at 6 times a second
+- Waiter with bill and note, 1.2 s in one pose: narrow eyes at the note, brow down, suddenly round eyes and open mouth, mouth a little wider, blink, round eyes again with a small mouth, then he runs.
+- The boss with the pizza, 1.8 s: evil look, round eyes, tongue out, angry, eyes closed. The old woman beside him opens her mouth one picture later, the man behind him two pictures later.
+- Mayor and engineer: the angry one moves his hand from cheek to chest to waist and blinks; the calm one only smiles, half closes his eyes and lets one hand come forward before he speaks.
+- Guest at the table: looks over the card, closes his eyes, lifts the arm with the head thrown back. The waiter beside him only gets sadder, in three steps.
