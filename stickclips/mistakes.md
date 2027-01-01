@@ -22,3 +22,4 @@
 | 2027-01-01 | motion | a person who stood on a stage floated in all later scenes: a place with two numbers keeps the old height | write all three numbers (x, 0, z) for the first place after a stage or seat |
 | 2027-01-01 | motion | a person vanished because his keys were not in time order, or because he was moved by hand outside his keys | keep keys in time order; give riders the same start, end and time as the cycle |
 | 2027-01-01 | camera | the picture looking back through the hall was inside a wall, and flowers hung in front of the faces | check the camera point is inside the room and in front of hanging things |
+| 2027-01-01 | light | night inside a room looked like day | own night mood with less sun and lamps at half power, a small light near the thing that must be read |
