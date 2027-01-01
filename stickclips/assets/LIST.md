@@ -4,6 +4,7 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 
 - objects/bed.js: bed: wooden cot with pillow and blanket
 - objects/beero.js: beero: steel cupboard full of jewels, doors open
+- objects/horse.js: flat outlined horse, moods calm, no (shakes the head), laugh, proud, trot
 - objects/key.js: key: golden key with number plate
 - objects/locker_wall.js: locker_wall: wall of numbered lockers, doors open one by one (bank, office, school)
 - objects/padlock.js: padlock: big golden lock, opens, optional price tag
