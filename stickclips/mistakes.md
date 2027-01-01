@@ -27,3 +27,4 @@
 | 2027-01-01 | place | police station reel had only 2 places and stayed 20 s in one room | 4 to 5 places from the spoken lines, home about half, at most 8 to 10 s in a row |
 | 2027-01-01 | camera | the funniest moment (three fall asleep) happened half outside the picture | plan hook, biggest laugh and twist first, leave room for the whole movement, list them in big |
 | 2027-01-01 | camera | the lowest third was often only floor tiles | closer and lower, a thing near the lens, traces on the floor |
+| 2027-01-01 | place | people behind a barred window were hidden by the wall, bars crossed the face | window panel in front of the wall, people between panel and bars, a wider gap in the middle |
