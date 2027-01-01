@@ -1,11 +1,11 @@
 ---
 name: rickclips-skill
-description: Makes RickClips Shorts (9:16), Tamil twist stories with outlined stick characters in a rich three.js 3D world. Gives topics, then the Tamil script with speaking style and Gemini TTS voice, then one HTML with 480p and 1080p export. Use for "rickclips", "ricks clips", its old name "stickclips", stick character story Shorts, or twist story topics; not for how-it-works explainers.
+description: Makes RickClips Shorts (9:16), Tamil twist stories with outlined stick characters in a rich three.js 3D world. Gives topics, then the Tamil script with speaking style and Gemini TTS voice, then one HTML with 480p and 1080p export. Use for "rickclips", "ricks clips", stick character story Shorts, or twist story topics; not for how-it-works explainers, and not when he says "stickclips" (older version, own skill).
 ---
 
 # RickClips Shorts
 
-This skill was called StickClips Shorts until 2027-01-01 (user: only the name changed). In GitHub the folder is still `stickclips/`, and older chats and notes say StickClips: it is the same thing.
+This is the newer version of StickClips Shorts (from 1.16 on). stickclips-shorts-skill stays beside it as the old version 1.15, kept on purpose (user, 2027-01-01): never change it from here. Both share the GitHub folder `stickclips/`; its `skill/` holds Rickclips.
 
 Funny stories with a clever twist: somebody does something strange again and again, everybody thinks he is mad, and the last seconds show why he was the cleverest of all. Flat outlined characters act in a rich 3D world, filmed in one long flying take.
 This is its own skill. Do not mix it with the explainer Shorts skill, the long videos or their assets. Speak English with the user; scripts are Tamil.
