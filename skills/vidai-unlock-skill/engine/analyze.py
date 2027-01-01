@@ -5,7 +5,7 @@ import vid_core as VC, vid_main as V
 step = float(sys.argv[1]) if len(sys.argv) > 1 else .5; only = {int(x) for x in sys.argv[2:]}; WITH = any(q[0] == 'img' for s in V.SPECS for q in s['items'])
 res = collections.defaultdict(list); mix = collections.Counter(); ERR = []; WRN = []; thin = collections.defaultdict(float)
 def body(r): return r[4] not in ('char',)
-LOWT = {}; FACE = {}; DARK = collections.defaultdict(list)      # new checks 2026-12-31: text too low, text over a face, screen too dark
+AREA = collections.defaultdict(float); LOWT = {}; FACE = {}; DARK = collections.defaultdict(list)      # new checks 2026-12-31: text too low, text over a face, screen too dark
 import numpy as np, vid_story as ST
 t = .25
 while t < V.DUR - .3:
@@ -15,6 +15,7 @@ while t < V.DUR - .3:
         if edge:
             DARK[p].append(float(np.asarray(fr_.convert('L').resize((160, 90))).mean()))
             for r in VC.READ:
+                if r[4].startswith('info '): AREA[p] = max(AREA[p], (r[2] - r[0]) * (r[3] - r[1]) / (1920 * 1080))
                 if r[3] > ST.SAFE + 4: LOWT.setdefault((p, r[4]), (t, r[3]))
                 for f in VC.FACES:
                     if min(r[2], f[2]) - max(r[0], f[0]) > 10 and min(r[3], f[3]) - max(r[1], f[1]) > 10: FACE.setdefault((p, r[4], f[4]), t)
@@ -49,19 +50,30 @@ def anchors(o):
         for v in o.values(): yield from anchors(v)
     elif isinstance(o, (list, tuple)):
         for v in o: yield from anchors(v)
-bgs = collections.Counter()
+bgs = collections.Counter(); SMALLC = []
+PLAIN = set('stage emptystage rally partyground partyoffice pressmeet hotelstage news newspaper paper wall corkboard maptable assembly countinghall counting polling city road forkroad smalltown oldchennai emptystreet village villagehall sunburst board blueprint'.split())      # places of every political story. Every other place needs a word in the script
 for i, s in enumerate(V.SPECS):
     if only and s['p'] not in only: continue
     a, b = V.SB[i], V.SB[i + 1]; ev = sorted({a, b} | {x for x in anchors([s['items'], s['chars'], s['punch'], s.get('back') or []]) if a <= x <= b}); n = s['bg'].split('@')[0]; bgs[n] += b - a
     for x, y in zip(ev, ev[1:]):
         if y - x > 5: WRN.append(f'scene {s["p"]}: SLOW, nothing new for {y - x:.1f} s from t={x:.1f}')
     if not any(c[0] == 'host' for c in s['chars']) and not s['chars'] and not any(q[0] == 'img' for q in s['items']): WRN.append(f'scene {s["p"]}: no host, no people and no picture')
-    if i and V.SPECS[i - 1]['bg'].split('@')[0] == n: ERR.append(f'scene {s["p"]}: same background "{n}" twice in a row')
+    if i and V.SPECS[i - 1]['bg'].split('@')[0] == n: (ERR if i > 1 and V.SPECS[i - 2]['bg'].split('@')[0] == n else WRN).append(f'scene {s["p"]}: same background "{n}" in neighbouring scenes: 2 are fine when people, size or time of day change, never 3')
+    if n not in PLAIN and not n.startswith('wb-'):      # the place must come from the words (user rule 2027-01-01)
+        last = V.SPECS[i + 1]['p'] - 1 if i + 1 < len(V.SPECS) else len(V.PH); near = ' '.join(str(V.PH[k - 1].get('text', '')) for k in range(max(1, s['p'] - 2), min(len(V.PH), last + 2) + 1)); words = [w for w, b_ in V._ns['PLACES_IN_SCRIPT'].items() if n in (b_ if isinstance(b_, (list, tuple)) else [str(b_).split('@')[0]])] + ([s['why']] if s.get('why') else [])
+        if not any(w in near for w in words): ERR.append(f'scene {s["p"]}: BACKGROUND DOES NOT FIT THE WORDS: "{n}". Use a place that the line is about, or write why=\'word\' with the word of this line that means the place')
+    if [q for q in s['items'] if q[0] == 'ic' and q[1] == 'bubble']: ERR.append(f'scene {s["p"]}: an empty "..." bubble says nothing: use say with real words, or leave it out')
+    lone = [q for q in s['items'] if q[0] == 'info'] and all(c[0] in ('host', 'girl', 'boy') for c in s['chars']) and not any(q[0] in ('img', 'ic', 'mystery', 'fort') for q in s['items'])
+    if lone and 0 < AREA.get(s['p'], 0) < .2: SMALLC.append(s['p'])
 tot = sum(bgs.values()) or 1
-for n, lim in [(k, .10 if k in ('wall', 'paper') else .20) for k in bgs]:
+for n, lim in [(k, .10 if k in ('wall', 'paper', 'sunburst', 'blueprint') else .25) for k in bgs]:
     if bgs[n] / tot > lim and tot > 60: ERR.append(f'background "{n}" is used {bgs[n] / tot:.0%} of the time (limit {lim:.0%})')
-want = min(14, max(1, int(tot / 32)))
+want = min(8, max(1, int(tot / 60)))
 if len(bgs) < want: WRN.append(f'only {len(bgs)} different backgrounds, use at least {want}')
+if len(SMALLC) > max(1, .08 * len(V.SPECS)): WRN.append(f'scenes {SMALLC}: only the host and a small chart, the screen looks empty: make the chart bigger or put the leader or the object beside it')
+if not only and tot > 60:      # viewers clicked to see the main people
+    fp = min([(V.SB[i] if len(c) < 5 or c[4] is None else V.A(c[4])) for i, s in enumerate(V.SPECS) for c in s['chars'] if c[0] not in ('host', 'girl', 'boy')] + [V.A(q[2]) for s in V.SPECS for q in s['items'] if q[0] == 'img'] + [999])
+    if fp > 3: ERR.append(f'HOOK: the main people come at {fp:.0f} s: show them in the first 3 seconds')
 # --- one secret from the start to the end
 def secrets():
     for s in V.SPECS:

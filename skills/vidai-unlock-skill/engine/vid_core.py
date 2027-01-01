@@ -19,7 +19,9 @@ RAQM = ImageFont.Layout.RAQM
 REC = None
 WARN = set()      # text problems found while drawing (read by analyze.py)
 TEXTS = set()     # every on-screen string (read by analyze.py for the Tamil / English mix)
-MIN_PX = 32       # smallest allowed text height on the 1920x1080 frame
+MIN_PX = 42       # smallest allowed text height on the 1920x1080 frame (user rule 2027-01-01: every text easy to read on a phone)
+MIN_NUM = 54      # numbers and % inside a chart
+SCALE = 1.0       # size of the chart that is being drawn
 INK = (43, 27, 23)
 
 
@@ -42,6 +44,9 @@ def _cmap():
         return None
 
 
+CHART = False
+
+
 def note(text, px=None):
     """register a string: feeds the language mix, missing-glyph and minimum-size checks"""
     if not text or not str(text).strip(): return
@@ -51,7 +56,11 @@ def note(text, px=None):
         bad = [c for c in str(text) if ord(c) not in cm and c not in '\n\u200c\u200d']
         if bad: WARN.add(f'MISSING GLYPH {bad} in "{text}"')
     if '\\n' in str(text): WARN.add(f'LITERAL \\n in "{text}"')
-    if px is not None and px < MIN_PX: WARN.add(f'TINY TEXT {px:.0f}px "{text}"')
+    if px is None: return
+    t = str(text).strip()
+    if CHART and len(t) == 1 and t.isdigit(): return      # the small 1 2 3 of a list
+    need = MIN_NUM if CHART and any(c.isdigit() for c in t) and not any(c.isalpha() for c in t) and not (len(t) == 4 and t.isdigit()) and len(t) > 1 else MIN_PX
+    if px * SCALE < need - .5: WARN.add(f'TINY TEXT {px * SCALE:.0f}px, needs {need}: "{t}": shorter words, fewer rows or a bigger chart')
 
 
 def graphemes(s):

@@ -103,7 +103,10 @@ def draw_item(fr, t, it):
     elif k == 'info':
         _, kind, P, pos, a, b = it[:6]; a = A(a)
         if t < a or (b is not None and t > A(b) + .25): return
-        im = info_img(kind, P, a, t, A); q = it[6] if len(it) > 6 else 1.0; im = shine(im, t - done_at(it) - .9)
+        q = it[6] if len(it) > 6 else 1.0; VC.SCALE, VC.CHART = q, True
+        try: im = info_img(kind, P, a, t, A)
+        finally: VC.SCALE, VC.CHART = 1.0, False
+        im = shine(im, t - done_at(it) - .9)
         if q != 1.0: im = im.resize((int(im.width * q), int(im.height * q)), Image.BILINEAR)
         if im.width > zw:
             if zw / im.width < .72: VC.WARN.add(f'INFO {kind} shrinks to {zw / im.width:.0%} beside the picture: use a smaller w or remove the picture')
@@ -188,7 +191,7 @@ def draw_char(fr, c, t, feet):
     if 'desk' in ex: dk = PL.desk_img(ex['desk'] if isinstance(ex['desk'], str) else ''); fr.paste(dk, (int(x - 310), int(f - 262)), dk)
     if ex.get('name') and dim != 'shadow': 
         ny = f - VP.tall(look, ex.get('sit')) * sc - 54; ny = ny if ny >= 60 else f - VP.tall(look, ex.get('sit')) * sc + 235 * sc      # near the head; no room there = on the chest
-        n0 = len(VC.REC) if VC.REC is not None else 0; put(fr, pill(ex['name'], 40), x, ny, t, (ta if 'reveal' not in ex else A(ex['reveal'])) or 0, A(ex.get('out')))
+        n0 = len(VC.REC) if VC.REC is not None else 0; put(fr, pill(ex['name'], 46), x, ny, t, (ta if 'reveal' not in ex else A(ex['reveal'])) or 0, A(ex.get('out')))
         if VC.REC is not None: VC.READ += [r[:4] + ('name ' + ex['name'],) for r in VC.REC[n0:]]
 
 
@@ -215,10 +218,10 @@ SPECS = []; IMGS = {}; SND = []; SOUND = {'mode': 'auto'}
 def Snd(name, at, vol=1.0): """extra sound: Snd('ding', 'T12.3')"""; SND.append((name, at, vol))
 
 
-def Sc(p, bg, chars, items, z=None, cx=.5, trans='fade', punch=(), side='L', tagx=None, cam=None, soft=0, back=(), crowd=None, light=()):
+def Sc(p, bg, chars, items, z=None, cx=.5, trans='fade', punch=(), side='L', tagx=None, cam=None, soft=0, back=(), crowd=None, light=(), why=None):
     """p first phrase | bg | chars | items | trans = fade slide up iris flash | punch = anchors where the camera gives a short push-in | side='R' turns the scene around: host right, content left (write it as always, host left) | tagx = centre of the heading"""
     z = z or ((1.0, 1.0) if CAMERA['calm'] else (1.0, 1.05))
-    SPECS.append(dict(p=p, bg=bg, chars=list(chars), items=list(items), z=z, cx=cx, trans=trans, punch=[punch] if isinstance(punch, str) else list(punch), side=side, tagx=tagx, cam=cam, soft=soft, back=list(back), crowd=crowd, light=list(light)))
+    SPECS.append(dict(p=p, bg=bg, chars=list(chars), items=list(items), z=z, cx=cx, trans=trans, punch=[punch] if isinstance(punch, str) else list(punch), side=side, tagx=tagx, cam=cam, soft=soft, back=list(back), crowd=crowd, light=list(light), why=why))
 
 
 import vid_dress as VD

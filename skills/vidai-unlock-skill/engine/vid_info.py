@@ -54,7 +54,7 @@ def lay(im, sub, a, dy=0):
 
 
 def title(d, w, t, y=46):
-    if t: txt(d, (w / 2, y), t, 44, INK, 'mm', w - 60, S)
+    if t: txt(d, (w / 2, y), t, 50, INK, 'mm', w - 60, S)
     return 84 if t else 24
 
 
@@ -75,39 +75,39 @@ def g_bars(P, lt, at):
     """horizontal bars. title, rows=[(label, value, color)], max, suf, dec"""
     rows = P['rows']; mx = P.get('max') or max(r[1] for r in rows) * 1.12; w = P.get('w', 880); y = title(None, w, None)
     h = (84 if P.get('title') else 24) + 104 * len(rows) + 34; im, d = canvas(w, h); y = title(d, w, P.get('title'))
-    lw = min(max(tw(r[0], 40) for r in rows) + 16, w * .34); x0 = 36 + lw; vs = [num(r[1], P.get('dec', 0)) + P.get('suf', '') for r in rows]; vw = max(tw(v, 46) for v in vs) + 24; x1 = w - 40 - vw
+    lw = min(max(tw(r[0], 48) for r in rows) + 16, w * .34); x0 = 36 + lw; vs = [num(r[1], P.get('dec', 0)) + P.get('suf', '') for r in rows]; vw = max(tw(v, 62) for v in vs) + 24; x1 = w - 40 - vw
     for k, r in enumerate(rows):
         a = at[k]
         if lt < a: continue
-        cy = y + 104 * k + 50; txt(d, (x0 - 14, cy), r[0], 40, INK, 'rm', lw - 14, S); R(d, x0, cy - 32, x1, cy + 32, GREY, INK, 4, 14)
+        cy = y + 104 * k + 50; txt(d, (x0 - 14, cy), r[0], 48, INK, 'rm', lw - 14, S); R(d, x0, cy - 32, x1, cy + 32, GREY, INK, 4, 14)
         p = pr(lt, a); e = x0 + (x1 - x0) * r[1] / mx * p; R(d, x0, cy - 32, max(e, x0 + 12), cy + 32, r[2] if len(r) > 2 and r[2] else PAL[k % 8], INK, 4, 14)
-        txt(d, (x1 + 14, cy), num(r[1] * p, P.get('dec', 0)) + P.get('suf', ''), 46, INK, 'lm', vw, S)
+        txt(d, (x1 + 14, cy), num(r[1] * p, P.get('dec', 0)) + P.get('suf', ''), 62, INK, 'lm', vw, S)
     return im
 
 
 def g_cols(P, lt, at):
     """vertical columns. title, rows=[(label, value, color)], line=(value, label) optional target line"""
-    rows = P['rows']; w = P.get('w', max(560, 210 * len(rows) + 90)); h = P.get('h', 600); im, d = canvas(w, h); y = title(d, w, P.get('title')) + 66 + (54 if P.get('line') else 0); b = h - 98
+    rows = P['rows']; w = P.get('w', max(560, 210 * len(rows) + 90)); h = P.get('h', 600); im, d = canvas(w, h); y = title(d, w, P.get('title')) + 80 + (54 if P.get('line') else 0); b = h - 98
     mx = P.get('max') or max([r[1] for r in rows] + [P['line'][0] if P.get('line') else 0]) * 1.05; st = (w - 80) / len(rows); bw = min(150, st * .66)
     for k, r in enumerate(rows):
         a = at[k]
         if lt < a: continue
         cx = 40 + st * (k + .5); p = ease_back(clamp((lt - a) / .7)); t_ = b - (b - y) * r[1] / mx * p; R(d, cx - bw / 2, min(t_, b - 6), cx + bw / 2, b, r[2] if len(r) > 2 and r[2] else PAL[k % 8], INK, 5, 12)
-        txt(d, (cx, b + 42), r[0], 40, INK, 'mm', st - 12, S)
+        txt(d, (cx, b + 42), r[0], 48, INK, 'mm', st - 12, S)
     ln(d, [(34, b), (w - 38, b)], INK, 6)
     if P.get('line'):
         v, lab = P['line']; ly = b - (b - y) * v / mx; p = pr(lt, .2)
         for k in range(int((w - 80) / 30 * p)): ln(d, [(40 + k * 30, ly), (58 + k * 30, ly)], '#d63a4a', 6)
-        lw = min(tw(lab, 36), w - 170); lx = (w - lw - 70) / 2; ly2 = (84 if P.get('title') else 24) + 26; ln(d, [(lx, ly2), (lx + 22, ly2)], '#d63a4a', 6); ln(d, [(lx + 32, ly2), (lx + 54, ly2)], '#d63a4a', 6); txt(d, (lx + 70, ly2), lab, 36, '#b3202f', 'lm', lw, S)
+        lw = min(tw(lab, 46), w - 170); lx = (w - lw - 70) / 2; ly2 = (84 if P.get('title') else 24) + 26; ln(d, [(lx, ly2), (lx + 22, ly2)], '#d63a4a', 6); ln(d, [(lx + 32, ly2), (lx + 54, ly2)], '#d63a4a', 6); txt(d, (lx + 70, ly2), lab, 46, '#b3202f', 'lm', lw, S)
     for k, r in enumerate(rows):
         if lt < at[k]: continue
-        p = ease_back(clamp((lt - at[k]) / .7)); t_ = b - (b - y) * r[1] / mx * p; txt(d, (40 + st * (k + .5), t_ - 32), P.get('pre', '') + num(r[1] * clamp(p), P.get('dec', 0)) + P.get('suf', ''), 50, INK, 'mm', st - 6, S, 7, CREAM)
+        p = ease_back(clamp((lt - at[k]) / .7)); t_ = b - (b - y) * r[1] / mx * p; txt(d, (40 + st * (k + .5), t_ - 40), P.get('pre', '') + num(r[1] * clamp(p), P.get('dec', 0)) + P.get('suf', ''), 68, INK, 'mm', st - 6, S, 7, CREAM)
     return im
 
 
 def g_line(P, lt, at):
     """line graph. title, pts=[(label, value)], color, suf"""
-    pts = P['pts']; w, h = P.get('w', 900), P.get('h', 560); im, d = canvas(w, h); y = title(d, w, P.get('title')) + 60; b = h - 96; vals = [p[1] for p in pts]; lo, hi = min(vals + [0] if P.get('zero', True) else vals), max(vals); c = P.get('color', PAL[2])
+    pts = P['pts']; w, h = P.get('w', 900), P.get('h', 560); im, d = canvas(w, h); y = title(d, w, P.get('title')) + 78; b = h - 96; vals = [p[1] for p in pts]; lo, hi = min(vals + [0] if P.get('zero', True) else vals), max(vals); c = P.get('color', PAL[2])
     X = [96 + (w - 192) * k / (len(pts) - 1) for k in range(len(pts))]; Y = [b - (b - y) * (v - lo) / (hi - lo or 1) for v in vals]
     for k in range(4): ln(d, [(44, y + (b - y) * k / 3), (w - 48, y + (b - y) * k / 3)], '#dccfb2', 3)
     ln(d, [(44, b), (w - 48, b)], INK, 5); q = []
@@ -119,7 +119,7 @@ def g_line(P, lt, at):
     if len(q) > 1: ln(d, q, INK, 15); ln(d, q, c, 9)
     for k in range(len(q)):
         if lt < at[k] + (.4 if k else 0): continue
-        el(d, X[k], Y[k], 13, c); st = X[1] - X[0]; txt(d, (X[k], Y[k] - 40), P.get('pre', '') + num(vals[k], P.get('dec', 0)) + P.get('suf', ''), 42, INK, 'mm', st - 8, S); txt(d, (X[k], b + 40), pts[k][0], 36, INK, 'mm', st - 10, S)
+        el(d, X[k], Y[k], 13, c); st = X[1] - X[0]; txt(d, (X[k], Y[k] - 48), P.get('pre', '') + num(vals[k], P.get('dec', 0)) + P.get('suf', ''), 62, INK, 'mm', st - 8, S); txt(d, (X[k], b + 40), pts[k][0], 46, INK, 'mm', st - 10, S)
     return im
 
 
@@ -130,8 +130,8 @@ def g_pie(P, lt, at):
     for k, x in enumerate(rows):
         p = pr(lt, at[k]); sw = 360 * x[1] / tot; c = x[2] if len(x) > 2 and x[2] else PAL[k % 8]
         if p > 0:
-            d.pieslice(((cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S), a0, a0 + sw * p, fill=rgb(c), outline=INK, width=4 * S); ly = cy + (k - (len(rows) - 1) / 2) * 92; lx = cx + r + 46; R(d, lx, ly - 22, lx + 44, ly + 22, c); vv = num(x[1], P.get('dec', 0)) + P.get('suf', '%'); vw = tw(vv, 48)
-            txt(d, (lx + 60, ly), x[0], 42, INK, 'lm', w - lx - 60 - vw - 56, S); txt(d, (w - 38, ly), vv, 48, INK, 'rm', None, S)
+            d.pieslice(((cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S), a0, a0 + sw * p, fill=rgb(c), outline=INK, width=4 * S); ly = cy + (k - (len(rows) - 1) / 2) * 92; lx = cx + r + 46; R(d, lx, ly - 22, lx + 44, ly + 22, c); vv = num(x[1], P.get('dec', 0)) + P.get('suf', '%'); vw = tw(vv, 64)
+            txt(d, (lx + 60, ly), x[0], 50, INK, 'lm', w - lx - 60 - vw - 56, S); txt(d, (w - 38, ly), vv, 64, INK, 'rm', None, S)
         a0 += sw
     if P.get('center'): el(d, cx, cy, r * .56, CREAM); txt(d, (cx, cy), P['center'], 54, INK, 'mm', r * .95, S)
     return im
@@ -146,7 +146,7 @@ def g_timeline(P, lt, at):
         if p > 0: ln(d, [(X[k - 1], cy), (X[k - 1] + (X[k] - X[k - 1]) * p, cy)], '#d63a4a', 12)
     for k in last:
         hot = k == last[-1]; el(d, X[k], cy, 28 if hot else 20, PAL[0] if hot else '#d63a4a', INK, 5); txt(d, (X[k], 78), rows[k][0], 54, '#b3202f' if hot else INK, 'mm', st - 14, S)
-        for j, l in enumerate(rows[k][1].split('\n')[:2]): txt(d, (X[k], 216 + 48 * j), l, 38, INK, 'mm', st - 14, S)
+        for j, l in enumerate(rows[k][1].split('\n')[:2]): txt(d, (X[k], 216 + 48 * j), l, 46, INK, 'mm', st - 14, S)
     return im
 
 
@@ -157,7 +157,7 @@ def g_flow(P, lt, at):
         w = P.get('w', 640); h = 136 * n; im, d = canvas(w, h, False)
         for k, r in enumerate(rows):
             if lt < at[k]: continue
-            y = 136 * k + 4; R(d, 6, y, w - 6, y + 88, PAL[k % 8], INK, 5, 22); el(d, 58, y + 44, 30, CREAM); txt(d, (58, y + 43), k + 1, 42, INK, 'mm', 44, S); txt(d, (104, y + 44), r[0], 46, (255, 255, 255), 'lm', w - 130, S, 2, INK)
+            y = 136 * k + 4; R(d, 6, y, w - 6, y + 88, PAL[k % 8], INK, 5, 22); el(d, 58, y + 44, 30, CREAM); txt(d, (58, y + 43), k + 1, 50, INK, 'mm', 44, S); txt(d, (104, y + 44), r[0], 46, (255, 255, 255), 'lm', w - 130, S, 2, INK)
             if k + 1 < n and lt >= at[k + 1] - .2: poly(d, [(w / 2 - 12, y + 92), (w / 2 + 12, y + 92), (w / 2 + 12, y + 108), (w / 2 + 28, y + 108), (w / 2, y + 132), (w / 2 - 28, y + 108), (w / 2 - 12, y + 108)], '#d63a4a')
         return im
     bw = P.get('bw', 250); g = 62; w = n * bw + (n - 1) * g + 12; h = 270; im, d = canvas(w, h, False)
@@ -167,7 +167,7 @@ def g_flow(P, lt, at):
         if r[1]:
             ic = icon(r[1]); q = min(110 / ic.height, 150 / ic.width); ic = ic.resize((int(ic.width * q * S), int(ic.height * q * S)), Image.LANCZOS); im.alpha_composite(ic, (int((x + bw / 2) * S - ic.width / 2), 72 * S)); y0 = 218
         else: y0 = 160 - (len(ls) - 1) * 27
-        for j, l in enumerate(ls[:1] if r[1] else ls[:3]): txt(d, (x + bw / 2, y0 + 54 * j), l, 42, INK, 'mm', bw - 24, S)
+        for j, l in enumerate(ls[:1] if r[1] else ls[:3]): txt(d, (x + bw / 2, y0 + 54 * j), l, 50, INK, 'mm', bw - 24, S)
         if k + 1 < n:
             p = pr(lt, at[k + 1] - .3, .3); x2 = x + bw + 6
             if p > 0: poly(d, [(x2, 122), (x2 + 26 * p, 122), (x2 + 26 * p, 104), (x2 + 26 * p + 24, 134), (x2 + 26 * p, 164), (x2 + 26 * p, 146), (x2, 146)], '#d63a4a')
@@ -181,7 +181,7 @@ def g_vs(P, lt, at):
     for k, r in enumerate(rows):
         a = on(lt, at[k])
         if a <= 0: continue
-        y = 118 + 88 * k; R(d, 20, y, w - 24, y + 78, '#f3e7c8' if k % 2 == 0 else '#fbf2dc', None, 0, 12); txt(d, (38, y + 39), r[0], 40, INK, 'lm', m - 34, S)
+        y = 118 + 88 * k; R(d, 20, y, w - 24, y + 78, '#f3e7c8' if k % 2 == 0 else '#fbf2dc', None, 0, 12); txt(d, (38, y + 39), r[0], 48, INK, 'lm', m - 34, S)
         for x, v, c in ((20 + m, r[1], ca), (20 + m + cw, r[2], cb)):
             cx, cy = x + cw / 2, y + 39
             if v is True: ln(d, [(cx - 20, cy), (cx - 5, cy + 17), (cx + 22, cy - 18)], '#2c9a4b', 12)
@@ -197,7 +197,7 @@ def g_rank(P, lt, at):
         a = at[n - 1 - k] if up else at[k]
         if lt < a: continue
         y = y0 + 92 * k; p = pr(lt, a, .35); c = ['#f7c948', '#c9d2dc', '#d99a5a'][k] if k < 3 else '#efe2c0'; x1 = 24 + (w - 52) * p; R(d, 24, y, x1, y + 80, c, INK, 4, 16)
-        if p > .8: el(d, 74, y + 40, 29, INK, None); txt(d, (74, y + 39), k + 1, 44, (255, 255, 255), 'mm', None, S); vw = tw(r[1], 46); txt(d, (120, y + 40), r[0], 46, INK, 'lm', w - 180 - vw, S); txt(d, (w - 48, y + 40), r[1], 46, INK, 'rm', None, S)
+        if p > .8: el(d, 74, y + 40, 29, INK, None); txt(d, (74, y + 39), k + 1, 50, (255, 255, 255), 'mm', None, S); vw = tw(r[1], 46); txt(d, (120, y + 40), r[0], 46, INK, 'lm', w - 180 - vw, S); txt(d, (w - 48, y + 40), r[1], 46, INK, 'rm', None, S)
     return im
 
 
@@ -227,10 +227,10 @@ def g_assembly(P, lt, at):
         f = P['need'][0] / tot; a = math.pi * (1 - f); ln(d, [(cx + math.cos(a) * (r0 - 24), cy - math.sin(a) * (r0 - 24)), (cx + math.cos(a) * (r1 + 26), cy - math.sin(a) * (r1 + 26))], '#d63a4a', 7)
     if P.get('focus') is not None: done = P['focus']
     if lt >= at[done]: g = rows[done]; outline_num(d, (cx, cy - 66), num(g[1] * pr(lt, at[done], 1.0)), 120, g[2] if len(g) > 2 and g[2] else PAL[done % 8], 290)
-    if P.get('need'): txt(d, (cx, cy + 40), f"{P['need'][1]} {P['need'][0]}", 40, '#b3202f', 'mm', 560, S)
+    if P.get('need'): txt(d, (cx, cy + 40), f"{P['need'][1]} {P['need'][0]}", 48, '#b3202f', 'mm', 560, S)
     st = (w - 60) / len(rows)
     for k, g in enumerate(rows):
-        if lt >= at[k]: x = 30 + st * k; vw = tw(num(g[1]), 44); lw = min(tw(g[0], 40), st - 74 - vw); x += (st - 60 - lw - vw) / 2; R(d, x, 526, x + 38, 564, g[2] if len(g) > 2 and g[2] else PAL[k % 8]); txt(d, (x + 48, 545), g[0], 40, INK, 'lm', lw, S); txt(d, (x + 60 + lw, 545), num(g[1]), 44, INK, 'lm', None, S)
+        if lt >= at[k]: x = 30 + st * k; vw = tw(num(g[1]), 58); lw = min(tw(g[0], 48), st - 74 - vw); x += (st - 60 - lw - vw) / 2; R(d, x, 526, x + 38, 564, g[2] if len(g) > 2 and g[2] else PAL[k % 8]); txt(d, (x + 48, 545), g[0], 48, INK, 'lm', lw, S); txt(d, (x + 60 + lw, 545), num(g[1]), 58, INK, 'lm', None, S)
     return im
 
 
@@ -252,7 +252,7 @@ def g_cards(P, lt, at):
     for k, r in enumerate(rows):
         if lt < at[k]: continue
         p = ease_back(clamp((lt - at[k]) / .35)); x = 8 + k * (cw + 18); y = 8 + (1 - p) * 40; hot = r[3] is True; R(d, x, y, x + cw, y + 290, CREAM, INK, 6, 22); R(d, x + 5, y + 5, x + cw - 5, y + 66, '#2c9a4b' if hot else '#d63a4a' if r[3] is False else '#3f6fb5', None, 0, 18)
-        txt(d, (x + cw / 2, y + 35), r[0], 44, (255, 255, 255), 'mm', cw - 24, S); txt(d, (x + cw / 2, y + 126), r[1], 96, INK, 'mm', cw - 24, S); txt(d, (x + cw / 2, y + 206), r[2], 38, INK, 'mm', cw - 20, S)
+        txt(d, (x + cw / 2, y + 35), r[0], 50, (255, 255, 255), 'mm', cw - 24, S); txt(d, (x + cw / 2, y + 126), r[1], 96, INK, 'mm', cw - 24, S); txt(d, (x + cw / 2, y + 206), r[2], 46, INK, 'mm', cw - 20, S)
         if r[3] is not None and lt > at[k] + .35:
             cx, cy = x + cw / 2, y + 288; el(d, cx, cy - 8, 32, '#2c9a4b' if hot else '#d63a4a')
             if hot: ln(d, [(cx - 14, cy - 8), (cx - 3, cy + 4), (cx + 15, cy - 20)], (255, 255, 255), 8)
@@ -263,7 +263,7 @@ def g_cards(P, lt, at):
 def g_range(P, lt, at):
     """slider from a to b (age, distance, target). a, b labels, frm, to (0..1), value (text over the dot)"""
     w = P.get('w', 860); h = 260; im, d = canvas(w, h); x0, x1 = 70, w - 74; f = P.get('frm', 0) + (P['to'] - P.get('frm', 0)) * ez((lt - .2) / 1.3); x = x0 + (x1 - x0) * f; R(d, x0, 134, x1, 162, GREY, INK, 4, 14); R(d, x0, 134, max(x, x0 + 10), 162, P.get('color', PAL[3]), INK, 4, 14); el(d, x, 148, 30, PAL[0], INK, 5)
-    vw = tw(str(P['value']), 52); vx = min(max(x, 30 + vw / 2), w - 34 - vw / 2); txt(d, (vx, 76), P['value'], 52, '#b3202f', 'mm', w - 60, S); txt(d, (34, 208), P['a'], 40, INK, 'lm', w * .42, S); txt(d, (w - 38, 208), P['b'], 40, INK, 'rm', w * .42, S)
+    vw = tw(str(P['value']), 52); vx = min(max(x, 30 + vw / 2), w - 34 - vw / 2); txt(d, (vx, 76), P['value'], 52, '#b3202f', 'mm', w - 60, S); txt(d, (34, 208), P['a'], 48, INK, 'lm', w * .42, S); txt(d, (w - 38, 208), P['b'], 48, INK, 'rm', w * .42, S)
     return im
 
 
@@ -278,7 +278,7 @@ def g_coming(P, lt, at):
             except KeyError: ic = None
             if ic: m = min(112 / ic.width, 112 / ic.height); ic = ic.resize((int(ic.width * m * S), int(ic.height * m * S)), Image.LANCZOS); im.alpha_composite(ic, (int(cx * S - ic.width / 2), int(104 * S - ic.height / 2)))
             else: txt(d, (cx, 103), r[0], 72, '#b3202f', 'mm', 138, S)
-            lw = min(tw(r[1], 38) + 34, st - 8); R(d, cx - lw / 2, 214, cx + lw / 2, 280, CREAM, INK, 5, 16); txt(d, (cx, 247), r[1], 38, INK, 'mm', lw - 18, S)
+            lw = min(tw(r[1], 46) + 34, st - 8); R(d, cx - lw / 2, 214, cx + lw / 2, 280, CREAM, INK, 5, 16); txt(d, (cx, 247), r[1], 46, INK, 'mm', lw - 18, S)
     return im
 
 
@@ -288,7 +288,7 @@ def g_cal(P, lt, at):
     for x in (90, w - 90): R(d, x - 10, 8, x + 10, 58, '#8a94a0', INK, 4, 9)
     txt(d, (w / 2, 216), P['big'], 128, INK, 'mm', w - 60, S)
     if f < 1: R(d, 17, 122, w - 17, 122 + 190 * (1 - ez(f)), '#efe2c0', INK, 4, 4)
-    if P.get('label'): R(d, 4, 330, w - 4, 392, PAL[0], INK, 5, 16); txt(d, (w / 2, 361), P['label'], 40, INK, 'mm', w - 30, S)
+    if P.get('label'): R(d, 4, 330, w - 4, 392, PAL[0], INK, 5, 16); txt(d, (w / 2, 361), P['label'], 48, INK, 'mm', w - 30, S)
     return im
 
 
@@ -348,9 +348,9 @@ def g_map(P, lt, at):
         a = at[min(k + off, len(at) - 1)]
         if lt < a: continue
         x, y = g(pin[0]); p = ease_back(clamp((lt - a) / .4)); y2 = y - (1 - p) * 60; c = pin[2] if len(pin) > 2 else '#d63a4a'; poly(d, [(x, y2), (x - 21, y2 - 38), (x + 21, y2 - 38)], c); el(d, x, y2 - 48, 25, c); el(d, x, y2 - 48, 9, CREAM, INK, 3)
-        lw = tw(pin[1], 40) + 34; right = x < W2 / 2 if P.get('side') is None else P['side'] == 'r'
+        lw = tw(pin[1], 48) + 34; right = x < W2 / 2 if P.get('side') is None else P['side'] == 'r'
         if P.get('alt') and k % 2: right = not right
-        room = (W2 - x - 34) if right else (x - 34); lw = min(lw, room - 4); lx = x + 32 if right else x - 32 - lw; R(d, lx, y2 - 82, lx + lw, y2 - 18, CREAM, INK, 5, 14); txt(d, (lx + lw / 2, y2 - 50), pin[1], 40, INK, 'mm', lw - 18, S)
+        room = (W2 - x - 34) if right else (x - 34); lw = min(lw, room - 4); lx = x + 32 if right else x - 32 - lw; R(d, lx, y2 - 82, lx + lw, y2 - 18, CREAM, INK, 5, 14); txt(d, (lx + lw / 2, y2 - 50), pin[1], 48, INK, 'mm', lw - 18, S)
     return out
 
 

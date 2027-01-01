@@ -12,9 +12,9 @@ def g_scale(P, lt, at):
     ang = (.12 if lt >= at[0] else 0) * -1 * (1 - p) + p * max(-.24, min(.24, (wb - wa) / max(wa, wb) * .5)) + sw; cx, cy = 420, 90; R(d, 400, 90, 440, 540, '#c9902a', INK, 6, 8); R(d, 270, 530, 570, 580, '#8a5a30', INK, 6, 16); q = [(cx - 270 * math.cos(ang), cy - 270 * math.sin(ang)), (cx + 270 * math.cos(ang), cy + 270 * math.sin(ang))]; ln(d, q, INK, 24); ln(d, q, '#f7c948', 13); el(d, cx, cy, 26, '#d63a4a', INK, 6)
     for k, ((x, y), s, c) in enumerate(zip(q, (a, b), (P.get('ca', PAL[1]), P.get('cb', PAL[2])))):
         ln(d, [(x, y), (x - 110, y + 230)], INK, 4); ln(d, [(x, y), (x + 110, y + 230)], INK, 4)
-        if lt >= at[k]: z = 86 * ease_back(clamp((lt - at[k]) / .35)); R(d, x - z, y + 228 - z * 1.2, x + z, y + 230, c, INK, 6, 14); txt(d, (x, y + 180), P['rows'][k][2] if len(P['rows'][k]) > 2 else P['rows'][k][1], 56, (255, 255, 255), 'mm', 150, S, 3, INK)
+        if lt >= at[k]: z = 86 * ease_back(clamp((lt - at[k]) / .35)); R(d, x - z, y + 228 - z * 1.2, x + z, y + 230, c, INK, 6, 14); len(P['rows'][k]) > 2 and txt(d, (x, y + 180), P['rows'][k][2], 60, (255, 255, 255), 'mm', 150, S, 3, INK)      # a bare weight means nothing to the viewer: it is not written
         d.pieslice(((x - 124) * S, (y + 176) * S, (x + 124) * S, (y + 284) * S), 0, 180, fill=rgb('#e0a52f'), outline=INK, width=6 * S)
-        if lt >= at[k]: label(d, min(max(x, 145), 695), y + 330, s, 42, 280)
+        if lt >= at[k]: label(d, min(max(x, 145), 695), y + 330, s, 50, 280)
     return im
 
 
@@ -23,14 +23,14 @@ def g_gauge(P, lt, at):
     im, d = canvas(620, 470); cx, cy, r = 310, 310, 230; v = P['value'] * ez(lt / 1.3) + .012 * math.sin(lt * 14) * max(0, 1 - lt / 2.4)
     for k, c in enumerate(['#3fa45f', '#9bbf3f', '#f7c948', '#f0902e', '#d63a4a']): d.pieslice(((cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S), 180 + 36 * k, 216 + 36 * k, fill=rgb(c), outline=INK, width=5 * S)
     d.pieslice(((cx - 140) * S, (cy - 140) * S, (cx + 140) * S, (cy + 140) * S), 180, 360, fill=rgb(CREAM), outline=INK, width=5 * S); a = math.pi * (1 - v); x, y = cx + 196 * math.cos(a), cy - 196 * math.sin(a); u = (math.sin(a) * 11, math.cos(a) * 11); poly(d, [(cx - u[0], cy - u[1]), (x, y), (cx + u[0], cy + u[1])], '#2b1b17'); el(d, cx, cy, 24, '#d63a4a', INK, 5)
-    txt(d, (84, 350), P.get('low', ''), 36, INK, 'lm', 170, S); txt(d, (536, 350), P.get('high', ''), 36, INK, 'rm', 170, S); txt(d, (310, 412), P['text'], 60, '#b3202f', 'mm', 540, S); return im
+    txt(d, (84, 350), P.get('low', ''), 46, INK, 'lm', 170, S); txt(d, (536, 350), P.get('high', ''), 46, INK, 'rm', 170, S); txt(d, (310, 412), P['text'], 60, '#b3202f', 'mm', 540, S); return im
 
 
 def g_thermo(P, lt, at):
     """thermometer that fills to a goal. value 0..1, text, label, color"""
     im, d = canvas(520, 640); p = P['value'] * ez(lt / 1.4); c = P.get('color', PAL[2]); R(d, 70, 40, 150, 500, '#f0e4c8', INK, 6, 40); el(d, 110, 530, 66, c, INK, 6); y = 480 - 410 * p; R(d, 88, y, 132, 510, c, None, 0, 20)
     for k in range(6): ln(d, [(154, 80 + 78 * k), (184 if k % 2 == 0 else 172, 80 + 78 * k)], INK, 5)
-    yy = min(max(y, 100), 420); poly(d, [(196, yy), (226, yy - 26), (226, yy + 26)], INK, None); txt(d, (240, yy), P['text'], 72, '#b3202f', 'lm', 250, S); txt(d, (350, 540), P['label'], 44, INK, 'mm', 290, S); return im
+    yy = min(max(y, 100), 420); poly(d, [(196, yy), (226, yy - 26), (226, yy + 26)], INK, None); txt(d, (240, yy), P['text'], 72, '#b3202f', 'lm', 250, S); txt(d, (350, 540), P['label'], 50, INK, 'mm', 290, S); return im
 
 
 def g_coins(P, lt, at):
@@ -40,7 +40,7 @@ def g_coins(P, lt, at):
         if lt < at[k]: continue
         cx = 15 + st * (k + .5); n = r[2]; m = min(n, int((lt - at[k]) / .06) + 1)
         for j in range(m): y = 424 - j * 25; dy = -40 * (1 - clamp((lt - at[k] - j * .06) / .12)); R(d, cx - 74, y - 13 + dy, cx + 74, y + 17 + dy, '#f7c948' if j % 2 else '#f0b52e', INK, 4, 14)
-        yt = 424 - m * 25; txt(d, (cx, yt - 34), r[1], 52, '#b3202f', 'mm', st - 14, S); txt(d, (cx, 496), r[0], 42, INK, 'mm', st - 16, S)
+        yt = 424 - m * 25; txt(d, (cx, yt - 34), r[1], 52, '#b3202f', 'mm', st - 14, S); txt(d, (cx, 496), r[0], 50, INK, 'mm', st - 16, S)
     return im
 
 
@@ -51,7 +51,8 @@ def g_stairs(P, lt, at):
         if lt < at[k]: continue
         p = ez((lt - at[k]) / .35); top = h - 20 - (150 + 74 * k) * p; R(d, 10 + st * k, top, 10 + st * (k + 1) - 6, h - 14, PAL[k % 8], INK, 6, 10)
         if p > .9:
-            ls = (r[0] if isinstance(r, tuple) else r).split('\n'); [txt(d, (10 + st * (k + .5) - 3, h - 62 - 50 * (len(ls) - 1 - j)), l, 42, (255, 255, 255), 'mm', st - 24, S, 2, INK) for j, l in enumerate(ls[:2])]
+            ls = (r[0] if isinstance(r, tuple) else r).split('\n')[:2]; big = len(ls) == 1 and len(ls[0]) <= 7; px = 92 if big else 54      # a number is big and in the middle of its step
+            [txt(d, (10 + st * (k + .5) - 3, (top + h - 14) / 2 + 60 * (j - (len(ls) - 1) / 2)), l, px, (255, 255, 255), 'mm', st - 24, S, 4, INK) for j, l in enumerate(ls)]
             if k == last: x = 10 + st * (k + .5); ln(d, [(x, top), (x, top - 124)], INK, 8); poly(d, [(x + 3, top - 122), (x + 84, top - 98 + 6 * math.sin(lt * 6)), (x + 3, top - 72)], '#d63a4a')
     return im
 
@@ -62,7 +63,7 @@ def g_iceberg(P, lt, at):
     ln(d, [(6 + x, 222 + 6 * math.sin(x / 40 + lt * 2)) for x in range(0, 808, 12)], '#ffffff', 8)
     if lt >= at[0]: label(d, 415, 160, P['rows'][0], 46, 420, '#f7c948')
     for k, r in enumerate(rows):
-        if lt >= at[k + 1]: label(d, 410, 300 + 96 * k, r, 44, 470)
+        if lt >= at[k + 1]: label(d, 410, 300 + 96 * k, r, 50, 470)
     return im
 
 
@@ -72,7 +73,7 @@ def g_funnel(P, lt, at):
     for k, r in enumerate(rows):
         if lt < at[k]: continue
         f = lambda j: 400 - 230 * j / n; a, b = f(k), f(k + 1); y = 6 + 130 * k; p = ez((lt - at[k]) / .3); a *= p; b *= p; poly(d, [(410 - a, y), (410 + a, y), (410 + b, y + 118), (410 - b, y + 118)], PAL[k % 8], INK, 6)
-        if p > .9: txt(d, (410, y + 38), r[1], 56, (255, 255, 255), 'mm', b * 1.8, S, 3, INK); txt(d, (410, y + 88), r[0], 40, (255, 255, 255), 'mm', b * 1.75, S, 2, INK)
+        if p > .9: txt(d, (410, y + 32), r[1], 58, (255, 255, 255), 'mm', b * 1.8, S, 3, INK); txt(d, (410, y + 90), r[0], 46, (255, 255, 255), 'mm', b * 1.75, S, 2, INK)
     return im
 
 
@@ -109,15 +110,15 @@ def g_race(P, lt, at):
     for k, r in enumerate(rows):
         y = 70 + 120 * k
         if k: ln(d, [(16, y - 60), (w - 20, y - 60)], '#ffffff', 5)
-        x = 60 + (w - 185) * r[1] * p; c = PAL[k % 8]; leg = 12 * math.sin(lt * 16 + k) * (1 if p < .99 else .2); ln(d, [(x, y + 16), (x - 16 - leg, y + 44)], INK, 9); ln(d, [(x, y + 16), (x + 16 + leg, y + 44)], INK, 9); R(d, x - 18, y - 16, x + 18, y + 22, c, INK, 4, 10); el(d, x + 4, y - 32, 18, '#b97a4e'); nw = min(tw(r[0], 40) + 28, 230)
-        tx = x + 34 if x < w / 2 else x - 34 - nw; R(d, tx, y - 32, tx + nw, y + 26, CREAM, INK, 4, 12); txt(d, (tx + nw / 2, y - 3), r[0], 40, INK, 'mm', nw - 14, S)
-        if len(r) > 2 and p > .97: txt(d, (tx + nw + 18, y - 3) if x < w / 2 else (tx - 18, y - 3), r[2], 44, (255, 255, 255), 'lm' if x < w / 2 else 'rm', 220, S, 3, INK)
+        x = 60 + (w - 185) * r[1] * p; c = PAL[k % 8]; leg = 12 * math.sin(lt * 16 + k) * (1 if p < .99 else .2); ln(d, [(x, y + 16), (x - 16 - leg, y + 44)], INK, 9); ln(d, [(x, y + 16), (x + 16 + leg, y + 44)], INK, 9); R(d, x - 18, y - 16, x + 18, y + 22, c, INK, 4, 10); el(d, x + 4, y - 32, 18, '#b97a4e'); nw = min(tw(r[0], 48) + 28, 330)
+        tx = x + 34 if x < w / 2 else x - 34 - nw; R(d, tx, y - 32, tx + nw, y + 26, CREAM, INK, 4, 12); txt(d, (tx + nw / 2, y - 3), r[0], 48, INK, 'mm', nw - 14, S)
+        if len(r) > 2 and p > .97: txt(d, (tx + nw + 18, y - 3) if x < w / 2 else (tx - 18, y - 3), r[2], 50, (255, 255, 255), 'lm' if x < w / 2 else 'rm', 220, S, 3, INK)
     return im
 
 
 def g_paper(P, lt, at):
     """newspaper clipping with OUR summary line (never a real paper's name or a fake quote). top, rows=[big line, second line]"""
-    im, d = canvas(860, 520, False); poly(d, [(16, 20), (846, 8), (836, 500), (28, 512)], '#f6f0e0', INK, 6); txt(d, (430, 62), P.get('top', 'செய்தி சுருக்கம்'), 40, '#7a6a50', 'mm', 700, S); ln(d, [(50, 96), (810, 92)], INK, 6); ln(d, [(50, 106), (810, 102)], INK, 2)
+    im, d = canvas(860, 520, False); poly(d, [(16, 20), (846, 8), (836, 500), (28, 512)], '#f6f0e0', INK, 6); txt(d, (430, 62), P.get('top', 'செய்தி சுருக்கம்'), 48, '#7a6a50', 'mm', 700, S); ln(d, [(50, 96), (810, 92)], INK, 6); ln(d, [(50, 106), (810, 102)], INK, 2)
     for k, r in enumerate(P['rows'][:2]):
         if lt >= at[k]: txt(d, (430, 172 + 84 * k), r, 72 if k == 0 else 50, '#b3202f' if k == 0 else INK, 'mm', 760, S)
     R(d, 60, 318, 330, 470, '#cfc4a8', '#8c8472', 4, 4); poly(d, [(80, 460), (160, 370), (220, 430), (260, 390), (316, 460)], '#a59c86', None); [ln(d, [(360, 330 + 28 * j), (800 - 60 * (j % 3), 330 + 28 * j)], '#c2b79a', 8) for j in range(5)]; return im
@@ -133,7 +134,7 @@ def g_split(P, lt, at):
     rows = P['rows']; w = P.get('w', 980); im, d = canvas(w, 420, False); tot = sum(r[1] for r in rows); label(d, w / 2, 48, P['text'], 56, 520, '#f7c948'); x = 20; cut = pr(lt, at[0] - .05, .4); gap = 14 * cut; W0 = w - 40 - gap * (len(rows) - 1)
     for k, r in enumerate(rows):
         q = W0 * r[1] / tot; o = lt >= at[k]; c = (r[2] if len(r) > 2 else PAL[k % 8]) if o else '#a9c9a0'; R(d, x, 120, x + q, 280, c, INK, 6, 12)
-        if o: txt(d, (x + q / 2, 200), f'{r[1]}%', 62, (255, 255, 255), 'mm', q - 20, S, 3, INK); lw = min(max(q, 170), 330); lx = min(max(x + q / 2, lw / 2 + 4), w - lw / 2 - 4); ly = 332 + (k % 2) * 0; txt(d, (lx, ly), r[0], 42, (255, 255, 255), 'mm', lw - 8, S, 6, INK)
+        if o: txt(d, (x + q / 2, 200), f'{r[1]}%', 62, (255, 255, 255), 'mm', q - 20, S, 3, INK); lw = min(max(q, 170), 330); lx = min(max(x + q / 2, lw / 2 + 4), w - lw / 2 - 4); ly = 332 + (k % 2) * 0; txt(d, (lx, ly), r[0], 50, (255, 255, 255), 'mm', lw - 8, S, 6, INK)
         x += q + gap
     return im
 
@@ -143,7 +144,7 @@ def g_domino(P, lt, at):
     rows = P['rows']; n = len(rows); st = 230; w = st * n + 260; im, d = canvas(w, 500, False); ln(d, [(10, 420), (w - 10, 420)], INK, 10)
     for k in reversed(range(n)):
         p = clamp((lt - at[k]) / .4) ** 2; a = math.radians((58 if k + 1 < n else 78) * p); bx_, by = 70 + st * k + 50, 414; f = lambda u, v: (bx_ + u * math.cos(a) + v * math.sin(a), by + u * math.sin(a) - v * math.cos(a)); poly(d, [f(-50, 0), f(0, 0), f(0, 300), f(-50, 300)], PAL[k % 8] if lt >= at[k] else '#d8cdb4', INK, 6); [el(d, *f(-25, v), 9, CREAM, None) for v in (80, 150, 220)]
-        if lt >= at[k]: r = rows[k]; txt(d, (70 + st * k + 60, 462), r[0] if isinstance(r, tuple) else r, 40, (255, 255, 255), 'mm', st - 10, S, 6, INK)
+        if lt >= at[k]: r = rows[k]; txt(d, (70 + st * k + 60, 462), r[0] if isinstance(r, tuple) else r, 48, (255, 255, 255), 'mm', st - 10, S, 6, INK)
     return im
 
 
@@ -165,7 +166,7 @@ def g_cycle(P, lt, at):
     d.arc(((cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S), 0, 360, fill=rgb('#efe2c0'), width=30 * S)
     if done: a1 = -90 + sp * (done - 1) + (sp * .82 * pr(lt, at[done - 1] + .3, .5) if done == n else sp * pr(lt, at[done - 1] + .3, .5) * .5); d.arc(((cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S), -90, a1, fill=rgb('#d63a4a'), width=30 * S); a = math.radians(a1); x, y = cx + (r - 15) * math.cos(a), cy + (r - 15) * math.sin(a); u, v = -math.sin(a), math.cos(a); poly(d, [(x + u * 40, y + v * 40), (x + math.cos(a) * 36, y + math.sin(a) * 36), (x - math.cos(a) * 36, y - math.sin(a) * 36)], '#d63a4a', INK, 5)
     for k, t_ in enumerate(rows):
-        if lt >= at[k]: a = math.radians(-90 + sp * k); label(d, min(max(cx + r * math.cos(a), 165), 655), cy + r * math.sin(a), t_[0] if isinstance(t_, tuple) else t_, 44, 320, PAL[k % 8], (255, 255, 255))
+        if lt >= at[k]: a = math.radians(-90 + sp * k); label(d, min(max(cx + r * math.cos(a), 165), 655), cy + r * math.sin(a), t_[0] if isinstance(t_, tuple) else t_, 50, 320, PAL[k % 8], (255, 255, 255))
     if P.get('center'): el(d, cx, cy, 104, CREAM, INK, 6); [txt(d, (cx, cy + 50 * (j - (len(P['center'].split('\n')) - 1) / 2)), l, 46, '#b3202f', 'mm', 176, S) for j, l in enumerate(P['center'].split('\n')[:3])]
     return im
 
