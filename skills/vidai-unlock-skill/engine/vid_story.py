@@ -2,7 +2,7 @@
   items   ('pl', 'text *key word*', (x,y), size, in, out)   white on a dark box, *word* in yellow
           ('lb', 'text', (x,y), size, in, out)              dark on a cream box: names, dates, places
           ('big', 'text', (x,y), size, in, out[, 'yellow'])         one of the 3 to 5 biggest moments of a video: white on red, or dark on yellow
-          ('word', 'text', (x,y), size, in, out)            big letters without a box: one strong or sad line
+          ('word', 'text', (x,y), size, in, out)            white on a blue box: one strong or sad line (had no box before 2027-01-01: hard to read)
           ('say', 'text', (x,y), size, in, out[, 'l'|'r'])  speech bubble, l or r = the tail is on that side, above the speaker's head
           ('old', 'text', (x,y), size, in, out)             torn paper strip: an old story, news of the past
           ('grow', 'icon', (x0,y0), (x1,y1), s0, s1, from, to)   a thing that comes nearer (s0 = s1: it drives in and stops), use it in back=[...]
@@ -19,8 +19,8 @@ MIN_LIGHT = 100     # a background that is darker than this on average is lifted
 KINDS = ('pl', 'lb', 'big', 'word', 'say', 'old', 'grow')
 SLOW = 1.035        # cam='slow': the whole picture comes this much nearer during the scene, people feel it but do not notice it
 BOX = {'pl': ((27, 18, 54), (255, 255, 255), (255, 255, 255), (255, 214, 64)), 'lb': ((255, 248, 228), (42, 26, 22), (42, 26, 22), (42, 26, 22)), 'red': ((200, 32, 44), (255, 255, 255), (255, 255, 255), (255, 226, 90)), 'yellow': ((255, 205, 40), (42, 26, 22), (42, 26, 22), (176, 20, 30)),
-       'word': (None, (27, 18, 54), (255, 255, 255), (255, 214, 64)), 'say': ((255, 255, 255), (42, 26, 22), (42, 26, 22), (200, 32, 44)), 'old': ((236, 217, 174), (120, 88, 52), (62, 40, 24), (160, 30, 30))}      # box, line, text, *key word*
-SHOT = {'half': {'scale': 2.0, 'feet': 1230}, 'full': {'scale': 1.5, 'feet': 985}, 'mid': {'scale': 1.3, 'feet': 965}}
+       'word': ((24, 74, 158), (255, 255, 255), (255, 255, 255), (255, 214, 64)), 'say': ((255, 255, 255), (42, 26, 22), (42, 26, 22), (200, 32, 44)), 'old': ((236, 217, 174), (120, 88, 52), (62, 40, 24), (160, 30, 30))}      # box, line, text, *key word*
+SHOT = {'half': {'scale': 2.0, 'feet': 1230}, 'full': {'scale': 1.5, 'feet': 985}, 'mid': {'scale': 1.3, 'feet': 965}, 'same': {'scale': 1.16, 'feet': 945}}      # same = exactly the size of the host
 VC.FACES = []; VC.READ = []
 
 
@@ -40,8 +40,8 @@ def plate(text, px, kind='pl', part='all', tail='l'):
         if shape: d.polygon([(x, y + dy) for x, y in shape], fill=fill); out and d.line([(x, y + dy) for x, y in shape + shape[:2]], fill=out, width=wd, joint='curve'); return
         d.rounded_rectangle((box[0], box[1] + dy, box[2], box[3] + dy), r * (2 if kind == 'say' else 1), fill=fill, outline=out, width=wd)
         if foot: d.polygon([(x, y + dy) for x, y in tip], fill=fill); out and d.line([tip[0], tip[2], tip[1]], fill=out, width=wd, joint='curve'); d.rectangle((tip[0][0] + wd / 2, m + h + dy - 14, tip[1][0] - wd / 2, m + h + dy + 1), fill=fill)
-    if part != 'key' and kind != 'word': sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); body(ImageDraw.Draw(sh), (0, 0, 0, 130), None, 1, 14); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16))); body(ImageDraw.Draw(im), bg + (255,), line + (255,), 5 * S if kind != 'old' else 3 * S)
-    d = ImageDraw.Draw(im); st = dict(stroke_width=int(px * .11) * S, stroke_fill=line) if kind == 'word' else {}
+    if part != 'key': sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); body(ImageDraw.Draw(sh), (0, 0, 0, 130), None, 1, 14); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16))); body(ImageDraw.Draw(im), bg + (255,), line + (255,), 5 * S if kind != 'old' else 3 * S)
+    d = ImageDraw.Draw(im); st = {}
     for k, l in enumerate(L):
         x = m + (w - ws[k]) / 2
         for q, y in l:

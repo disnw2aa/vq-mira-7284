@@ -42,6 +42,23 @@ for p, v in DARK.items():
 for w in sorted(VC.WARN): ERR.append(w)
 for p, s in thin.items():
     if s >= 1: ERR.append(f'scene {p}: EMPTY SCREEN for {s:.1f} s (nothing beside the characters)')
+# --- blank moments, empty charts, size of the leaders (user rules 2027-01-01)
+SPAN = {'pl': (4, 5), 'lb': (4, 5), 'big': (4, 5), 'word': (4, 5), 'say': (4, 5), 'old': (4, 5), 'p': (5, 6), 'info': (4, 5), 'img': (2, 3), 'ic': (3, 4), 'bd': (4, 5), 'mystery': (3, 4), 'flag': (3, 4), 'flagpair': (3, 4), 'flagrow': (3, 4), 'fort': (4, 5), 'stamp': (3, 4), 'tag': (2, 3), 'write': (2, 3), 'env': (2, 3), 'glass': (2, 3)}
+_s = []
+for i, s in enumerate(V.SPECS):
+    a, b = V.SB[i], V.SB[i + 1]; iv = [(a, b) for q in s['back'] if q[0] == 'grow']
+    for q in s['items'] + [q for q in s['back'] if q[0] != 'grow']:
+        if q[0] not in SPAN: continue
+        x, y = (V.A(q[j]) if len(q) > j and q[j] is not None else None for j in SPAN[q[0]]); iv.append((a if x is None else x, b if y is None else y))
+        if q[0] == 'info' and q[2].get('at') and V.A(q[2]['at'][0]) - (x or a) > 1.2: (ERR if V.A(q[2]['at'][0]) - (x or a) > 2.5 else WRN).append(f'scene {s["p"]}: EMPTY CHART for {V.A(q[2]["at"][0]) - (x or a):.1f} s: {q[1]} is on the screen before anything is in it. Start it later and show something else of the line first')
+    c = a
+    for x, y in sorted(iv) + [(b, b)]:
+        if x - c > .9 and len(s['chars']) < 4: (ERR if x - c > 1.5 else WRN).append(f'scene {s["p"]}: BLANK for {x - c:.1f} s from t={c:.1f}: only people and the place. Put a chart, icon or text there from the spoken words')
+        c = max(c, y)
+    z = [q[5]['scale'] for q in s['chars'] if q[0] != 'host' and len(q) > 5 and q[5].get('scale')]
+    if z: _s.append(max(z) <= 1.2)
+if len(_s) > 5: print(f'LEADER SIZE  like the host in {sum(_s) / len(_s):.0%} of their scenes, bigger in the others   target about half and half')
+if len(_s) > 5 and not .3 <= sum(_s) / len(_s) <= .7: WRN.append(f'leaders are as small as the host in {sum(_s) / len(_s):.0%} of their scenes: about half (LD(..., shot=\'same\')), big in the other half')
 # --- rhythm, host, backgrounds
 def anchors(o):
     if isinstance(o, str):

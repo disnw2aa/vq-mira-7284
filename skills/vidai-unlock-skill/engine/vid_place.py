@@ -6,7 +6,7 @@ from vid_core import *
 import vid_core as VC
 from vid_info import R, el, ln, S, ez
 
-STYLES = {'card': (1570, 520), 'duo': (985, 480), 'tv': (1340, 500), 'paper': (1420, 550), 'round': (1430, 510), 'full': (960, 540)}
+STYLES = {'card': (1570, 520), 'duo': (985, 480), 'tv': (1340, 500), 'paper': (1420, 550), 'round': (1430, 468), 'full': (960, 540)}
 SHOTS = {'normal': {}, 'close': {'scale': 2.15, 'feet': 1185}, 'small': {'scale': .84}}
 
 

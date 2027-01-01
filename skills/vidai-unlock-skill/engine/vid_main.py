@@ -84,6 +84,7 @@ def shrink(im, zw):
 
 
 CUR = 0; ZONE = None
+LAYOUT = {'down': 40}      # user rule 2027-01-01: texts not too near the top edge, less empty floor at the bottom: the whole scene sits this much lower. 0 = the old place
 CAMERA = {'calm': True}      # calm = the camera stands still unless a scene asks for a move. False = the old slow zoom in every scene
 VISIBLE = set()          # what kind of content is on screen now: picture / info / cartoon (read by analyze.py)
 
@@ -235,7 +236,7 @@ def HS(x=400, look='host', speak=True, a=None, pose=None, shot='normal', **ex):
 
 
 def LD(look, x, pose=None, a=None, shot='half', **ex):
-    """a leader or story person who fills the screen: shot = half (from the belt up) | full (whole body) | mid"""
+    """a leader or story person who fills the screen: shot = half (from the belt up) | full (whole body) | mid | same (the size of the host)"""
     return (look, x, pose, False, a, {**ST.SHOT[shot], **ex})
 
 
@@ -257,7 +258,7 @@ def DUO(left=360, right=1560, swap=False, near=False, girl=None, boy=None, **ex)
 
 
 cream, gold, red, dark, green, blue, white, teal, chalk = 'cream', 'gold', 'red', 'dark', 'green', 'blue', 'white', 'teal', 'chalk'
-_ns = dict(HOST=HOST, PEOPLE_IN_SCRIPT=PEOPLE_IN_SCRIPT, PLACES_IN_SCRIPT=PLACES_IN_SCRIPT, FLAGS_IN_SCRIPT=FLAGS_IN_SCRIPT, OBJECTS_IN_SCRIPT=OBJECTS_IN_SCRIPT, newflag=VFL.newflag, newsym=VFL.VS.newsym, symkit=VFL.VS, MYSTERY=MYSTERY, folk=folk, man=man, newbg=newbg, newicon=newicon, K=KIT, math=math, Snd=Snd, SOUND=SOUND, Sc=Sc, HS=HS, LD=LD, CAMERA=CAMERA, DUO=DUO, IMGS=IMGS, cast=cast, cream=cream, gold=gold, red=red, dark=dark, green=green, blue=blue, white=white, teal=teal, chalk='chalk')
+_ns = dict(HOST=HOST, PEOPLE_IN_SCRIPT=PEOPLE_IN_SCRIPT, PLACES_IN_SCRIPT=PLACES_IN_SCRIPT, FLAGS_IN_SCRIPT=FLAGS_IN_SCRIPT, OBJECTS_IN_SCRIPT=OBJECTS_IN_SCRIPT, newflag=VFL.newflag, newsym=VFL.VS.newsym, symkit=VFL.VS, MYSTERY=MYSTERY, folk=folk, man=man, newbg=newbg, newicon=newicon, K=KIT, math=math, Snd=Snd, SOUND=SOUND, Sc=Sc, HS=HS, LD=LD, CAMERA=CAMERA, LAYOUT=LAYOUT, DUO=DUO, IMGS=IMGS, cast=cast, cream=cream, gold=gold, red=red, dark=dark, green=green, blue=blue, white=white, teal=teal, chalk='chalk')
 # items made for earlier videos and saved on GitHub: every file has its own names, so they cannot disturb each other or the scenes
 for _g in sorted(__import__('glob').glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'saved', '*.py'))): exec(compile(open(_g, encoding='utf8').read(), _g, 'exec'), {**_ns, 'newdress': VD.newdress})
 _f = os.environ['VID_SCENES']; exec(compile(open(_f, encoding='utf8').read(), _f, 'exec'), _ns)
@@ -302,6 +303,16 @@ def _vig():
 
 
 def draw_scene(i, t):
+    """the scene, moved down a little (LAYOUT). A scene with a picture over the whole screen stays where it is"""
+    fr = draw_scene0(i, t); d = int(LAYOUT['down'])
+    if d <= 0 or any(q[0] == 'img' and q[4] == 'full' for q in SPECS[i]['items']): return fr
+    a = np.asarray(fr); top = cv2.GaussianBlur(np.repeat(a[2:3], d, 0), (9, 1), 0); out = np.concatenate([top, a[:H - d]], 0)
+    if VC.REC is not None:
+        f = lambda r: (r[0], r[1] + d, r[2], min(r[3] + d, max(r[3], 1040))) + tuple(r[4:]); VC.REC[:] = [f(r) for r in VC.REC]; VC.FACES[:] = [f(r) for r in VC.FACES]
+    return Image.fromarray(out)
+
+
+def draw_scene0(i, t):
     global ZONE, CUR
     CUR = i; sp = SPECS[i]; lt = t - SB[i]; p = lt / max(SB[i + 1] - SB[i], .1); fr = background(sp['bg'], max(lt, 0), p, sp['z'][0], sp['z'][1], sp['cx']); n = sp['bg'].split('@')[0]; VISIBLE.clear(); fr = ST.world(fr, sp['bg'], sp['soft']); keep = VC.REC
     if keep is not None: VC.FACES.clear(); VC.READ.clear()

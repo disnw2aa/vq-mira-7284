@@ -1,10 +1,10 @@
 """Small sound effects, all generated here (no downloads, no copyright). The voice ALWAYS stays on top:
-peak of an effect <= 10% of the voice level while he speaks and <= 18% in a pause. build() measures this and stops if it is broken.
+every sound has the same loudness, peak <= 20% of the voice level while he speaks and <= 30% in a pause, and the voice at least 14 dB louder (user rule 2027-01-01: more sounds). build() measures this and stops if it is broken.
   python3 sound.py            -> prints the sound plan and writes sound_mix.wav
 In scenes.py:  SOUND['mode'] = 'off' | 'auto' | 'manual'      Snd('ding', 'T12.3')"""
 import math, sys, wave
 import numpy as np
-SR = 48000; SPEAK, PAUSE = .10, .18; GAP = 9.0; PER_MIN = 4; FIRST = 5.0; NEAR = 4.5; WHOOSH = 45.0      # NEAR = pause beside a sound of the story (crowd, lorry), WHOOSH = pause between two whooshes
+SR = 48000; SPEAK, PAUSE = .20, .30; GAP = 3.6; PER_MIN = 9; FIRST = .5; NEAR = 3.6; WHOOSH = 16.0      # NEAR = pause beside a sound of the story (crowd, lorry), WHOOSH = pause between two whooshes
 STORY = {'lorry': 'truck', 'bus': 'truck', 'car': 'truck'}      # a thing that is big on the screen brings its own sound
 rng = np.random.default_rng(8)
 
@@ -15,7 +15,12 @@ def band(x, lo, hi): f = np.fft.rfftfreq(len(x), 1 / SR); X = np.fft.rfft(x); X[
 def norm(x): n = min(len(x) // 4, 480); x = x.copy(); x[-n:] *= np.linspace(1, 0, n); x[:48] *= np.linspace(0, 1, 48); return x / (np.abs(x).max() + 1e-9)
 
 
+EVEN = .30
 def make(n):
+    x = make0(n); h = SR // 100; m = len(x) // h; r = np.sqrt((x[:m * h].reshape(m, h) ** 2).mean(1)).max(); return np.clip(x * EVEN / r, -1, 1)
+
+
+def make0(n):
     if n == 'whoosh': t = tt(.55); e = np.sin(np.pi * t / .55) ** 2; return norm((band(noise(.55), 300, 1600) * (1 - t / .55) + band(noise(.55), 900, 5200) * t / .55) * e)
     if n == 'pop': t = tt(.12); return norm(np.sin(2 * np.pi * (320 * t + 2300 * t * t)) * np.exp(-t * 32))
     if n == 'ding': t = tt(1.3); return norm(sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in ((1046, 1, 3.6), (2093, .5, 5), (3140, .22, 8))))
@@ -40,11 +45,11 @@ def make(n):
 
 
 NAMES = ['whoosh', 'pop', 'ding', 'stamp', 'paper', 'crack', 'coins', 'tick', 'tada', 'marker', 'rise', 'cheer', 'thud', 'click', 'crowd', 'truck', 'horn']
-INFO = {'coins': 'coins', 'split': 'coins', 'domino': 'thud', 'race': 'cheer', 'breaking': 'whoosh', 'paper': 'paper', 'gauge': 'rise', 'count': 'ding', 'assembly': 'ding', 'scale': 'thud', 'beforeafter': 'ding'}
+INFO = {'coins': 'coins', 'split': 'coins', 'domino': 'thud', 'race': 'cheer', 'breaking': 'whoosh', 'paper': 'paper', 'gauge': 'rise', 'count': 'ding', 'assembly': 'ding', 'scale': 'thud', 'beforeafter': 'ding', 'cards': 'pop', 'people': 'pop', 'cal': 'paper', 'clip': 'marker', 'timeline': 'click', 'flow': 'whoosh', 'vs': 'click', 'bars': 'rise', 'cols': 'rise', 'tug': 'thud', 'chat': 'pop', 'map': 'ding', 'table': 'click', 'battery': 'rise', 'waffle': 'tick'}
 
 
 def plan(V):
-    """few sounds on the biggest moments only, never in a sad scene"""
+    """small sounds with what appears on the screen, one at a time, never in a sad scene"""
     if V.SOUND.get('mode') == 'off': return []
     man = [(V.A(a), n, v, 99) for n, a, v in V.SND]
     if V.SOUND.get('mode') == 'manual': return sorted(man)
@@ -58,6 +63,10 @@ def plan(V):
             if q[0] == 'grow' and q[1].split(':')[-1] in STORY: c.append((V.A(q[6]) + .2, STORY[q[1].split(':')[-1]], 1, 6))
         for q in s['items']:
             k = q[0]
+            if k in ('pl', 'lb', 'say', 'old') and q[4] is not None: c.append((V.A(q[4]), {'pl': 'pop', 'lb': 'click', 'say': 'pop', 'old': 'paper'}[k], 1, 2 if k != 'lb' else 1))
+            elif k in ('flag', 'flagpair'): c.append((V.A(q[3]), 'whoosh', .8, 3))
+            elif k == 'img': c.append((V.A(q[2]), 'paper' if q[4] == 'paper' else 'whoosh', .8, 4))
+            elif k == 'ic': c.append((V.A(q[3]), 'ding' if q[1] in ('bell', 'goldkey') else 'pop', 1, 4))
             if k == 'big': c.append((V.A(q[4]), 'thud', 1, 5))
             elif k == 'stamp': c.append((V.A(q[3]) + .12, 'stamp', 1, 8))
             elif k == 'env' and len(q) > 4 and q[4]: c.append((V.A(q[4]), 'paper', 1, 9)); c.append((V.A(q[4]) + .75, 'tada', 1, 10))
@@ -68,7 +77,7 @@ def plan(V):
             elif k == 'crack': c.append((V.A(q[1]), 'crack', 1, 9))
             elif k == 'write': c.append((V.A(q[1][0][3]), 'marker', .8, 3))
             elif k == 'glass': c.append((V.A(q[2]), 'tick', 1, 5))
-            elif k == 'info' and q[1] in INFO: P = q[2]; c.append((V.A(P['at'][-1]) if P.get('at') else V.A(q[4]) + .2, INFO[q[1]], 1, 4))
+            elif k == 'info': P = q[2]; c.append((V.A(P['at'][-1]) if P.get('at') else V.A(q[4]) + .2, INFO.get(q[1], 'ding'), 1, 4))
     out = []; cap = max(2, round(PER_MIN * V.DUR / 60))
     far = lambda a, b: WHOOSH if a[1] == b[1] == 'whoosh' else NEAR if {a[1], b[1]} & {'crowd', 'truck', 'horn'} else GAP
     for a in sorted(c, key=lambda a: (-a[3], a[0])):

@@ -21,7 +21,7 @@ Infographics, board writing and acting cartoon people carry the video. Picture c
    - **Double:** both voices (girl = Leda, boy = Brio, one audio each; if a voice comes in pieces, all pieces in order) and the **join map** (the F1 / M1 list from the script writer).
    - Optional, in the same message: another channel name for the greeting and ending (default விடை Unlock, spoken "விடை அன்லாக்") and the main person's name.
 
-**Fixed defaults, never ask (user rule 2026-12-28):** small sounds = few (`SOUND['mode'] = 'auto'`), and the full video directly, no sample frames sent to him first. Do it another way only when he says so himself. You still look at your own stills and sheets before rendering (guide section 9).
+**Fixed defaults, never ask (user rule 2026-12-28):** small sounds by themselves (`SOUND['mode'] = 'auto'`, about 8 in a minute, the voice always much louder), and the full video directly, no sample frames sent to him first. Do it another way only when he says so himself. You still look at your own stills and sheets before rendering (guide section 9).
 
 Skip what he already answered. Time the voice with fast Whisper first (Single: `engine/sync.py`, guide section 1. Double: `engine/join.py`, guide section 1b). Then do guide sections 1 to 4b and plan the scenes. Say in one line which question the video carries and where it is answered; if the script does not ask or answer it, suggest 2 or 3 short lines to record (guide 4b) before the picture prompts. Do NOT render yet.
 
@@ -95,7 +95,7 @@ Prompt rules: one clear subject per picture, simple background, no text inside. 
 IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full')], 32: [('a12', 'S32', 'E33', 'duo'), ('a13', 'S33', 'E33', 'duo')], 41: [('b03', 'S41', 'E42', 'tv')]})
 # first phrase of the scene : [(picture, in, out, style[, (x, y)])]     style: card duo tv paper round full
 ```
-- Places come with the style (written for a host on the left): card (1570,520), duo (985,480) and (1500,505), tv (1340,500), paper (1420,550), round (1430,510). `side='R'` in `Sc(...)` moves picture and host to the other side. A fifth value `(x, y)` sets another place.
+- Places come with the style (written for a host on the left): card (1570,520), duo (985,480) and (1500,505), tv (1340,500), paper (1420,550), round (1430,468) with its name at y 790. `side='R'` in `Sc(...)` moves picture and host to the other side. A fifth value `(x, y)` sets another place.
 - While a picture shows, pills, icons, badges and infographics move into the free space between host and picture and wrap by themselves. A pill written straight under a picture stays there as its name. With `duo` put pills over the pictures (y 80 to 110): nothing to read goes below y 864. Host x 330 to 380, infographics `'w': 680` or less.
 - `full` hides the host and people; heading and pills stay on top. A tall picture used as `full` is shown in the middle on a soft background, so prefer the wide set.
 - `env`, `fort`, all flag items, `stamp`, `glass` do not make room by themselves: keep them clear of the picture.
