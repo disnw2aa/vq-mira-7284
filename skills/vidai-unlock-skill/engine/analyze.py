@@ -92,6 +92,22 @@ if not only and tot > 30:
     first = [c[5] for c in V.SPECS[0]['chars'] if c[0] in ('host', 'girl', 'boy') and len(c) > 5]
     if not any(e.get('face', 'normal') != 'normal' or any(V.A(q[0]) < 3 for q in e.get('faces', [])) for e in first): WRN.append('HOOK: the host has no strong emotion in the first 3 seconds')
     if len(set(hf)) < (4 if tot > 150 else 2): WRN.append(f'the host uses only {len(set(hf))} different faces: change the face with the story')
+# --- light zoom and big boxes: only where they help
+sz = [s.get('cam') == 'slow' for s in V.SPECS]; nb = sum(q[0] == 'big' for s in V.SPECS for q in s['items'])
+for i, s in enumerate(V.SPECS):
+    if sz[i] and any(q[0] in ('info', 'write') for q in s['items']): ERR.append(f'scene {s["p"]}: cam=\'slow\' with a chart, map or board: it must stand still to be read')
+    if i and sz[i] and sz[i - 1]: ERR.append(f'scene {s["p"]}: cam=\'slow\' two scenes in a row')
+if V.DUR > 60 and not only:
+    print(f'LIGHT ZOOM {sum(sz)} of {len(sz)} scenes ({sum(sz) / len(sz):.0%}, about 15-28%)   BIG BOXES {nb} (at most 5)')
+    if not .10 <= sum(sz) / len(sz) <= .30: WRN.append(f'light zoom in {sum(sz) / len(sz):.0%} of the scenes: about 1 of 4 is best, for a long talk, a sad or serious line, or the wait before an answer')
+    tk = collections.Counter(q[0] for s in V.SPECS for q in s['items'] if q[0] in ('pl', 'lb', 'big', 'word', 'say', 'old')); print('TEXT STYLES', '  '.join(f'{k} x{v}' for k, v in tk.most_common()))
+    run = 0
+    for s in V.SPECS:
+        st = {q[0] for q in s['items'] if q[0] in tk} - {'lb'}
+        if len(st) > 2: WRN.append(f'scene {s["p"]}: {len(st)} text styles in one scene: 1 or 2 are enough')
+        run = run + 1 if st == {'pl'} else 0
+        if run == 4: WRN.append(f'scene {s["p"]}: the dark box 4 scenes in a row: use word, say or old where it fits')
+    if nb > 5: ERR.append(f'{nb} big boxes: at most 5, or they are not special')
 # --- the host, the charts and the pictures change their place
 import vid_place as PL
 def bucket(x): return 'left' if x < 780 else 'right' if x > 1140 else 'middle'
@@ -185,8 +201,8 @@ for i, s in enumerate(V.SPECS):
         if q[0] in ('info', 'write'):
             has = True; got = out(q[5] if q[0] == 'info' else q[3]) - V.done_at(q); hold.append(got); name = 'board' if q[0] == 'write' else q[1]
             need = 1.5 if hook else 3.5 if q[0] == 'write' else 3 if q[1] in SMALL or len(q[2].get('at', [])) <= 2 else 4; quick(s['p'], f'{name} after it is complete', got, need) if got < need else None
-        elif q[0] in ('p', 'tag', 'pl', 'lb'):
-            t0, t1 = (q[5], q[6]) if q[0] == 'p' else (q[4], q[5]) if q[0] in ('pl', 'lb') else (q[2], q[3]); got = out(t1) - V.A(t0); need = 1.3 if hook or end else 2.5 if len(str(q[1]).split()) <= 3 else 3.5; nt += 1; quick(s['p'], f'text "{q[1]}"', got, need) if got < need else None
+        elif q[0] in ('p', 'tag', 'pl', 'lb', 'big', 'word', 'say', 'old'):
+            t0, t1 = (q[5], q[6]) if q[0] == 'p' else (q[4], q[5]) if q[0] in ('pl', 'lb', 'big', 'word', 'say', 'old') else (q[2], q[3]); got = out(t1) - V.A(t0); need = 1.3 if hook or end else 2.5 if len(str(q[1]).split()) <= 3 else 3.5; nt += 1; quick(s['p'], f'text "{q[1]}"', got, need) if got < need else None
     if b - a < 6 and not hook and not end: (ERR if b - a < 5 else WRN).append(f'scene {s["p"]}: only {b - a:.1f} s long, join it with the next one (at least 6 s)')
     if b - a > (16 if has else 12): WRN.append(f'scene {s["p"]}: {b - a:.1f} s in one place is long: give it a new picture, face or a mark, or cut it')
     if nt > 5: WRN.append(f'scene {s["p"]}: {nt} texts, at most 4 and a heading')

@@ -1,6 +1,10 @@
 """Story look, added on top of the old engine (nothing old is replaced). Used by vid_main.py:
   items   ('pl', 'text *key word*', (x,y), size, in, out)   white on a dark box, *word* in yellow
           ('lb', 'text', (x,y), size, in, out)              dark on a cream box: names, dates, places
+          ('big', 'text', (x,y), size, in, out[, 'yellow'])         one of the 3 to 5 biggest moments of a video: white on red, or dark on yellow
+          ('word', 'text', (x,y), size, in, out)            big letters without a box: one strong or sad line
+          ('say', 'text', (x,y), size, in, out[, 'l'|'r'])  speech bubble, l or r = the tail is on that side, above the speaker's head
+          ('old', 'text', (x,y), size, in, out)             torn paper strip: an old story, news of the past
           ('grow', 'icon', (x0,y0), (x1,y1), s0, s1, from, to)   a thing that comes nearer (s0 = s1: it drives in and stops), use it in back=[...]
   Sc(..., cam=..., soft=6, back=[...], crowd=830, light=[...])
   LD('seeman', 430)   a leader, big (half body). LD('seeman', 430, shot='full') = whole body, bigger than normal"""
@@ -12,7 +16,10 @@ from vid_core import *
 import vid_core as VC
 SAFE = 864          # nothing to read below this line: the time line and the subtitles of YouTube are there (bottom 20%)
 MIN_LIGHT = 100     # a background that is darker than this on average is lifted a little
-KINDS = ('pl', 'lb', 'grow')
+KINDS = ('pl', 'lb', 'big', 'word', 'say', 'old', 'grow')
+SLOW = 1.035        # cam='slow': the whole picture comes this much nearer during the scene, people feel it but do not notice it
+BOX = {'pl': ((27, 18, 54), (255, 255, 255), (255, 255, 255), (255, 214, 64)), 'lb': ((255, 248, 228), (42, 26, 22), (42, 26, 22), (42, 26, 22)), 'red': ((200, 32, 44), (255, 255, 255), (255, 255, 255), (255, 226, 90)), 'yellow': ((255, 205, 40), (42, 26, 22), (42, 26, 22), (176, 20, 30)),
+       'word': (None, (27, 18, 54), (255, 255, 255), (255, 214, 64)), 'say': ((255, 255, 255), (42, 26, 22), (42, 26, 22), (200, 32, 44)), 'old': ((236, 217, 174), (120, 88, 52), (62, 40, 24), (160, 30, 30))}      # box, line, text, *key word*
 SHOT = {'half': {'scale': 2.0, 'feet': 1230}, 'full': {'scale': 1.5, 'feet': 985}, 'mid': {'scale': 1.3, 'feet': 965}}
 VC.FACES = []; VC.READ = []
 
@@ -21,15 +28,29 @@ def smooth(k): k = clamp(k); return k * k * (3 - 2 * k)
 
 
 @lru_cache(300)
-def plate(text, px, dark=True):
+def plate(text, px, kind='pl', part='all', tail='l'):
+    """part = all | base (without the *key words*) | key (only them): the key word pops in a moment later"""
     S = 2; F = fnt(px * S); L = [[(q, j % 2) for j, q in enumerate(l.split('*')) if q] for l in text.split('\n')]; ws = [sum(F.getlength(q) for q, _ in l) for l in L]; lh = int(px * 1.36 * S)
-    w = int(max(ws)) + int(px * 1.15) * S; h = lh * len(L) + int(px * .42) * S; m = 24 * S; r = int(px * .38) * S; box = (m, m, m + w, m + h)
-    im = Image.new('RGBA', (w + 2 * m, h + 2 * m), (0, 0, 0, 0)); sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((m, m + 14, m + w, m + h + 14), r, fill=(0, 0, 0, 130)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
-    d = ImageDraw.Draw(im); ink = (42, 26, 22, 255); d.rounded_rectangle(box, r, fill=(27, 18, 54, 255) if dark else (255, 248, 228, 255), outline=(255, 255, 255, 255) if dark else ink, width=10)
+    w = int(max(ws)) + int(px * 1.15) * S; h = lh * len(L) + int(px * .42) * S; m = 24 * S; r = int(px * .38) * S; box = (m, m, m + w, m + h); foot = 46 * S if kind == 'say' else 0
+    im = Image.new('RGBA', (w + 2 * m, h + 2 * m + foot), (0, 0, 0, 0)); bg, line, ink, key = BOX[kind]; shape = None
+    if kind == 'say': x = m + w * (.24 if tail == 'l' else .76); k = -1 if tail == 'l' else 1; tip = [(x - 26 * S, m + h - 8), (x + 26 * S, m + h - 8), (x + k * 30 * S, m + h + 40 * S)]
+    if kind == 'old':
+        rn = random.Random(text); n = max(8, w // 46); top = [(m + w * a / n, m + rn.randrange(0, 9 * S)) for a in range(n + 1)]; bot = [(m + w * a / n, m + h - rn.randrange(0, 9 * S)) for a in range(n, -1, -1)]; shape = top + bot
+    def body(d, fill, out, wd, dy=0):
+        if shape: d.polygon([(x, y + dy) for x, y in shape], fill=fill); out and d.line([(x, y + dy) for x, y in shape + shape[:2]], fill=out, width=wd, joint='curve'); return
+        d.rounded_rectangle((box[0], box[1] + dy, box[2], box[3] + dy), r * (2 if kind == 'say' else 1), fill=fill, outline=out, width=wd)
+        if foot: d.polygon([(x, y + dy) for x, y in tip], fill=fill); out and d.line([tip[0], tip[2], tip[1]], fill=out, width=wd, joint='curve'); d.rectangle((tip[0][0] + wd / 2, m + h + dy - 14, tip[1][0] - wd / 2, m + h + dy + 1), fill=fill)
+    if part != 'key' and kind != 'word': sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); body(ImageDraw.Draw(sh), (0, 0, 0, 130), None, 1, 14); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16))); body(ImageDraw.Draw(im), bg + (255,), line + (255,), 5 * S if kind != 'old' else 3 * S)
+    d = ImageDraw.Draw(im); st = dict(stroke_width=int(px * .11) * S, stroke_fill=line) if kind == 'word' else {}
     for k, l in enumerate(L):
         x = m + (w - ws[k]) / 2
-        for q, y in l: d.text((x, m + int(px * .21) * S + lh * (k + .5)), q, font=F, fill=((255, 214, 64) if y else (255, 255, 255)) if dark else ink, anchor='lm'); x += F.getlength(q)
+        for q, y in l:
+            if part == 'all' or (part == 'key') == bool(y): d.text((x, m + int(px * .21) * S + lh * (k + .5)), q, font=F, fill=key if y else ink, anchor='lm', **st)
+            x += F.getlength(q)
     return im.resize((im.width // S, im.height // S), Image.LANCZOS)
+
+
+POP = (.2, .24)      # the *key word* comes .2 s after the box and pops for .24 s
 
 
 def draw(M, fr, t, q):
@@ -43,7 +64,10 @@ def draw(M, fr, t, q):
         fr.paste(im, (int(x0 + (x1 - x0) * g - im.width / 2), int(y0 + (y1 - y0) * g + 2 * math.sin(t * 23) - im.height / 2)), im); return
     _, text, (x, y), px, a, b = q[:6]; u = t - M.A(a); e = M.A(b)
     if u < 0 or (e is not None and t > e + .2): return
-    f = 1 - (1 - clamp(u / .26)) ** 3; al = clamp(u / .16) * (1 - clamp((t - e) / .2) if e is not None else 1); im = plate(text, px, q[0] == 'pl'); note(text.replace('*', ''), px); s = .9 + .1 * f; yy = y + 34 * (1 - f)
+    f = 1 - (1 - clamp(u / .26)) ** 3; al = clamp(u / .16) * (1 - clamp((t - e) / .2) if e is not None else 1); x6 = q[6] if len(q) > 6 and q[6] else None; K = (x6 or 'red') if q[0] == 'big' else q[0]; tl = x6 or 'l'; pop = '*' in text and u < sum(POP); im = plate(text, px, K, 'base' if pop else 'all', tl)
+    if pop and u > POP[0]:
+        y_ = clamp((u - POP[0]) / POP[1]); key = plate(text, px, K, 'key', tl); bb = key.getbbox(); z = 1 + .15 * math.sin(math.pi * y_) * (1 - y_ * .5); cut = key.crop(bb); cut = cut.resize((max(1, int(cut.width * z)), max(1, int(cut.height * z))), Image.BILINEAR); cut.putalpha(cut.getchannel('A').point(lambda v: int(v * clamp(y_ / .35)))); im = im.copy(); big = Image.new('RGBA', im.size, (0, 0, 0, 0)); big.paste(cut, (int((bb[0] + bb[2] - cut.width) / 2), int((bb[1] + bb[3] - cut.height) / 2))); im.alpha_composite(big)
+    note(text.replace('*', ''), px); s = .9 + .1 * f; yy = y + 34 * (1 - f)
     if s < .999: im = im.resize((int(im.width * s), int(im.height * s)), Image.BILINEAR)
     if al < .99: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * al)))
     fr.paste(im, (int(x - im.width / 2), int(yy - im.height / 2)), im)
@@ -91,10 +115,10 @@ def crowd_front():
 
 
 def camera(M, fr, sp, t, a0, a1):
-    """cam=None still | ('S12', 1.12, x, y) goes nearer from this word on, slowly, and stays | ('wide', 1.18, x, y) opens a new place from near to wide"""
+    """cam=None still | 'slow' a very light zoom during the whole scene, for about 1 of 4 scenes | ('S12', 1.12, x, y) goes nearer from this word on, slowly, and stays | ('wide', 1.18, x, y) opens a new place from near to wide"""
     c = sp.get('cam')
     if not c: return fr
-    a, z, x, y = c; k = 1 - smooth((t - a0) / min(3.5, a1 - a0)) if a == 'wide' else smooth((t - M.A(a)) / 2.6); z = 1 + (z - 1) * k
+    a, z, x, y = ('slow', SLOW, W / 2, H * .46) if c == 'slow' else c; k = smooth((t - a0) / (a1 - a0)) if a == 'slow' else 1 - smooth((t - a0) / min(3.5, a1 - a0)) if a == 'wide' else smooth((t - M.A(a)) / 2.6); z = 1 + (z - 1) * k
     if z < 1.0005: return fr
     w, h = W / z, H / z; x0 = clamp((x - w / 2) / (W - w)) * (W - w); y0 = clamp((y - h / 2) / (H - h)) * (H - h)
     if VC.REC is not None:

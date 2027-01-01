@@ -85,13 +85,13 @@ def picture(fr, t, name, a, b, style, pos):
 
 
 # ---------------------------------------------------------------- the other side of the screen
-POS = {'mark': 1, 'p': 2, 'pl': 2, 'lb': 2, 'ic': 2, 'bd': 3, 'info': 3, 'env': 1, 'fort': 3, 'flag': 2, 'flagup': 2, 'flagpair': 2, 'flagrow': 2, 'glass': 1, 'glow': 1, 'spark': 1, 'mystery': 2}
+POS = {'mark': 1, 'p': 2, 'pl': 2, 'lb': 2, 'big': 2, 'word': 2, 'say': 2, 'old': 2, 'ic': 2, 'bd': 3, 'info': 3, 'env': 1, 'fort': 3, 'flag': 2, 'flagup': 2, 'flagpair': 2, 'flagrow': 2, 'glass': 1, 'glow': 1, 'spark': 1, 'mystery': 2}
 STICK = {'stamp': 2, 'ring': 1, 'flagpin': 2}      # these lie on a chart: they keep their distance to the chart
 
 
 def mirror(sp):
     """host to the right, content to the left. The content keeps its own left-to-right order (before / after, 1 2 3), text and charts are never turned"""
-    if sp.get('back') or sp.get('light') or sp.get('cam'): raise ValueError(f"scene {sp['p']}: side='R' does not work together with back, light or cam: write the places by hand (host x 1490 = right)")
+    if sp.get('back') or sp.get('light') or sp.get('cam') not in (None, 'slow'): raise ValueError(f"scene {sp['p']}: side='R' does not work together with back, light or cam: write the places by hand (host x 1490 = right)")
     flip = bool(sp.get('zone')); xs = []; far = lambda x: x < 0 or x > W
     for q in sp['items']:
         k = q[0]

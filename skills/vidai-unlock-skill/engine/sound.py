@@ -4,7 +4,8 @@ peak of an effect <= 10% of the voice level while he speaks and <= 18% in a paus
 In scenes.py:  SOUND['mode'] = 'off' | 'auto' | 'manual'      Snd('ding', 'T12.3')"""
 import math, sys, wave
 import numpy as np
-SR = 48000; SPEAK, PAUSE = .10, .18; GAP = 9.0; PER_MIN = 3; FIRST = 5.0
+SR = 48000; SPEAK, PAUSE = .10, .18; GAP = 9.0; PER_MIN = 4; FIRST = 5.0; NEAR = 4.5; WHOOSH = 45.0      # NEAR = pause beside a sound of the story (crowd, lorry), WHOOSH = pause between two whooshes
+STORY = {'lorry': 'truck', 'bus': 'truck', 'car': 'truck'}      # a thing that is big on the screen brings its own sound
 rng = np.random.default_rng(8)
 
 
@@ -50,10 +51,15 @@ def plan(V):
     c = list(man)
     for i, s in enumerate(V.SPECS):
         if s['bg'].split('@')[0] == 'rain' or any(q[0] == 'ic' and q[1] == 'ribbon' for q in s['items']) or any(len(q) > 5 and (q[5] or {}).get('face') in ('sad', 'crying') for q in s['chars']): continue      # sad = silent
-        if s['trans'] in ('up', 'flash') and i: c.append((V.SB[i] - .28, 'whoosh', 1, 1))
+        if s['trans'] in ('up', 'flash') and i: c.append((V.SB[i] - .28, 'whoosh', 1, 2))
+        elif i and s['trans'] != 'fade' and s['bg'].split('@')[0] != V.SPECS[i - 1]['bg'].split('@')[0] and not s['bg'].startswith('wb-'): c.append((V.SB[i] - .28, 'whoosh', .8, 1))      # the story goes to a new place
+        if s.get('crowd'): c.append((V.SB[i] + .1, 'crowd', 1, 6))
+        for q in s.get('back') or []:
+            if q[0] == 'grow' and q[1].split(':')[-1] in STORY: c.append((V.A(q[6]) + .2, STORY[q[1].split(':')[-1]], 1, 6))
         for q in s['items']:
             k = q[0]
-            if k == 'stamp': c.append((V.A(q[3]) + .12, 'stamp', 1, 8))
+            if k == 'big': c.append((V.A(q[4]), 'thud', 1, 5))
+            elif k == 'stamp': c.append((V.A(q[3]) + .12, 'stamp', 1, 8))
             elif k == 'env' and len(q) > 4 and q[4]: c.append((V.A(q[4]), 'paper', 1, 9)); c.append((V.A(q[4]) + .75, 'tada', 1, 10))
             elif k == 'mystery' and len(q) > 5:
                 if q[5].get('open'): c.append((V.A(q[5]['open']) + .3, 'tada', 1, 10))
@@ -64,9 +70,10 @@ def plan(V):
             elif k == 'glass': c.append((V.A(q[2]), 'tick', 1, 5))
             elif k == 'info' and q[1] in INFO: P = q[2]; c.append((V.A(P['at'][-1]) if P.get('at') else V.A(q[4]) + .2, INFO[q[1]], 1, 4))
     out = []; cap = max(2, round(PER_MIN * V.DUR / 60))
+    far = lambda a, b: WHOOSH if a[1] == b[1] == 'whoosh' else NEAR if {a[1], b[1]} & {'crowd', 'truck', 'horn'} else GAP
     for a in sorted(c, key=lambda a: (-a[3], a[0])):
         pair = a[1] == 'tada' and any(b[1] == 'paper' and abs(b[0] - a[0]) < 1 for b in out)
-        if a[3] < 99 and (len(out) >= cap and not pair or a[0] < FIRST or a[0] > V.DUR - 1 or any(abs(a[0] - b[0]) < GAP for b in out) and not pair): continue
+        if a[3] < 99 and (len(out) >= cap and not pair or a[0] < FIRST or a[0] > V.DUR - 1 or any(abs(a[0] - b[0]) < far(a, b) for b in out) and not pair): continue
         out.append(a)
     return sorted(out)
 
