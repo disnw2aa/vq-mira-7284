@@ -22,9 +22,9 @@ The skill holds the instructions and the small engine, so it also works when Git
 1. **Topics.** He asks for topics (or just starts the skill): give 10, made from the three kinds in "Topics", he picks one. He may also bring his own topic, script or audio.
 2. **Script.** Send the finished Tamil script, speaking style and voice, ready to copy, in the chat only. Never as a file.
 3. **Audio.** He makes it in Google AI Studio (Gemini 3.8 TTS) and uploads it.
-4. **Questions,** once, as one tappable card, only what he has not said: channel ("விதை 3D | Vithai 3D" @vithai3d, "Vishayam Enna" @vishayamenna, or another name), and "Sample pictures first" or "Direct HTML". Audio and script of his own: also ask "Proceed as it is" or "Rewrite in our style", with its length.
+4. **Questions,** once, as one tappable card, only what he has not said: channel ("விதை 3D | Vithai 3D" @vithai3d, "Vishayam Enna" @vishayamenna, "Tamilclipstar", or another name), and "Sample pictures first" or "Direct HTML". Audio and script of his own: also ask "Proceed as it is" or "Rewrite in our style", with its length.
 5. **Video.** Say the expected minutes. Build, check, fix. Send **one HTML file** with SendUserFile: two buttons, Fast Draft 480p and Full Export 1080p. He exports in his browser. Never render the MP4 here unless he asks: it wastes time.
-6. **After the video** send 3 titles (Tamil + English mix, best one marked), description with hashtags, one thumbnail prompt as text, and the minutes it really took. A thumbnail picture only when he asks.
+6. **Title and description, mandatory, without being asked:** in the same reply as the HTML, as in "Title and description" below. The video is not finished without them. Also say the minutes it really took. A thumbnail prompt or picture only when he asks.
 7. He sends a correction: change only that, build again, next version number in the name (v2, v3).
 When he says how this skill should change, only answer; change it when he says "update".
 
@@ -171,7 +171,26 @@ events.py with few sounds, recorded ones first: `put(8.2, real('unlock_1'), .2)`
 Then send the HTML. Tell him: make the Fast Draft first, note the times that need a fix, then the Full Export; Chrome on a computer is best. Say what was not checked: sound by ear, and playing on his own device.
 Source: the story is kept inside the HTML (script tag id "source"), so a later chat can go on from that file.
 
+### Title and description (always with the HTML; user, 2027-01-01)
+Read the script again first: every fact comes from it. Everything is in Tamil | English mix, each text in its own copy block, in this order:
+1. **Title**, the best one: `Tamil hook | Short English line #shorts`. Tamil first, because a phone cuts the end. The Tamil part is the strange act of the hook, with its number, and leaves one open question. At most 100 characters with everything, one emoji.
+2. **Description:**
+   - Tamil hook in 1-2 sentences that ends in the open question, then the same in one English line (these are seen before "more").
+   - Watch till the end, Tamil | English.
+   - The ask of this story, the same as in the video: share with the kind of friend from the script, then the comment question, each Tamil | English.
+   - `இது ஒரு கற்பனை கதை. | This is a fictional story.`
+   - Subscribe line with the name of the channel of this video.
+   - 4-5 hashtags: #shorts #tamilstory #tamilshorts #twiststory and one of the topic or #tamil.
+3. **Two other titles** from another side of the story (the thing, a funny side person), same form.
+4. **Pinned comment:** one line, Tamil | English, the comment question in a playful way.
+5. One sentence why the first title is best, and the word that must stay out of title and comment because it gives the twist away.
+
+Rules: never tell or hint the twist, its place or who did it. No false promise, no "viral", no claim that it really happened. Respectful form (பாருங்க, அனுப்புங்க). Tamil as people speak, English easy. Not the same opening words as the last reels in reels.csv. Count the title length with code. Save the chosen title with `store.py reel`.
+
+Example (lock thief): `50 வீட்டு பூட்டை உடைச்சான், ஒரு ரூபா கூட எடுக்கல! 😳 | The Strangest Thief #shorts`; kept out: "locker".
+
 ## Never
 - Copying a story, character, shot or line of another channel, or using known cartoon characters, real brands or real logos.
 - An HTML with a known fault.
+- An HTML without title and description in the same reply.
 - Prompts or scripts as files.
