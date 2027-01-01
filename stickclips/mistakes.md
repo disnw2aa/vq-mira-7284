@@ -25,3 +25,4 @@
 | 2027-01-01 | light | night inside a room looked like day | own night mood with less sun and lamps at half power, a small light near the thing that must be read |
 | 2027-01-01 | camera | a board or note on the table hid the face behind it | put person and note beside each other, show the note only when it is spoken of |
 | 2027-01-01 | place | police station reel had only 2 places and stayed 20 s in one room | 4 to 5 places from the spoken lines, home about half, at most 8 to 10 s in a row |
+| 2027-01-01 | camera | the funniest moment (three fall asleep) happened half outside the picture | plan hook, biggest laugh and twist first, leave room for the whole movement, list them in big |
