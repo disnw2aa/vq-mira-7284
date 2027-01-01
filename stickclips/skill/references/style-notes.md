@@ -21,6 +21,7 @@ Ferrari thief 1:53, tollgate boy 1:15, prisoner's chess and rice 1:29. Learn the
 | Traces that stay | gate with price tag, guards, coffee table, tyres and cans, cheque on the car | sacks up to the wall, cracks, rice up to the throne | coins on the ground, more and more red cars |
 | Theme in the world | everything cream and blue so that only the car is red | pawn trees, pawn banners, board floor, pawn on every sack | round monitors with the same boy, balance with coins |
 | Answer hidden early | the driver's cap and suit | the empty throne beside him | the paint shop in the background long before the end |
+So each of them shows 3 to 4 places. Ours: lock thief 7 (jumped about), police station 2 (20 s in one room was boring). Goal 4 to 5.
 Shadows are clearly blue to violet, never grey. Long shadows of things outside the picture lie over the lower part. Something stands near the lens at the edge in many stops. One person is about a quarter to a third of the picture high in normal stops, with house and sky above; in the emotional ones the head fills a third.
 
 ## Camera

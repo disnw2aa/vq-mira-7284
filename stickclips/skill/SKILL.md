@@ -106,7 +106,7 @@ Before sending:
 3. Viewer test: read it as a tired viewer with a thumb on the screen. Any line that is not missed when it is taken out goes. Steps that could change places are joined by a cause.
 4. Guess test and hole test from "Topics" once more on the finished text.
 5. Loop test: read the last line and then the first one. The first line must now mean something new.
-6. Every line needs a picture that stick characters can act.
+6. Every line needs a picture that stick characters can act. Write the place beside each line: together 4 to 5 places, the home place never longer than about 10 s in a row. If a stretch stays in one place too long, let one line happen somewhere else (people in the market talk, somebody buys the thing, he comes along the road), but never add a line only for a new place.
 7. Fix weak parts, then send only the final script, with one or two lines on its length and why people will watch to the end.
 
 ### What to send
@@ -138,7 +138,11 @@ Work in ~/stick/NAME. Copy the channel logo there as logo.png (assets/logos, def
 ### Plan (short, for yourself)
 Write a table with one row for each camera stop: time, spoken words, place, who does what, what stands on a real thing, camera in, size. About one stop for every 2 s. Then test it:
 - Every spoken idea has its own new action. Something new every 1-2 s.
-- **One home place** carries about half to two thirds of the video (all three references do it) and 1 to 3 other places are visited when the words go there. The home place is never the same twice: each try leaves its traces and they stay (new gate, tyres, table, bills, heaps), and time of day, side and distance change. So it is rich, easy to follow and not boring.
+- **4 to 5 places, one of them is home** (user, 2027-01-01; he found 2 places too few; 7 in the lock thief reel jumped about). The home place carries about half of the video, never more than 8 to 10 s in a row; then the camera goes somewhere else for 2 to 5 s and comes back. 3 or 4 other places, each really another world (other ground, colours and light: market street, big office, road at night, field, roof), not only the other side of the same wall.
+  - Each place comes from a spoken line. "The whole town laughs" = tea stall and market street, not the yard of the home place. "News from the head office" = that office. "He comes every night" = his way through the dark street. "The jeep comes" = the road through the town. Never a place the words do not carry. A very small story (one room, one night) may have 3.
+  - The home place is never the same twice: each try leaves its traces and they stay (new gate, tyres, table, bills, heaps), and time of day, side and distance change.
+  - Write the place into every row of the plan, add up the seconds of each place and the longest stay, and change the plan before anything is built.
+  - Put places at least 40 m apart. Shots may carry `place: "market"`; check_story.mjs counts the places.
 - **The theme is in everything.** Ask what the story is about (lock, tea, umbrella) and put its shape into the world: hedges, banners, post tops, pictures on the wall, floor pattern, boxes, and the building that belongs to it is a giant one of it. A viewer knows the story from one still.
 - **The hero thing** (the one everybody wants) is on the screen in most stops, biggest or brightest.
 - **Hide the answer in the picture:** the building or thing of the twist stands far in the background early on, unmentioned. At the end the camera flies there. People go back and look.
@@ -210,12 +214,12 @@ Read what sfx.py prints (too many, same sound too often, too soft) and fix it. T
 ### Check, then send
 1. `node $K/scripts/build.mjs . NAME`
 2. `node $K/scripts/stills.mjs NAME.html all .5` and look at **every** sheet. Then faces, hands, things in the hand, words and joins large: `S=1 node ... NAME.html 3.2 17.5 ...`.
-3. Look for: people cut off or hidden, faces covered by hands, things floating or inside others, words cut or too small, empty ground or wall filling the picture, the same-looking picture for more than about 8 s (the home place may stay, its side, light or things change), a stop whose light does not fit the script or hides the face or action, a door or furniture in front of a face, somebody who vanishes between two keys, the action not matching the spoken words. Write the list with times, fix all of it, look again.
+3. Look for: people cut off or hidden, faces covered by hands, things floating or inside others, words cut or too small, empty ground or wall filling the picture, the same-looking picture for more than about 8 s (one place at most 8 to 10 s in a row, see "4 to 5 places"), a stop whose light does not fit the script or hides the face or action, a door or furniture in front of a face, somebody who vanishes between two keys, the action not matching the spoken words. Write the list with times, fix all of it, look again.
 4. `node $K/scripts/check_story.mjs NAME.html` must say GO.
    Its WARN lines are for judging, not for blind fixing: dark stops are right when the script wants them; people who hold one pose get more actions unless it is planned.
    "feelings" should be under 1.8 s over all. Look at a close picture of the main person every .25 s for 3 s: can the story be read from the face alone, without words?
 5. Mouths: one large sheet of the talking and laughing people (`S=1`). Clean outline round the whole mouth, nothing round inside it but tongue and teeth.
-6. Put about 10 of our stops beside style-notes: as rich, clear and alive as there? Is there one home place that changes, the theme in the world, a near thing, a landmark, no empty lower half? What is weaker is made better before sending, not after he complains.
+6. Put about 10 of our stops beside style-notes: as rich, clear and alive as there? Are there 4 to 5 places with one home place that changes, the theme in the world, a near thing, a landmark, no empty lower half? What is weaker is made better before sending, not after he complains.
 7. Watch the first 5 s at .25 s steps. The hook must be understood without sound.
 8. Name the 3 weakest stops and make them better.
 9. Test one short draft export in the page if something in the player was changed.
