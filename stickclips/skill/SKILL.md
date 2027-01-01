@@ -32,15 +32,19 @@ When he says how this skill should change, only answer; change it when he says "
 The formula of the reference videos already succeeded, so it stays the base: same order, same fast short sentences, same simple story, same late twist. We only make each part stronger. Never add a new fixed part, never make it longer or more complicated. Before any change ask: is this still his flow, only better?
 
 ## 1. Topics
-The three references are three kinds of idea. Every topic comes from one of them, with our own story:
+The seven references are six kinds of idea. Every topic comes from one of them, with our own story:
 
 | Kind | Why people stop | How it is built | Reference |
 |---|---|---|---|
 | A. The kind thief | Somebody does something bad, and the victim gains by it | bad act + a gift each time. The victim fights it and spends more than he loses. Twist: what the act was really for | Ferrari |
 | B. The happy loser | Somebody gives away his own money or work and smiles | loses a little each day, the whole town joins in. Twist: where the money really comes in | Tollgate |
 | C. The tiny wish | A weak person asks a strong one for something silly and small | everybody laughs, it grows step by step until nobody can stop it. Twist: who has the power now | Chess |
+| D. The right fool | Somebody does his work in a way that looks plain stupid | the boss shouts, he answers with one odd word. A rival does the fine version and is praised; for a while the rival is right. Then it breaks, the boss tries it himself. Twist: one TRUE fact that everybody can check at home. The rival loses | Curved road, pizza table |
+| E. The long work | Somebody does heavy, useless work every day for years | sun, rain, sickness, children laugh. He says what it is for in one word and nobody understands. One night that word comes true. Twist: his work saves those who laughed | Canal on the dry hill |
+| F. The quiet test | Somebody pays or gives far too much, again and again | small things he does look like a whim (another table each day, looks at the clock). Then the victim loses people or things one by one and does not know why. Twist: he was choosing, and every small thing was part of it | The 100 tip |
 
-How to make one: take a kind; choose a person and an object from daily life; ask "what is the strangest thing he could do with it again and again?"; ask "who would gain by that, in a way nobody sees?"; write the twist as one picture. Make about 20 for yourself, test them, show the best 10: 4 A, 3 B, 3 C.
+How to make one: take a kind; choose a person and an object from daily life; ask "what is the strangest thing he could do with it again and again?"; ask "who would gain by that, in a way nobody sees?"; write the twist as one picture. Make about 20 for yourself, test them, show the best 10 from all six kinds, at least 2 of D (people share what they can check at home), never more than 3 of one kind.
+For D the fact must be true and simple: confirm it with a web search in two good sources before the topic is shown, say it in the script no stronger than they do, and give him the sources with the script.
 Before writing them, look in the past chats (if that can be searched) for StickClips stories already given, so that none comes twice.
 Each topic is three short lines: a title, the strange act (what people see), the twist. Tell the twist: he must be able to choose. Mark the best 2 and say why in a few words.
 A topic is good only when all are yes:
@@ -50,14 +54,14 @@ A topic is good only when all are yes:
 - The twist is one thing that we see and makes the beginning clear at once.
 - **Hard to guess:** write down the first three answers a viewer would think of. If the twist is one of them, change the twist, or let the story break that answer in passing.
 - **No holes:** ask "why didn't he just...?", "who pays?", "does the money work out?" and answer each one.
-- Not a retelling of a known viral Short, film or folk tale, and not one of the three reference stories.
-Rotate what the twist is: secret business, trap, bet, revenge, kindness with a reason, number trick, changed roles. Not the same one as in the last script, and at most 3 of the 10 topics are "secret business", or viewers soon guess every end.
+- Not a retelling of a known viral Short, film or folk tale, and not one of the seven reference stories.
+Rotate what the twist is: secret business, trap, bet, revenge, kindness with a reason, number trick, changed roles, true fact, misunderstood warning, hidden test. Not the same one as in the last script, and at most 3 of the 10 topics are "secret business", or viewers soon guess every end.
 About 7 of 10 in a Tamil world (tea stall, bus stand, ration shop, temple festival, petrol bunk, flat, wedding hall), the rest anywhere.
 Keep out: real people, politics, religion, caste, community jokes, blood, real crime methods that could be copied. A thief may be funny and clever, but the story teaches no usable trick.
 Never promise that an idea goes viral. When he sends view counts or a retention graph, learn from them which kind works for his channel and use it more.
 
 ## 2. Script
-Prepare backwards, tell forwards: write the TWIST and the LAST line first, then the clue, then the hook, then the steps between. The viewer gets the flow of the references (examples/umbrella_script.txt shows one that passes; do not reuse it):
+Prepare backwards, tell forwards: write the TWIST and the LAST line first, then the clue, then the hook, then the steps between. The viewer gets the flow of the references (examples/umbrella_script.txt = kind B, examples/mulch_script.txt = kind D; both pass, do not reuse them):
 
 | Part | Seconds | His formula | What we make stronger |
 |---|---|---|---|
@@ -70,6 +74,25 @@ Prepare backwards, tell forwards: write the TWIST and the LAST line first, then 
 | TWIST | 70-82 | One thing is seen and everything is clear. Never earlier than 14 s before the story ends | 1 picture first, then the numbers in one sentence |
 | LAST | up to 5 s | One short, dry, funny line | Not a summary: one more small surprise, and it makes people want to see the first line again |
 | ASK | about 5 s, never over 6.5 | (not in the references, our own) | Share with one fitting person, one question from this story answered in a word or two ("Comment-ல சொல்லுங்க"), subscribe. In this order, sweet, new words each time. Never ask for anything private (where a key is, money, address) |
+
+The same ten parts carry the new kinds too:
+
+| Part | D right fool | E long work | F quiet test |
+|---|---|---|---|
+| HOOK, ODD | the silly thing; the boss shouts one question; he answers in one odd word | the useless work; where it is useless; the chief's question and the one-word answer | pays far too much; does it again the next day |
+| TRY / GROW | the rival's fine version, praised; "for a month he was right"; then the first break, then three | sun, rain, sick, healthy; children give him a name; the years pass | everybody waits for him; his odd little habits; then the best people leave one by one |
+| GUESS | a mocking name that sticks | the mocking name | "a rich man's son who does not know what to do with money" |
+| QUIET, CLUE | his version has no break at all; the boss tries the fine one himself | the night it happens; everybody waits for the end, nothing comes | a big new place opens across the road; the old people all work there |
+| TWIST | the true fact in 1-2 sentences | where his work sent the danger | the owner comes out: it is him |
+| LAST | the boss orders the silly thing | "I told you every day", and the one word again | what he had really come for |
+
+**Six tools that make these scripts strong** (use 2 or 3 that suit the story, never all):
+1. **The one-word answer.** Early on somebody asks "why?" and the odd man answers truly, in one word that nobody understands. At the end the same word is clear. Strongest for D and E.
+2. **The mocking name.** People give him or his thing a short funny name; it comes back 3 or 4 times and at the end it is said with respect or by the one who laughed.
+3. **The false win.** "For a week he was right." The laughing side is ahead for a while, so the fall is bigger.
+4. **Talk instead of telling.** 2 or 3 very short shouts or answers, at least one in the first 12 s. The voice can play them.
+5. **The time ladder.** "After 10 minutes ... after 20 minutes ..." or "the first month ... the sixth month ...": each step one picture.
+6. **The mocker pays himself.** He tries the thing with his own hand, car or money, and it happens to him.
 
 Story 1:10-1:30 without the ending; a small idea may be 1:05, a big one 1:45. Never stretch.
 Always: something real is at stake (salary, bet, throne, wedding), and numbers that are correct and grow in a way that people can picture.
@@ -140,8 +163,20 @@ Write story.js. examples/umbrella.js is a small complete one, examples/gallery.j
 - **One colour family:** choose 3 or 4 matching colours for the whole video first and use them for walls, shutters, rugs, signs and clothes of the crowd. Only the hero thing and the main person stand out.
 - **Layers:** nearly every wide or middle stop has something near the lens at the edge (table corner, clock, back of a person, car, pot), the action in the middle, and a landmark behind. Never in front of the face or the action.
 - **Bottom of the picture:** empty ground gets a long shadow of something outside the picture (`shadowOf`), a floor pattern, a carpet or traces of the story.
-- **kit/scene.js** has these parts, examples/world.js shows them in use (`import * as X from "kit/scene.js"`): `street` with a landmark at its end, `giant` (shop shaped like a thing, shutter opens; shapes in SHAPES, add the shape of the story), `hedge`, `banner`, `shadowOf`, `snackTable` (enemies sit down together), `bill` (rolls longer and longer; hang it below the chin), `mound` (hill that grows and buries the place), `pile` (wall of the same thing), `balance`, `portraits` (wall full of the same face or thing), `chandelier`. Use what the script needs, not all of them. Never build his pictures again: no paint tin shop, no chess palace, no red sports car, no toll booth.
+- **kit/scene.js** has these parts, examples/world.js and examples/world2.js show them in use (`import * as X from "kit/scene.js"`): `street` with a landmark at its end, `giant` (shop shaped like a thing, shutter opens; shapes in SHAPES, add the shape of the story), `hedge`, `banner`, `shadowOf`, `snackTable` (enemies sit down together), `bill` (rolls longer and longer; hang it below the chin), `mound` (hill that grows and buries the place), `pile` (wall of the same thing), `balance`, `portraits` (wall full of the same face or thing), `chandelier`. Use what the script needs, not all of them. Never build his pictures again: no paint tin shop, no chess palace, no red sports car, no toll booth, no golden mayor with top hat, no pizza with table, no canal under a volcano, no 100 note beside a soup.
 - **Growth is seen three ways:** the thing piles up beside the person, then it is higher than he is, then a wide or high view shows the whole place full of it.
+- **Two sides, two worlds:** when two people or shops compete, each side has its own two colours everywhere (walls, counter, awning, clothes, lamps) and they face each other, so that one is seen through the door or window of the other. `hall` and `counter` with a and b.
+- **Inside is a real inside:** the camera goes in through the door or window, the street is seen from inside and the people inside from the street.
+- **Things build themselves:** a road rolls out (`rollRoad`), fences and lamps `pop` up one by one with a `puff`, a cloth falls from the new house. Never "suddenly it is there".
+- **Time in one picture:** pages fly off the `calendar`; or the same frame again and again: sun, rain, sick, older face with grey hair, the ditch deeper each time.
+- **Show the reason, do not only say it.** The sentence with the fact gets its own picture: dive into the thing until a crumb is as big as a house, or the reason becomes a small person (`buddy` with BODY.brain, heart, ball or any own group: awake, asleep with cap, angry, shocked). One such moment in a reel, at the TWIST of kind D.
+- **A thought becomes a place:** what somebody wrongly believes is played for 2-3 s in the same room (mood `gold`, throne, money in the air) and then it is gone.
+- **The great event changes all light:** lava or a big fire lights land and faces itself (`flow`, mood `fire`), the next morning is quiet and pale (`ash`) and shows from high up what is left. Only when the story has such an event. `flow` is also water, tea, paint or oil.
+- **The big entrance:** the one behind it all comes out of a bright door on `grandStairs`, first as a dark shape (`actor.tint = "#1a1230"`), then a step into the light, then the thing we know him by (the same note, cap or cup).
+- **From above without a roof:** one high view of the whole room or village when something happens in many places at once.
+- **Over the shoulder:** in a talk the back of one person is big at the edge and the other one is small and clear; change sides with the answer.
+- **The last picture answers the first one:** the same place, thing and angle as at the start, now with the other meaning.
+- **Ground:** `land` with one height function for hills, ditches and rocks; `hut` for a round village; `statue` for a proud big man.
 - **Groups by clothes:** police, guards, staff: one strong colour for each group, so that nobody has to be explained.
 - **Three faces in one frame:** when the victim reads or sees something, hold the frame and let the face go through two or three feelings on the words (angry, proud smile, shock).
 - **Words and numbers** only on real things: `sign`, `picture`, `screen`, `PROPS.board`, bills, cheques, maps, price tags. Tamil + easy English, 1-5 words, on the spoken word, big enough for a phone for at least 1.2 s. No subtitles, no floating titles. Amounts are shown as piles that grow (`grow`). Wrong guesses get a red cross.

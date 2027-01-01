@@ -35,4 +35,6 @@ w=[k for k,v in F.items() if v>2 and k!='ஒரு'];say(not w,'no sentence star
 n=len(re.findall(r'[\u0b80-\u0bff]*ஆனா(?![\u0b80-\u0bff])',f));say(n<=4,f'"ஆனா" {n} times (at most 4)')
 g=max([y-x for x,y in zip([0]+[x[1] for x in T],[x[1] for x in T]+[t])]);say(g<=11,f'longest part {g:.1f} s (at most 11, then something must change)')
 say(not re.search(r'\d',f),'numbers written as they are spoken');say(not re.search('மக்களே|மறக்காம|please|support|தப்பு!|wrong',f,re.I),'no begging or scolding words');say(not re.search('ரகசிய|twist|ட்விஸ்ட்|shock',f,re.I),'never announces a secret or a twist')
+stem=lambda ks:{w[:4] for x in T if x[0] in ks for w in re.findall(r'[\u0b80-\u0bff]{5,}',x[3])};e=stem(['LAST','TWIST'])&stem(['HOOK','ODD']);say(bool(e),'the end picks up a word of the beginning, now with its real meaning '+' '.join(e),1)
+m=stem(['HOOK','ODD','GUESS']);r=[w for w in m if sum(w in x[3] for x in T)>=3];say(bool(r),'a name or word from the beginning runs through the story (3 parts or more) '+' '.join(r),1)
 print('GO' if not bad else f'STOP: {bad} to fix');sys.exit(bool(bad))

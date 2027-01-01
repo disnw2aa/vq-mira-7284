@@ -54,3 +54,16 @@ Measured, not heard by ear: the voice runs nearly without gaps, and between sent
 
 Speed 5.5 to 5.9 syllables a second or a little more, sentences of 5 to 9 words. The narrator never explains the trick early and never says "twist" or "secret". The victim spends more each time and the odd man treats him better each time: that is the joke.
 Mistake in one of them: it says 1.8 லட்சம் கோடி rice grains; the true sum is about 1.8 கோடி லட்சம் கோடி. So calculate every number.
+
+## Four more references (looked at every second, 2027-01-01)
+| | 100 tip, 92 s | Curved road, 75 s | Canal, 99 s | Pizza table, 80 s |
+|---|---|---|---|---|
+| Kind | F | D | E | D |
+| Words, sentences, words a second | 231, 24, 2.5 | 183, 26, 2.4 | 190, 34, 1.9 | 172, 25, 2.2 |
+| Average light, dark pictures | 102, 13% | 136, 1% | 88, 39% | 138, 2% |
+| Home place | one restaurant, red and green, about two thirds | one plain with two roads | village in a bowl and the grey hill above it | square with two rival shops face to face |
+| Second world | cream and blue grand hall that stands across the street | town square with tower | the same village in fire light, then in a pale morning | red and gold shop against blue and white |
+| Seen only here | guest at many tables at once from above; calendar pages; money throne as the owner's wrong thought; dark shape in a bright door | road rolls out like a carpet; fence, lamps, statue pop up; the driver's brain sits beside him and falls asleep | the same spot in sun, rain, sickness, age; lava lights everything; high view of the one green circle that is left | dive into the box until the topping is as big as a house; strings of cheese as pillars |
+| Last picture | the list of the chosen people | the plan for one more curved road | the two men small over the saved village | he puts in the small table again, as in the first second |
+The light follows the story: two are bright all through, one is a warm room, one is mostly night and fire. None of the four asks for a like or a follow; the short ask at the end is our own.
+The voice is slow where the story is big (canal 1.9 words a second) and quick where it is funny.

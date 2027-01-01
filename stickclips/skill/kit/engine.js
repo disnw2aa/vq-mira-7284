@@ -8,6 +8,10 @@ export const MOOD = {
   morning: ["#3f9be8", "#9fd4f5", "#fdebc8", "#fffaf0", "#d9c9ea", "#fff0cf", 3.5, [7, 7, 6], "#a9c2ff", "#cda6c0", 1.6, "#ffffff", 0],
   day: ["#0f6fd6", "#3f9df0", "#bfe3fb", "#fffdf4", "#b9c9e8", "#ffefcf", 3.8, [6, 9, 5], "#94b4ff", "#bfa3cc", 1.65, "#ffffff", 0],
   evening: ["#8c5fb0", "#ee8f94", "#ffd98a", "#ffe7c0", "#c08fd0", "#ffca96", 3.3, [8, 4.6, 5], "#c4b2f0", "#d3a08c", 1.4, "#ffeada", 0],
+  // glow of a big fire or lava over the whole place; ash = the quiet pale morning after it; gold = imagined riches or a grand hall
+  fire: ["#2a0f4a", "#7a1a3c", "#f2581c", "#e8641f", "#5a1746", "#ff8a4a", 2.2, [-5, 6, 4], "#a85a9c", "#8a3a4a", 1.5, "#ffd2b0", .5],
+  ash: ["#5f9fd6", "#a9cfe6", "#ffe6c0", "#fff4ec", "#e0c6dc", "#ffe9c4", 2.6, [7, 6, 5], "#9db4ea", "#a893b8", 1.45, "#fff6ee", 0],
+  gold: ["#8a5a1c", "#d99a3a", "#ffe09a", "#fff0c4", "#e0b060", "#ffdc8c", 2.4, [5, 8, 6], "#ffdca0", "#b87a40", 1.5, "#fff0cc", 0],
   darknight: ["#050b2c", "#0f2157", "#24427c", "#34487e", "#1c2a5c", "#93a9e8", 1.25, [-5, 8, 6], "#5f74c0", "#2f3158", 1.05, "#b9c6f2", 1],
   night: ["#0c1c5e", "#1f3f94", "#5b86cf", "#6c86cc", "#3a5098", "#c4d4ff", 2.3, [-5, 8, 6], "#93a9f0", "#5d5f94", 1.75, "#e2e9ff", 1],
   storm: ["#46536e", "#6f7f99", "#a9b4c4", "#8894aa", "#56637c", "#dfe6f2", 1.5, [4, 9, 5], "#a9b8d6", "#75797f", 1.5, "#dde3ee", 0],
