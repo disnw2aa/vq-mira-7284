@@ -31,3 +31,4 @@
 | 2027-01-01 | camera | the camera only went from side to side in front of the scene | arc and through moves, views from the side, behind and above, each only when the line needs it; top view rarely |
 | 2027-01-01 | sound | effects were too few and too soft to be noticed | 9 to 14 a minute, louder limits in sfx.py, music of 2 or 3 kinds only where it is needed |
 | 2027-01-01 | acting | hands stopped in the air, bodies stayed straight at heavy work, things simply appeared in a hand | touch / S.use / S.handOver, work poses with the whole body, a walk style for each main person, listen for listeners |
+| 2027-01-01 | people | long hair was drawn over the chin and chest, a man with long hair looked bearded | two side locks with a gap in the middle (actor.js, hair long) |
