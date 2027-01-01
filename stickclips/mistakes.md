@@ -20,3 +20,4 @@
 | 2026-12-31 | places | the story jumped through seven places, none of them told what it was about | one home place for half to two thirds of the video that changes and keeps traces, theme shapes in the world, twist building seen early in the background |
 | 2027-01-01 | acting | one pose had only one face, so people looked like pictures | feel chain for the main person in close pictures, watch for listeners, S.react for people around |
 | 2027-01-01 | motion | a person who stood on a stage floated in all later scenes: a place with two numbers keeps the old height | write all three numbers (x, 0, z) for the first place after a stage or seat |
+| 2027-01-01 | motion | a person vanished because his keys were not in time order, or because he was moved by hand outside his keys | keep keys in time order; give riders the same start, end and time as the cycle |
