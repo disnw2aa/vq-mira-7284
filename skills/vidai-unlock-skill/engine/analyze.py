@@ -59,6 +59,9 @@ for i, s in enumerate(V.SPECS):
     if z: _s.append(max(z) <= 1.2)
 if len(_s) > 5: print(f'LEADER SIZE  like the host in {sum(_s) / len(_s):.0%} of their scenes, bigger in the others   target about half and half')
 if len(_s) > 5 and not .3 <= sum(_s) / len(_s) <= .7: WRN.append(f'leaders are as small as the host in {sum(_s) / len(_s):.0%} of their scenes: about half (LD(..., shot=\'same\')), big in the other half')
+_c = [(s['p'], sum(len(q) > 2 and q[2] == 'clap' for q in s['chars'])) for s in V.SPECS]; _c = [q for q in _c if q[1]]; _a = sum(q[0] == 'applause' for q in V.SND)
+if len(_c) > 2 or any(n > 1 for _, n in _c): ERR.append(f'TOO MUCH CLAPPING: people clap in scenes {", ".join(str(p) for p, _ in _c)}. At most 2 scenes, one person each (user rule 2027-01-01)')
+if _a > 1: ERR.append(f'TOO MUCH CLAPPING: {_a} applause sounds, at most 1')
 # --- rhythm, host, backgrounds
 def anchors(o):
     if isinstance(o, str):

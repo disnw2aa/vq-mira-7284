@@ -63,7 +63,7 @@ def make0(n):
     if n == 'click': t = tt(.05); return norm(band(noise(.05), 1500, 7000) * np.exp(-t * 130))
     if n == 'crowd':      # many people far away, slow swells and a few claps
         m = int(4.5 * SR); t = np.arange(m) / SR; x = sum(band(rng.normal(0, 1, m), lo, hi) * (.65 + .35 * np.sin(2 * np.pi * sp * t + lo)) / np.sqrt(hi - lo) for lo, hi, sp in ((350, 700, .31), (700, 1300, .47), (1300, 2300, .7)))
-        for k in rng.integers(0, m - 2500, 160): x[k:k + 2400] += band(rng.normal(0, 1, 2400), 900, 3500) * np.exp(-np.arange(2400) / 420) * rng.uniform(.3, 1.1) * x.std()
+        for k in rng.integers(0, m - 2500, 160): x[k:k + 2400] += band(rng.normal(0, 1, 2400), 900, 3500) * np.exp(-np.arange(2400) / 420) * rng.uniform(.1, .35) * x.std()
         return norm(x * np.sin(np.pi * t / 4.5) ** .6)
     if n == 'truck': t = tt(3.4); return norm((sum(np.sin(2 * np.pi * f * t + 2 * np.sin(2 * np.pi * 3.1 * t)) / k for k, f in enumerate((62, 93, 124, 186), 1)) + band(noise(3.4), 80, 420) * 3) * ((t / 3.4) ** 1.6 * .9 + .1) * np.clip((3.4 - t) / .7, 0, 1))
     if n == 'horn': t = tt(.75); return norm(sum(np.sin(2 * np.pi * f * k * t) / k ** 1.5 for f in (330, 415) for k in (1, 2, 3, 4)) * np.clip(np.minimum(t / .03, (.75 - t) / .12), 0, 1))
