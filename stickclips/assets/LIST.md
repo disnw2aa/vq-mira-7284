@@ -26,6 +26,7 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - people/lock_story_people.js: LOCK_THIEF, ZAMINDAR, LOCK_SELLER of the reel Lock thief
 - people/police_cast.js: AETTU, WRITER, CONST, TEA, INSP (same face as TEA), KAIDHI, THIEF of the reel Police station theft
 - places/cinema_front.js: cinema front with covered poster; cinema(scene, z), .cloth falls down
+- places/exam_world.js: exam school with golden zero, exam hall with live blackboard, hot desk, money case, parrot (3D), cage, giant answer sheet with falling crosses, huge library, exam paper with legs
 - places/fort_kingdom.js: old Tamil kingdom: tiled palace with teak pillars, golden swing seat, tower with barred window, fort gate with walk on top, gift cart whose cloth flies off, kitchen with fire stoves, stable, cloth flags with a word
 - places/ghost_house.js: mansion (crooked ghost house with tower), oldRoom (bedroom with shutters, clock, portraits that look about), posterBed, paatiBox, deadTree, bat, board, beach
 - places/police_station.js: small Tamil police station: front with giant cap, lock-up with removable door, big camera on wall arm, yellow number note, tea cart, open police jeep
