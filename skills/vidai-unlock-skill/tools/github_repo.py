@@ -5,12 +5,13 @@
    python3 tools/github_repo.py heads WORK_FOLDER           bring the private face pictures of the leaders into WORK_FOLDER/engine/heads
    python3 tools/github_repo.py mistake "what went wrong" "what to check next time"
 Reading needs no login. Saving: call the add_repo tool (owner disnw2aa, repo vq-mira-7284, access push) first."""
-import csv, datetime, glob, os, re, shutil, subprocess, sys
+import csv, datetime, glob, os, re, shutil, subprocess, sys, zipfile
 OWNER, REPO = 'disnw2aa', 'vq-mira-7284'
 URL = os.environ.get('GITHUB_REPO_URL') or f'https://github.com/{OWNER}/{REPO}'      # the variable is only for tests
 SKILL = 'vidai-unlock-skill'
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 REF = '+refs/heads/main:refs/remotes/origin/main'
+BUNDLE = os.path.join('engine', 'saved_items.zip')      # in the skill file he saves, all saved drawings are in this one zip (limit of 200 files)
 PRIVATE = os.path.join('engine', 'heads')      # face pictures made from his sheets: only in the skill file he saves, NEVER on GitHub (the repo is public)
 KINDS = ('person', 'place', 'icon', 'flag', 'symbol', 'dress')
 
@@ -79,7 +80,11 @@ def about(f):
 def get(work):
     mine = os.path.join(work, 'engine')
     if not os.path.isdir(mine): shutil.copytree(os.path.join(ROOT, 'engine'), mine, ignore=shutil.ignore_patterns('__pycache__')); print('engine copied to', mine)
-    os.makedirs(os.path.join(mine, 'saved'), exist_ok=True); heads(mine)
+    os.makedirs(os.path.join(mine, 'saved'), exist_ok=True); heads(mine); z = os.path.join(mine, 'saved_items.zip')
+    if os.path.exists(z):
+        for f in zipfile.ZipFile(z).namelist():
+            if not os.path.exists(os.path.join(mine, 'saved', f)): zipfile.ZipFile(z).extract(f, os.path.join(mine, 'saved'))
+        os.remove(z)
     try: d = pull()
     except RuntimeError as e:
         print(f'WARNING: GitHub cannot be reached, going on with what is in this skill. Tell the user in one line. ({e})'); return

@@ -4,7 +4,7 @@
    python3 tools/release.py publish NEW OUT_FOLDER --added "..." --changed "..." --removed "..." --why "..."
 NEW = an edited copy of the skill folder (named vidai-unlock-skill) or the edited script file (vidai-unlock-script-writer.md).
 Write "Nothing" where nothing was added, changed or removed. Numbers go 1.1, 1.2 ... 1.9, 2, 2.1. An old backup or row is never overwritten."""
-import argparse, csv, difflib, os, shutil, sys, zipfile
+import argparse, csv, difflib, io, os, shutil, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import github_repo as gh
 FIELDS = ['Version', 'Date', 'Added', 'Changed', 'Removed', 'Why', 'Files changed', 'Backup file']
@@ -17,7 +17,7 @@ def next_version(v):
 
 
 def files(root):
-    return {os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) if '__pycache__' not in d.split(os.sep) for f in fs if not f.endswith('.pyc') and not os.path.relpath(os.path.join(d, f), root).startswith(gh.PRIVATE)}      # the private face pictures never go to GitHub or into the backups there
+    return {os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) if '__pycache__' not in d.split(os.sep) for f in fs if not f.endswith('.pyc') and not os.path.relpath(os.path.join(d, f), root).startswith((gh.PRIVATE, gh.BUNDLE))}      # the private face pictures never go to GitHub or into the backups there
 
 
 def rd(*p): return open(os.path.join(*p), 'rb').read()
@@ -25,7 +25,12 @@ def rd(*p): return open(os.path.join(*p), 'rb').read()
 
 def pack(root, out, how=zipfile.ZIP_DEFLATED, private=False):
     with zipfile.ZipFile(out, 'w', how) as z:
-        for f in sorted(files(root)): z.write(os.path.join(root, f), os.path.join(gh.SKILL, f))
+        small = [f for f in sorted(files(root)) if private and f.startswith(os.path.join('engine', 'saved') + os.sep)]      # Claude saves a skill with at most 200 files: the saved drawings go in as one zip, `get` opens it again
+        for f in sorted(files(root) - set(small)): z.write(os.path.join(root, f), os.path.join(gh.SKILL, f))
+        if small:
+            b = io.BytesIO()
+            with zipfile.ZipFile(b, 'w', how) as q: [q.write(os.path.join(root, f), os.path.basename(f)) for f in small]
+            z.writestr(os.path.join(gh.SKILL, gh.BUNDLE), b.getvalue())
         if private:                                                          # only the file for him holds the face pictures
             d = os.path.join(root, gh.PRIVATE)
             for f in sorted(os.listdir(d)) if os.path.isdir(d) else []: z.write(os.path.join(d, f), os.path.join(gh.SKILL, gh.PRIVATE, f))
@@ -81,6 +86,8 @@ def main():
     os.makedirs(a.out, exist_ok=True); out = os.path.join(a.out, SCRIPT if script else gh.SKILL + '.skill')
     if script: shutil.copy(new, out) if os.path.abspath(out) != new else None
     else: gh.heads(os.path.join(new, 'engine')); pack(new, out, private=True)
+    if not script:
+        n = len(zipfile.ZipFile(out).namelist()); print(f'{n} files in the skill file (limit 200)' + (': TOO MANY, put more small files together before sending' if n > 200 else ''))
     print(f'backup: {os.path.basename(back)} | new version: {num} | uploaded to GitHub\nsend this file: {out}')
 
 
