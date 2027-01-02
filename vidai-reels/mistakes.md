@@ -42,3 +42,4 @@
 | 2027-01-02 | sound | a bell pushed the volume over the limit | check_sound.py must say OK four times, take out the sound if not |
 | 2027-01-02 | people in a car | only the head was seen in the window, no body | height 1.28, stand at y .52-.56 so the collar and shoulders show |
 | 2027-01-02 | crying scene | leader had a broad smile while the other one cried | face calm until the tears are wiped, then smile |
+| 2027-01-02 | result board | big chair stood before the numbers | nothing stands before a board while its numbers are spoken |
