@@ -9,6 +9,6 @@
 
 Old backups and old rows are never changed or deleted.
 **Going back:** he names a version. Send him `old-versions/video-skill/video-skill-<number>.skill` or `old-versions/script-writer/script-writer-<number>.md`. To make it the newest on GitHub too, publish it as the next number with the reason "back to <number>".
-**At most 200 files and no zip inside:** Claude refuses another skill file. `publish` puts the saved drawings in one file (`engine/saved_items.json`) and prints the number of files.
+**At most 200 files and no zip inside:** Claude refuses another skill file. The saved drawings (`engine/saved/`) are on GitHub only and are left out of his file; `publish` prints the number of files.
 **Face pictures (`engine/heads/`)** are in the .skill file for him only. Before you build it, `publish` takes them from the saved skill by itself; look at the line `face pictures:` and check that no leader is missing.
 **The repo is public:** never upload his face sheets, voices, videos, full scripts, uploaded photos, passwords or personal details.

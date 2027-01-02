@@ -88,7 +88,7 @@ def get(work):
         os.remove(z)
     try: d = pull()
     except RuntimeError as e:
-        print(f'WARNING: GitHub cannot be reached, going on with what is in this skill. Tell the user in one line. ({e})'); return
+        print(f'WARNING: GitHub cannot be reached, the saved people, places and icons are only there. Try again; if it still fails, tell the user in one line and draw what is needed new. ({e})'); return
     g = os.path.join(d, 'skills', SKILL); n = 0
     for f in sorted(glob.glob(os.path.join(g, 'engine', 'saved', '*.py'))):
         t = os.path.join(mine, 'saved', os.path.basename(f))
