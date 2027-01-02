@@ -89,6 +89,7 @@ Faces very large. Bottom right corner empty. No other text, no party symbols, no
 ## 6. Log (newest first, views seen on 2 Jan 2027, 11:02)
 | Date | Video | Style | Background | Clothes | Object | Text | Status |
 |---|---|---|---|---|---|---|---|
+| 2027-01-02 | Kamal vs Vijay | K | sky blue to orange rays, no building | Kamal navy blazer, Vijay white shirt | small red 1,728 and huge golden 108, Vijay on the LEFT | எங்க தவறுச்சு? | sent, not known if used |
 | 2027-01-02 | EPS vs Vijay | B | teal to yellow | Vijay black coat + maroon, EPS light blue | red magnet pulls small men | 25 பேர் எங்க? | **USED**, 12 views after 1 hour (too early). It replaced a style A one |
 | 2027-01-01 | Annamalai vs Vijay | A | Assembly | both white | gold key and lock | ONE QUIT. ONE WON. / எங்க பிரிஞ்சாங்க? | used, 14K after 1 day |
 | 2026-12-31 | Seeman vs Vijay | A | Assembly | Seeman black, Vijay white | door with lock, 0 and 108 | BOTH WENT ALONE / ஏன் இவர் மட்டும்? | used, 30K after 2 days |
