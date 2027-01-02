@@ -1,0 +1,8 @@
+import * as W from "kit/world.js"; import { fr } from "kit/engine.js"; import { PEOPLE as P, PROPS, extra, FACE } from "kit/actor.js";
+export default { DUR: 14, moods: [{ t: 0, m: "day" }], shots: [{ t: 0, tr: "cut", a: fr(0, 1.15, 0, 4.6, 0, 2) }, { t: 4, tr: "cut", a: fr(50, 1.15, 0, 5.2, 0, 2) }, { t: 8, tr: "cut", a: fr(100, 1.4, 0, 8.5, 0, 2) }], build(S) { const s = S.scene; W.ground(s, W.mat(W.tex.cobble()), 300, 60, 4, 60);
+ const ball = W.add(s, W.ball(.16), W.mat("#e0342c"), 0, 1, .4);
+ S.actor(P.boy, [{ t: 0, at: [-.6, 0], look: 0, watch: t => [Math.sin(t * 2) * 1.2, 1.5 + Math.cos(t * 2) * .9, .4], face: "curious", pose: "idle" }]); S.actor(P.teaman, [{ t: 0, at: [.6, 0], look: -.8, pose: "give", prop: PROPS.cash, face: "suspect", feel: [[.5, "curious"], [1.1, "shock"], [1.9, "gulp"], [2.5, "worry"], [3.1, "relief"]] }]);
+ const A = S.actor(P.rich, [{ t: 0, at: [49.4, 0], look: .8, pose: "scold", face: "shout", talk: true }, { t: 5.6, talk: false, pose: "hips", face: "grit" }, { t: 6.8, pose: "think", face: "think", look: 0 }]); S.actor(P.girl, [{ t: 0, at: [50.6, 0], look: -.8, watch: A, pose: "cross", face: "calm", feel: [[4.5, "wince"], [5.2, "pout"], [6.2, "hurt"], [7.1, "smug"]] }]);
+ const L = [0, 1, 2, 3, 4].map(i => S.actor(i ? extra(20 + i) : P.amma, [{ t: 0, at: [98.1 + i * .95, i % 2 * .5], look: [.8, 0, -.5, .5, -.8][i], pose: ["idle", "hips", "idle", "cross", "idle"][i], face: ["smile", "calm", "happy", "calm", "smile"][i] }])); S.react([L[2], L[1], L[3], L[0], L[4]], 9.5, { at: [100, 3.2, 1], face: "shock", then: "worry", jump: .08 });
+ Object.keys(FACE);
+ return t => { ball.position.set(Math.sin(t * 2) * 1.2, 1.5 + Math.cos(t * 2) * .9, .4); }; } };
