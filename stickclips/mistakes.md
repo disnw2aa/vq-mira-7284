@@ -33,3 +33,4 @@
 | 2027-01-01 | acting | hands stopped in the air, bodies stayed straight at heavy work, things simply appeared in a hand | touch / S.use / S.handOver, work poses with the whole body, a walk style for each main person, listen for listeners |
 | 2027-01-01 | people | long hair was drawn over the chin and chest, a man with long hair looked bearded | two side locks with a gap in the middle (actor.js, hair long) |
 | 2027-01-01 | sound | he had the music taken out of the finished reel | ask nothing, but have a mix without music ready |
+| 2027-01-02 | people | a cartoon face with a wide neck was put on narrow shoulders and the head was too big and tilted | cut the neck off the picture, draw own neck and collar, straighten the head, head picture about 170 units wide |
