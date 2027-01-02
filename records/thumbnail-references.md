@@ -88,6 +88,7 @@ Faces very large. Bottom right corner empty. No other text, no party symbols, no
 ## 6. Log (newest first)
 | Date | Video | Style | Background | Clothes | Object | Text | Status |
 |---|---|---|---|---|---|---|---|
+| 2027-01-02 | EPS vs Vijay | K | purple with orange map | EPS sky blue, Vijay maroon | small red 22, huge golden 25, small lock | ஏன் மாறினாங்க? | sent, my pick, not known if used |
 | 2027-01-02 | EPS vs Vijay | B | teal to yellow | Vijay black blazer + maroon, EPS light blue | red magnet pulls small men | 25 பேர் எங்க? | sent, not known if used |
 | 2027-01-02 | EPS vs Vijay | C | green / orange red | Vijay black, EPS cream | lightning, 22 and 25 | ஏன் மாறினாங்க? | sent, not known if used |
 | 2027-01-02 | EPS vs Vijay | D | green / purple | EPS light yellow and sky blue, Vijay grey suit | torn paper, arrow, 2017 and 2026 | என்ன ஆச்சு? | sent, not known if used |
