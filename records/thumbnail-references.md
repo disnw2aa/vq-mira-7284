@@ -86,18 +86,20 @@ TEXT: [strip and colours], huge bold Tamil text, exactly: "[2-3 words]"
 Faces very large. Bottom right corner empty. No other text, no party symbols, no logo, no watermark.
 ```
 
-## 6. Log (newest first)
+## 6. Log (newest first, views seen on 2 Jan 2027, 11:02)
 | Date | Video | Style | Background | Clothes | Object | Text | Status |
 |---|---|---|---|---|---|---|---|
-| 2027-01-02 | EPS vs Vijay | K | purple with orange map | EPS sky blue, Vijay black coat + white shirt | small red 22, huge golden 25, small lock | ஏன் மாறினாங்க? | sent, my pick, not known if used |
-| 2027-01-02 | EPS vs Vijay | B | teal to yellow | Vijay black blazer + maroon, EPS light blue | red magnet pulls small men | 25 பேர் எங்க? | sent, not known if used |
-| 2027-01-02 | EPS vs Vijay | C | green / orange red | Vijay black, EPS cream | lightning, 22 and 25 | ஏன் மாறினாங்க? | sent, not known if used |
-| 2027-01-02 | EPS vs Vijay | D | green / purple | EPS light yellow and sky blue, Vijay grey suit | torn paper, arrow, 2017 and 2026 | என்ன ஆச்சு? | sent, not known if used |
-| 2027-01-02 | EPS vs Vijay | A | Assembly | both white | 47 breaks, 22, lock | WHY DID 25 GO? / ஏன் மாறினாங்க? | used |
+| 2027-01-02 | EPS vs Vijay | B | teal to yellow | Vijay black coat + maroon, EPS light blue | red magnet pulls small men | 25 பேர் எங்க? | **USED**, 12 views after 1 hour (too early). It replaced a style A one |
 | 2027-01-01 | Annamalai vs Vijay | A | Assembly | both white | gold key and lock | ONE QUIT. ONE WON. / எங்க பிரிஞ்சாங்க? | used, 14K after 1 day |
-| 2026-12-31 | Seeman vs Vijay | A | Assembly | Seeman black, Vijay white | door with lock, 0 and 108 | BOTH WENT ALONE / ஏன் இவர் மட்டும்? | used, 29K after 2 days |
-| 2026-12-30 | Rajinikanth | E | crowd | white | red throne, letter | 25 YEARS / ஏன் வேண்டாம்னார்? | used, 13K after 3 days |
-| 2026-12 | Vijayakanth and Vijay | not seen fully | | | | SAME DREAM | used |
+| 2026-12-31 | Seeman vs Vijay | A | Assembly | Seeman black, Vijay white | door with lock, 0 and 108 | BOTH WENT ALONE / ஏன் இவர் மட்டும்? | used, 30K after 2 days |
+| 2026-12-30 | Rajinikanth | E | crowd | white | red throne with lock, letter | 25 YEARS / ஏன் வேண்டாம்னார்? | used, 14K after 3 days |
+| 2026-12-29 | Vijayakanth and Vijay | A | Assembly | both white | torn film ticket with lock | SAME DREAM / கதை எங்க மாறுச்சு? | used, 27K after 4 days |
+| 2026-12-27 | Stalin, Kolathur | A | street | both white, second man black with ? | arrow 70,384 to LOST, lock | CM LOST HERE? / யார் அந்த முகம்? | used, 1.2K after 6 days |
+| 2026-12-25 | Vijay, 5 tried | A | fort gate | Vijay white, 4 small men | gate with lock, 108 | 5 TRIED. 1 WON. / விஜய் மட்டும் எப்படி? | used, 18K after 8 days |
+
+**Ideas sent for EPS and not used (free for another video, with other people and words):** huge faces with lightning (C), then and now with torn paper (D), small red number against a huge golden one on a purple map (K).
+
+**What our own list shows:** the first 6 look nearly the same, but got from 1.2K to 30K. So the topic made the difference: a famous person against Vijay got 14K to 30K, Rajinikanth alone 14K, one constituency without Vijay's name 1.2K.
 
 ## 7. Check before sending
 - [ ] Put it beside the last 3 in your mind: does it look like another video at once? At least 4 of 6 different?
