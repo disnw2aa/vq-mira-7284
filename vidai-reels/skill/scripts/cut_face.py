@@ -14,7 +14,7 @@ skin=opt('--skin','#f2a063');hair=opt('--hair','#2a2022');tilt=float(opt('--tilt
 M={k:int(v) for k,v in(q.split(':') for q in mp.split())}
 if 'rest' not in M:sys.exit('the map needs rest:N')
 im=np.asarray(Image.open(pic).convert('RGB')).astype(float);r,g,b=im[...,0],im[...,1],im[...,2];ex=g-np.maximum(r,b);a=np.clip(1-(ex-20)/120,0,1);o=im.copy();o[...,1]=np.minimum(g,np.maximum(r,b)+8)
-lab,n=nd.label(a>.5);big=[i+1 for i,s in enumerate(nd.find_objects(lab)) if (lab[s]==i+1).sum()>im.shape[0]*im.shape[1]*.008];box={i:nd.find_objects(lab==i)[0] for i in big};h=np.median([box[i][0].stop-box[i][0].start for i in big])
+lab,n=nd.label(a>.5);big=[i+1 for i,s in enumerate(nd.find_objects(lab)) if (lab[s]==i+1).sum()>im.shape[0]*im.shape[1]*.008];obj=nd.find_objects(lab);box={i:obj[i-1] for i in big};h=np.median([box[i][0].stop-box[i][0].start for i in big])
 big.sort(key=lambda i:(round(box[i][0].start/h),box[i][1].start));print(len(big),'heads')
 if max(M.values())>=len(big):sys.exit('the map names a head that is not there')
 rgb=lambda c:tuple(int(c[i:i+2],16) for i in(1,3,5));H=[]
