@@ -35,3 +35,4 @@
 | 2027-01-01 | sound | he had the music taken out of the finished reel | ask nothing, but have a mix without music ready |
 | 2027-01-02 | people | a cartoon face with a wide neck was put on narrow shoulders and the head was too big and tilted | cut the neck off the picture, draw own neck and collar, straighten the head, head picture about 170 units wide |
 | 2027-01-02 | camera | text on the wall board was cut because the board was wider than the picture | a board that must be read is at most 3.2 m wide and the camera looks at its middle |
+| 2027-01-02 | sound | still far too few effects and always the same ones | 16 to 22 a minute, at least 12 kinds, another recording each time, a soft place sound in each new place |

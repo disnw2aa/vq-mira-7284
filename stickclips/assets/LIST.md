@@ -33,29 +33,52 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - places/police_station.js: small Tamil police station: front with giant cap, lock-up with removable door, big camera on wall arm, yellow number note, tea cart, open police jeep
 - places/safe_shop.js: safe_shop: shop building shaped like a giant safe, open way in
 - places/tamil_wedding.js: Tamil wedding: hall with arch front, real inside and stage (cloth colour changes), marigold strings, banana tree, brass lamp, gift table, banana-leaf meal (dishes come one by one), big notebook with turning pages, cycle to ride
+- sounds/alarm_1.mp3: alarm, 0.7 s
 - sounds/applause_1.mp3: applause, 15.0 s
 - sounds/bag_drop_1.mp3: bag drop, 0.4 s
+- sounds/bag_grab_1.mp3: bag grab, 0.3 s
+- sounds/bee_1.mp3: bee, 5.0 s
 - sounds/bell_1.mp3: bell, 1.0 s
 - sounds/bell_2.mp3: bell, 0.4 s
+- sounds/bell_3.mp3: bell, 1.0 s
 - sounds/bicycle_bell_1.mp3: bicycle bell, 1.2 s
 - sounds/bicycle_horn_1.mp3: bicycle horn, 0.8 s
 - sounds/bird_1.mp3: bird, 5.0 s
 - sounds/bird_2.mp3: bird, 5.0 s
+- sounds/bird_3.mp3: bird, 3.5 s
+- sounds/bird_4.mp3: bird, 1.8 s
+- sounds/book_close_1.mp3: book close, 0.2 s
+- sounds/breath_1.mp3: breath, 0.5 s
+- sounds/breath_2.mp3: breath, 0.3 s
 - sounds/bubbles_1.mp3: bubbles, 4.4 s
+- sounds/burp_1.mp3: burp, 1.5 s
+- sounds/burp_2.mp3: burp, 1.3 s
+- sounds/camera_1.mp3: camera, 1.4 s
+- sounds/camera_2.mp3: camera, 0.4 s
 - sounds/campfire_1.mp3: campfire, 15.0 s
 - sounds/car_crash_1.mp3: car crash, 1.6 s
+- sounds/car_crash_2.mp3: car crash, 1.5 s
 - sounds/car_horn_1.mp3: car horn, 0.5 s
 - sounds/car_start_1.mp3: car start, 3.0 s
 - sounds/cash_1.mp3: cash, 1.4 s
 - sounds/cat_1.mp3: cat, 0.9 s
 - sounds/cat_2.mp3: cat, 1.4 s
+- sounds/cat_3.mp3: cat, 2.1 s
 - sounds/chain_1.mp3: chain, 1.9 s
 - sounds/chain_2.mp3: chain, 0.4 s
+- sounds/chain_3.mp3: chain, 0.7 s
 - sounds/chicken_1.mp3: chicken, 1.6 s
+- sounds/chicken_2.mp3: chicken, 1.2 s
+- sounds/chicken_3.mp3: chicken, 2.0 s
 - sounds/chime_1.mp3: chime, 1.5 s
 - sounds/chime_2.mp3: chime, 1.3 s
+- sounds/chop_food_1.mp3: chop food, 0.7 s
+- sounds/chop_food_2.mp3: chop food, 0.9 s
+- sounds/chop_food_3.mp3: chop food, 0.2 s
 - sounds/clang_1.mp3: clang, 1.8 s
 - sounds/clang_2.mp3: clang, 2.1 s
+- sounds/clang_3.mp3: clang, 1.7 s
+- sounds/clang_4.mp3: clang, 0.3 s
 - sounds/clap_1.mp3: clap, 0.1 s
 - sounds/clap_2.mp3: clap, 0.2 s
 - sounds/click_1.mp3: click, 0.5 s
@@ -63,39 +86,65 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - sounds/clock_tick_2.mp3: clock tick, 3.3 s
 - sounds/cloth_1.mp3: cloth, 0.6 s
 - sounds/cloth_2.mp3: cloth, 0.4 s
+- sounds/cloth_3.mp3: cloth, 0.5 s
+- sounds/cloth_4.mp3: cloth, 0.4 s
 - sounds/coins_1.mp3: coins, 0.8 s
 - sounds/coins_2.mp3: coins, 0.4 s
+- sounds/cooking_1.mp3: cooking, 4.9 s
+- sounds/cooking_2.mp3: cooking, 10.0 s
 - sounds/cow_1.mp3: cow, 1.4 s
 - sounds/creak_1.mp3: creak, 0.7 s
 - sounds/creak_2.mp3: creak, 0.9 s
+- sounds/creak_3.mp3: creak, 0.4 s
 - sounds/crickets_1.mp3: crickets, 12.3 s
+- sounds/crickets_2.mp3: crickets, 15.0 s
 - sounds/crow_1.mp3: crow, 0.6 s
 - sounds/crowd_1.mp3: crowd, 15.0 s
+- sounds/dig_1.mp3: dig, 0.8 s
 - sounds/ding_1.mp3: ding, 0.6 s
 - sounds/ding_2.mp3: ding, 1.0 s
 - sounds/dishes_1.mp3: dishes, 1.4 s
 - sounds/dishes_2.mp3: dishes, 0.4 s
+- sounds/dishes_3.mp3: dishes, 0.6 s
+- sounds/dishes_4.mp3: dishes, 0.6 s
 - sounds/dog_1.mp3: dog, 0.3 s
 - sounds/dog_2.mp3: dog, 0.4 s
 - sounds/dog_3.mp3: dog, 0.3 s
+- sounds/dog_4.mp3: dog, 0.3 s
+- sounds/dog_5.mp3: dog, 0.3 s
 - sounds/door_close_1.mp3: door close, 0.7 s
 - sounds/door_close_2.mp3: door close, 0.6 s
+- sounds/door_close_3.mp3: door close, 0.7 s
 - sounds/door_open_1.mp3: door open, 1.0 s
 - sounds/door_open_2.mp3: door open, 1.4 s
 - sounds/doorbell_1.mp3: doorbell, 0.9 s
+- sounds/drill_1.mp3: drill, 1.9 s
 - sounds/drink_1.mp3: drink, 2.2 s
+- sounds/drink_2.mp3: drink, 0.5 s
+- sounds/drink_3.mp3: drink, 0.5 s
 - sounds/drip_1.mp3: drip, 4.9 s
 - sounds/drumroll_1.mp3: drumroll, 2.1 s
+- sounds/duck_1.mp3: duck, 0.3 s
+- sounds/duck_2.mp3: duck, 5.0 s
 - sounds/eat_1.mp3: eat, 0.6 s
 - sounds/eat_2.mp3: eat, 0.9 s
+- sounds/eat_3.mp3: eat, 0.9 s
+- sounds/electric_1.mp3: electric, 5.0 s
 - sounds/firework_1.mp3: firework, 2.4 s
 - sounds/firework_2.mp3: firework, 5.0 s
+- sounds/forest_1.mp3: forest, 15.0 s
+- sounds/forest_2.mp3: forest, 15.0 s
+- sounds/fridge_1.mp3: fridge, 15.0 s
+- sounds/frog_1.mp3: frog, 0.9 s
+- sounds/frog_2.mp3: frog, 1.1 s
 - sounds/frying_sizzle_1.mp3: frying sizzle, 15.0 s
+- sounds/frying_sizzle_2.mp3: frying sizzle, 15.0 s
 - sounds/gasp_1.mp3: gasp, 0.7 s
 - sounds/gasp_2.mp3: gasp, 0.7 s
 - sounds/gasp_3.mp3: gasp, 4.0 s
 - sounds/gate_1.mp3: gate, 5.0 s
 - sounds/gate_2.mp3: gate, 3.2 s
+- sounds/gate_3.mp3: gate, 3.4 s
 - sounds/gavel_1.mp3: gavel, 2.3 s
 - sounds/generator_1.mp3: generator, 6.5 s
 - sounds/glass_break_1.mp3: glass break, 0.3 s
@@ -103,35 +152,72 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - sounds/ground_slam_2.mp3: ground slam, 0.5 s
 - sounds/hammer_1.mp3: hammer, 0.3 s
 - sounds/hammer_2.mp3: hammer, 0.2 s
+- sounds/hammer_3.mp3: hammer, 0.2 s
+- sounds/hammer_4.mp3: hammer, 0.2 s
 - sounds/heartbeat_1.mp3: heartbeat, 1.0 s
+- sounds/helicopter_1.mp3: helicopter, 15.0 s
+- sounds/hiss_1.mp3: hiss, 0.9 s
+- sounds/horse_1.mp3: horse, 1.5 s
+- sounds/ice_1.mp3: ice, 1.5 s
+- sounds/knife_1.mp3: knife, 0.5 s
 - sounds/latch_1.mp3: latch, 0.3 s
+- sounds/laugh_1.mp3: laugh, 1.9 s
+- sounds/laugh_2.mp3: laugh, 2.2 s
 - sounds/leaves_1.mp3: leaves, 0.9 s
+- sounds/leaves_2.mp3: leaves, 1.8 s
+- sounds/leaves_3.mp3: leaves, 0.9 s
+- sounds/lever_1.mp3: lever, 0.3 s
+- sounds/lever_2.mp3: lever, 0.2 s
 - sounds/magic_1.mp3: magic, 1.9 s
 - sounds/magic_2.mp3: magic, 1.1 s
 - sounds/matchstick_1.mp3: matchstick, 1.5 s
 - sounds/metal_hit_1.mp3: metal hit, 0.2 s
 - sounds/metal_hit_2.mp3: metal hit, 0.4 s
+- sounds/monkey_1.mp3: monkey, 4.5 s
+- sounds/ocean_wave_1.mp3: ocean wave, 3.5 s
+- sounds/ocean_wave_2.mp3: ocean wave, 2.0 s
 - sounds/owl_1.mp3: owl, 5.0 s
+- sounds/owl_2.mp3: owl, 3.0 s
 - sounds/page_turn_1.mp3: page turn, 0.6 s
 - sounds/page_turn_2.mp3: page turn, 0.7 s
+- sounds/page_turn_3.mp3: page turn, 0.6 s
 - sounds/paper_1.mp3: paper, 0.5 s
 - sounds/paper_2.mp3: paper, 0.5 s
+- sounds/paper_3.mp3: paper, 0.7 s
+- sounds/paper_4.mp3: paper, 0.4 s
+- sounds/pencil_1.mp3: pencil, 1.4 s
+- sounds/pencil_2.mp3: pencil, 1.1 s
 - sounds/phone_ring_1.mp3: phone ring, 5.0 s
 - sounds/phone_ring_2.mp3: phone ring, 5.0 s
+- sounds/phone_ring_3.mp3: phone ring, 1.1 s
+- sounds/pig_1.mp3: pig, 2.5 s
+- sounds/pig_2.mp3: pig, 1.2 s
+- sounds/plastic_1.mp3: plastic, 0.6 s
+- sounds/plastic_2.mp3: plastic, 0.4 s
 - sounds/pop_1.mp3: pop, 0.2 s
 - sounds/pop_2.mp3: pop, 0.2 s
 - sounds/pop_3.mp3: pop, 0.3 s
+- sounds/pop_4.mp3: pop, 0.1 s
 - sounds/porcelain_1.mp3: porcelain, 0.2 s
 - sounds/porcelain_2.mp3: porcelain, 0.8 s
+- sounds/porcelain_3.mp3: porcelain, 0.8 s
+- sounds/porcelain_4.mp3: porcelain, 0.7 s
 - sounds/pot_1.mp3: pot, 1.4 s
 - sounds/pot_2.mp3: pot, 0.9 s
+- sounds/pot_3.mp3: pot, 0.9 s
 - sounds/pour_1.mp3: pour, 1.4 s
 - sounds/pour_2.mp3: pour, 3.4 s
 - sounds/put_down_1.mp3: put down, 0.3 s
+- sounds/put_down_2.mp3: put down, 0.4 s
 - sounds/rain_1.mp3: rain, 15.0 s
+- sounds/rain_2.mp3: rain, 10.9 s
 - sounds/rooster_1.mp3: rooster, 2.0 s
 - sounds/rooster_2.mp3: rooster, 4.0 s
+- sounds/sawing_1.mp3: sawing, 2.4 s
+- sounds/sawing_2.mp3: sawing, 5.0 s
 - sounds/scissors_1.mp3: scissors, 0.4 s
+- sounds/sheep_1.mp3: sheep, 1.0 s
+- sounds/sheep_2.mp3: sheep, 0.9 s
 - sounds/siren_1.mp3: siren, 15.0 s
 - sounds/slap_1.mp3: slap, 0.3 s
 - sounds/snore_1.mp3: snore, 5.0 s
@@ -139,9 +225,17 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - sounds/snore_3.mp3: snore, 5.0 s
 - sounds/splash_1.mp3: splash, 0.7 s
 - sounds/splash_2.mp3: splash, 0.6 s
+- sounds/splash_3.mp3: splash, 2.3 s
+- sounds/spray_1.mp3: spray, 0.5 s
 - sounds/spring_1.mp3: spring, 0.8 s
 - sounds/spring_2.mp3: spring, 0.4 s
 - sounds/spring_3.mp3: spring, 0.3 s
+- sounds/spring_4.mp3: spring, 0.7 s
+- sounds/spring_5.mp3: spring, 0.8 s
+- sounds/sprinkle_1.mp3: sprinkle, 3.1 s
+- sounds/squish_1.mp3: squish, 0.3 s
+- sounds/squish_2.mp3: squish, 0.5 s
+- sounds/steam_whistle_1.mp3: steam whistle, 2.1 s
 - sounds/step_grass_1.mp3: step grass, 0.7 s
 - sounds/step_grass_2.mp3: step grass, 0.7 s
 - sounds/step_soft_1.mp3: step soft, 0.2 s
@@ -150,20 +244,34 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - sounds/step_stone_2.mp3: step stone, 0.2 s
 - sounds/step_wood_1.mp3: step wood, 0.3 s
 - sounds/step_wood_2.mp3: step wood, 0.3 s
+- sounds/swim_1.mp3: swim, 1.0 s
+- sounds/tambourine_1.mp3: tambourine, 0.5 s
+- sounds/tambourine_2.mp3: tambourine, 0.5 s
 - sounds/thunder_1.mp3: thunder, 4.1 s
 - sounds/tire_skid_1.mp3: tire skid, 0.7 s
 - sounds/tire_skid_2.mp3: tire skid, 1.1 s
+- sounds/tire_skid_3.mp3: tire skid, 1.5 s
+- sounds/toilet_flush_1.mp3: toilet flush, 3.9 s
 - sounds/traffic_1.mp3: traffic, 15.0 s
+- sounds/traffic_2.mp3: traffic, 15.0 s
+- sounds/traffic_3.mp3: traffic, 15.0 s
 - sounds/trumpet_1.mp3: trumpet, 3.1 s
 - sounds/trumpet_2.mp3: trumpet, 3.3 s
+- sounds/twig_snap_1.mp3: twig snap, 0.4 s
+- sounds/typewriter_1.mp3: typewriter, 0.7 s
+- sounds/typewriter_2.mp3: typewriter, 0.7 s
 - sounds/typing_1.mp3: typing, 5.0 s
 - sounds/unlock_1.mp3: unlock, 0.5 s
 - sounds/unlock_2.mp3: unlock, 0.6 s
 - sounds/unlock_3.mp3: unlock, 0.7 s
 - sounds/unlock_4.mp3: unlock, 0.3 s
 - sounds/water_flow_1.mp3: water flow, 3.6 s
+- sounds/whip_1.mp3: whip, 0.7 s
 - sounds/whoosh_1.mp3: whoosh, 2.6 s
 - sounds/whoosh_2.mp3: whoosh, 0.1 s
 - sounds/wind_1.mp3: wind, 6.2 s
+- sounds/wind_2.mp3: wind, 6.2 s
 - sounds/wood_chop_1.mp3: wood chop, 2.0 s
+- sounds/wood_chop_2.mp3: wood chop, 0.2 s
+- sounds/wood_chop_3.mp3: wood chop, 0.3 s
 - sounds/zipper_1.mp3: zipper, 5.0 s
