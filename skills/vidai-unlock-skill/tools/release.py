@@ -17,19 +17,16 @@ def next_version(v):
 
 
 def files(root):
-    return {os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) if '__pycache__' not in d.split(os.sep) for f in fs if not f.endswith('.pyc') and not os.path.relpath(os.path.join(d, f), root).startswith((gh.PRIVATE, gh.BUNDLE))}      # the private face pictures never go to GitHub or into the backups there
+    return {os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) if '__pycache__' not in d.split(os.sep) for f in fs if not f.endswith('.pyc')}
 
 
 def rd(*p): return open(os.path.join(*p), 'rb').read()
 
 
-def pack(root, out, how=zipfile.ZIP_DEFLATED, private=False):
+def pack(root, out, how=zipfile.ZIP_DEFLATED, his=False):
     with zipfile.ZipFile(out, 'w', how) as z:
-        small = [f for f in sorted(files(root)) if private and f.startswith(os.path.join('engine', 'saved') + os.sep)]      # user rule 2027-01-02: the saved drawings live on GitHub only, `get` brings them
+        small = [f for f in sorted(files(root)) if his and f.startswith((os.path.join('engine', 'saved') + os.sep, gh.FACES + os.sep))]      # user rule 2027-01-02: the saved drawings and face pictures live on GitHub only, `get` brings them
         for f in sorted(files(root) - set(small)): z.write(os.path.join(root, f), os.path.join(gh.SKILL, f))
-        if private:                                                          # only the file for him holds the face pictures
-            d = os.path.join(root, gh.PRIVATE)
-            for f in sorted(os.listdir(d)) if os.path.isdir(d) else []: z.write(os.path.join(d, f), os.path.join(gh.SKILL, gh.PRIVATE, f))
     return out
 
 
@@ -47,9 +44,10 @@ def main():
     if script:
         added, removed = [], []; changed = [SCRIPT] if rd(cur, SCRIPT) != rd(new) else []
     else:
-        for f in files(os.path.join(cur, 'engine', 'saved')):               # items saved during videos are never lost by an update
-            t = os.path.join(new, 'engine', 'saved', f)
-            if not os.path.exists(t): os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copy(os.path.join(cur, 'engine', 'saved', f), t)
+        for k in ('saved', 'heads'):                                         # items and faces saved during videos are never lost by an update
+            for f in files(os.path.join(cur, 'engine', k)):
+                t = os.path.join(new, 'engine', k, f)
+                if not os.path.exists(t): os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copy(os.path.join(cur, 'engine', k, f), t)
         a, b = files(cur), files(new); added, removed = sorted(b - a), sorted(a - b); changed = sorted(f for f in a & b if f != 'VERSION' and rd(cur, f) != rd(new, f))
     if sys.argv[1] == 'diff':
         for t, l in (('NEW FILE', added), ('CHANGED', changed), ('REMOVED FILE', removed)):
@@ -72,7 +70,7 @@ def main():
         pack(cur, back, zipfile.ZIP_STORED)                                  # stored, not squeezed: git then keeps only the differences
         with zipfile.ZipFile(back) as z:
             if z.testzip() or len(z.namelist()) != len(files(cur)): raise SystemExit('the backup is not good, nothing was replaced')
-        open(os.path.join(new, 'VERSION'), 'w').write(num + '\n'); shutil.rmtree(cur); shutil.copytree(new, cur, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', 'heads'))
+        open(os.path.join(new, 'VERSION'), 'w').write(num + '\n'); shutil.rmtree(cur); shutil.copytree(new, cur, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     if script: shutil.copy(new, os.path.join(cur, SCRIPT)); open(os.path.join(cur, 'VERSION'), 'w').write(num + '\n')
     note = '; '.join(f'{t}: {", ".join(l)}' for t, l in (('new', added), ('changed', changed), ('removed', removed)) if l)
     with open(sheet, 'a', encoding='utf-8', newline='') as f:
@@ -81,7 +79,7 @@ def main():
     except (SystemExit, RuntimeError) as e: gh.git('reset', '-q', '--hard', start); raise SystemExit(f'NOT PUBLISHED, nothing was lost. {e}')
     os.makedirs(a.out, exist_ok=True); out = os.path.join(a.out, SCRIPT if script else gh.SKILL + '.skill')
     if script: shutil.copy(new, out) if os.path.abspath(out) != new else None
-    else: gh.heads(os.path.join(new, 'engine')); pack(new, out, private=True)
+    else: pack(new, out, his=True)
     if not script:
         n = len(zipfile.ZipFile(out).namelist()); print(f'{n} files in the skill file (limit 200)' + (': TOO MANY, put more small files together before sending' if n > 200 else ''))
     print(f'backup: {os.path.basename(back)} | new version: {num} | uploaded to GitHub\nsend this file: {out}')

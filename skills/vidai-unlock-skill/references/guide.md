@@ -113,7 +113,7 @@ LAYOUT: plain pure green background (#00FF00) everywhere, all 8 heads the same s
    Green clothes do not matter (head only). For a woman write "woman" and name hair, bindi and earrings. Never a laugh with closed eyes: he did not like it.
 3. When the sheet is here: `python3 engine/cut_heads.py SHEET name`, look at `heads_name.jpg` (straight, in the middle, no green edge, no neck; `--eyes` turns a tilted head). Then save the person: `man('nameface', dress='veshti', c1=.., c2=.., c3=.., style='none', hair='#..', skin='#..', w=1.06, head=1.03, headfn=VP.headface('name'))` in `engine/saved/person_nameface.py`. Skin = the colour of the face. The head is about as wide as the shoulders, never bigger (Vijay's first head was too large). Look at one still beside the host.
 4. If he does not send the sheet, draw the leader yourself in the old way and go on.
-5. **The face pictures (`engine/heads/`) are private:** they are only in the skill file that he saves, never on GitHub (the tools leave them out). So after a new face: tell him in one line that it stays for the next video only with a skill file made by an update, and offer the update. Say "face pictures are missing" when `get` does not list them, and use his older saved look (`vijaytvk`, `kamalhaasan`) until he sends them.
+5. **Save the new face by yourself (user rule 2027-01-02):** the same `python3 tools/github_repo.py save work_<topic> "face of ..."` uploads the cut faces from `engine/heads/` together with the person file. The next video gets them with `get`, he never sends them again. Only the cut cartoon faces go up, not his whole sheet and never a real photo.
 
 ## 3b. Save everything new, by yourself (user rule 2026-12-24)
 Every new person, place, icon, flag, symbol or dress goes in its own small file in the work folder: `engine/saved/<kind>_<name>.py`, kind = person place icon flag symbol dress. The engine loads it by itself, so do not write it in `scenes.py` too.
@@ -126,7 +126,7 @@ newbg('dam', dam, outdoor=True, tex='canvas')
 - First look at the saved items that `get` printed: use one again when it really fits. In one series of videos a person keeps the same look. Do not change an old item for a new video: make another name.
 - A dress: `newdress('name', girl=dict(...), boy=dict(...), boy2=dict(c1=..., sc=...))`.
 - After the stills look good: `add_repo` (disnw2aa/vq-mira-7284, access `push`), then `python3 tools/github_repo.py save work_<topic> "dam, nurse"`. Do not ask him. Say it is saved only when it prints `uploaded to GitHub`. If it cannot upload, tell him in one line and send the video anyway.
-- The repo is public: only these drawing files go up, never his voice, script, video or photos.
+- The repo is public: only these drawing files and the cut cartoon faces go up, never his voice, script, video or photos.
 - **Mistakes list:** when he corrects something that could happen again, ask once "Save it in the mistakes list?" and then run `python3 tools/github_repo.py mistake "what went wrong" "what to check next time"`.
 
 ## 4. Story formula

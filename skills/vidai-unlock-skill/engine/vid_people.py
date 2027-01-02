@@ -334,7 +334,7 @@ def person(look, pose='down', mouth=0, blink=0, face='normal', step=0, sit=None,
 def tall(look, sit=None): L = PEOPLE[look]; return L['leg'] * (.6 if sit else 1) + L['tor'] + 152 * L['head']
 
 
-# ------------------------------------------------------------------ main leaders with face pictures (heads/<who>_<face>.png, made by cut_heads.py; private: never on GitHub)
+# ------------------------------------------------------------------ main leaders with face pictures (heads/<who>_<face>.png, made by cut_heads.py, saved on GitHub)
 HEADS = {}
 def headface(who, size=1.0, x=0):
     """man('name', dress=.., headfn=headface('vijay'), head=1.03, style='none', hair='#3a2420', skin='#f2a56c')"""
@@ -342,7 +342,7 @@ def headface(who, size=1.0, x=0):
     def pic(f, w):
         if (who, f, w) not in HEADS:
             q = f'{D}/{who}_{f}.png'; q = q if os.path.exists(q) else f'{D}/{who}_normal.png'
-            if not os.path.exists(q): raise FileNotFoundError(f'the face pictures of {who} are missing (engine/heads/{who}_normal.png). They are in the saved skill, not on GitHub: python3 tools/github_repo.py heads WORK_FOLDER. Not there either: ask him for the face sheet again')
+            if not os.path.exists(q): raise FileNotFoundError(f'the face pictures of {who} are missing (engine/heads/{who}_normal.png). They are on GitHub: python3 tools/github_repo.py get WORK_FOLDER. Not there either: ask him for the face sheet again')
             i = Image.open(q).convert('RGBA'); HEADS[(who, f, w)] = i.resize((w, int(i.height * w / i.width)), Image.LANCZOS)
         return HEADS[(who, f, w)]
     def draw(p, L, mouth, blink, face):

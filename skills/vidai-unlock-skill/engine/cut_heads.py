@@ -2,7 +2,7 @@
    python3 engine/cut_heads.py SHEET who                         the 8 faces in the order of the prompt (guide section 3c)
    python3 engine/cut_heads.py SHEET who --grid 3x2 --faces normal,soft,happy,proud,worried,angry
    ... --eyes angry=115,212,209,206                              a head that is tilted: left eye x,y and right eye x,y in the saved picture; it is turned until the eyes are level
-Then look at heads_<who>.jpg: face straight, in the middle, no green edge, no neck. The pictures are private: never upload them to GitHub."""
+Then look at heads_<who>.jpg: face straight, in the middle, no green edge, no neck. Then save them: tools/github_repo.py save."""
 import argparse, math, os
 import numpy as np
 from PIL import Image, ImageDraw
