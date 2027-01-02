@@ -1,0 +1,80 @@
+# Thumbnail references (Vidai Unlock)
+
+Read this before every thumbnail prompt. User rule 2027-01-02: **never the same thumbnail again and again, and not always a white shirt.**
+Words only. No screenshots of other channels are kept here, and their drawings are never copied: take the idea (colour, size, feeling), never their picture, words or object.
+
+## 1. Steps, every time
+1. Read the log in section 6 (last 5 rows).
+2. Choose 2 or 3 styles from section 3 that are **not in the last 3 rows**. The best one and the backup are different styles.
+3. Compare with each of the last 3 thumbnails. **At least 4 of these 6 must be different:** style, background, clothes, where the main person stands, big object, how the text looks.
+4. Write the prompt with the frame in section 5 and do the check in section 7.
+5. Add one row per sent prompt to the log and upload it to GitHub, without asking. When he sends a screenshot of his channel, mark which one he used and its views.
+
+## 2. What was seen on 2 Jan 2027
+**Our own channel:** the three Vijay videos in a row had the same thumbnail: brown Assembly behind, dark red strip on top, English line + Tamil line, Vijay on the right in a white shirt, one worried man on the left, a gold lock in the middle. In the channel list nobody can tell them apart.
+
+**Another Tamil politics channel (same topics, reference sent by the user):**
+| Views | After | What is on it |
+|---|---|---|
+| 205K | 6 days | flat teal + Tamil Nadu map in yellow, cartoon men crying with a broken egg, Vijay laughing and pointing in a black suit, two % numbers with a red and a green arrow, one Tamil question |
+| 140K | 2 weeks | red and green halves, two old leaders in colour behind, Vijay in front with his hand on a machine, one Tamil question |
+| 103K | 11 days | two times: old grey film photo, red arrow, big face today, flag behind, two giant English words |
+| 21K | 8 days | two huge faces, orange Assembly, lightning between them, names at the bottom |
+| 21K | 17 hours | deep red, black suit, one giant golden key held into the camera, locks around |
+| 17K | 4 days | nearly the same as the 205K one (egg again), plus two film posters |
+| 4.9K | 10 days | dark picture, thin text at the bottom, topic without a fight between people |
+
+**What it teaches (small sample, so a hint and no proof):** one funny or strange object, a big feeling on the face, flat bright colours, one short Tamil question, clothes in many colours. The same idea a second time got 17K after 205K. Dark with small text was the weakest. The topic still matters most.
+
+## 3. Styles to choose from
+| No | Style | Picture | Background | Text |
+|---|---|---|---|---|
+| A | Face against face | one worried on the left, one winning on the right, a sign between | blurred Assembly | red strip English + black strip Tamil. **Used 3 times in a row: rest it for the next 5 videos** |
+| B | Strange object | a cartoon leader does something with one giant object (magnet, puzzle, ladder, balloon, scale, kite, chess piece) | flat teal to yellow, or orange to pink | one Tamil line on a strip |
+| C | Huge faces | two faces fill the screen, looking at each other, a crack or lightning between | two strong colours, no building | 2 to 3 Tamil words, a number on each side |
+| D | Then and now | the same person twice, other clothes, other feeling, arrow or torn paper between | green against purple, or old paper against bright | two years + 2 Tamil words |
+| E | One face, one doubt | one very big face on one side, one object on the other | one plain colour with soft rays | 2 giant words, half the picture |
+| F | Object into the camera | a hand holds the object very near to the viewer, face behind it | deep red, dark blue or dark green with glow | one Tamil line at the bottom left |
+| G | Big numbers | two giant 3D numbers, small people climb or fall on them | yellow, or light blue sky | the numbers are the text, + 1 Tamil question |
+| H | Map | Tamil Nadu map as a big object that is pulled, cut, coloured or held | flat colour that no party of the video uses | one Tamil line |
+| I | Three people | one in front in colour, two behind in one colour | two halves | one Tamil question |
+| J | Comic page | 2 or 3 slanted panels tell a small story, the last one is a question mark | each panel another colour | one word per panel |
+
+## 4. Change these from video to video
+- **Clothes:** black blazer, maroon shirt, navy kurta, dark grey suit, olive shirt, black shirt, checked shirt, sky blue, light yellow, cream. White shirt at most once in 4 videos for the same person. The two people never wear the same colour. No party colours on somebody from another party.
+- **Main person:** left, right, middle, from below, near the camera, small under a giant object.
+- **Feeling:** shock, laugh, doubt, pride, anger, finger on the lips, hand on the head, looking back.
+- **Background:** flat two-colour, rays, sky, paper, stage light, street, map. The Assembly at most once in 4 videos.
+- **Text:** mostly ONE Tamil question of 2 or 3 words. English + Tamil in two strips at most every third video. Change the strip: red brush, yellow box, black box, white letters with a thick outline, slanted label.
+- **Gold lock or key:** small, only where it fits the style. Not always in the middle.
+
+## 5. Frame of the prompt
+```
+Create a 16:9 YouTube thumbnail, 1280 x 720. [LOOK: bold colorful cartoon with thick black outlines / semi-realistic digital painting / comic page], high contrast, NOT a photo.
+BACKGROUND: [from section 4].
+[PLACE 1]: [person, real look: hair, beard or moustache], wearing [CLOTHES WITH COLOUR], [feeling], [what he does with the object].
+[PLACE 2]: [second person or object, other clothes].
+BIG OBJECT: [one thing from the story, very large].
+TEXT: [strip and colours], huge bold Tamil text, exactly: "[2-3 words]"
+Faces very large. Bottom right corner empty. No other text, no party symbols, no logo, no watermark.
+```
+
+## 6. Log (newest first)
+| Date | Video | Style | Background | Clothes | Object | Text | Status |
+|---|---|---|---|---|---|---|---|
+| 2027-01-02 | EPS vs Vijay | B | teal to yellow | Vijay black blazer + maroon, EPS light blue | red magnet pulls small men | 25 பேர் எங்க? | sent, not known if used |
+| 2027-01-02 | EPS vs Vijay | C | green / orange red | Vijay black, EPS cream | lightning, 22 and 25 | ஏன் மாறினாங்க? | sent, not known if used |
+| 2027-01-02 | EPS vs Vijay | D | green / purple | EPS light yellow and sky blue, Vijay grey suit | torn paper, arrow, 2017 and 2026 | என்ன ஆச்சு? | sent, not known if used |
+| 2027-01-02 | EPS vs Vijay | A | Assembly | both white | 47 breaks, 22, lock | WHY DID 25 GO? / ஏன் மாறினாங்க? | used |
+| 2027-01-01 | Annamalai vs Vijay | A | Assembly | both white | gold key and lock | ONE QUIT. ONE WON. / எங்க பிரிஞ்சாங்க? | used, 14K after 1 day |
+| 2026-12-31 | Seeman vs Vijay | A | Assembly | Seeman black, Vijay white | door with lock, 0 and 108 | BOTH WENT ALONE / ஏன் இவர் மட்டும்? | used, 29K after 2 days |
+| 2026-12-30 | Rajinikanth | E | crowd | white | red throne, letter | 25 YEARS / ஏன் வேண்டாம்னார்? | used, 13K after 3 days |
+| 2026-12 | Vijayakanth and Vijay | not seen fully | | | | SAME DREAM | used |
+
+## 7. Check before sending
+- [ ] Put it beside the last 3 in your mind: does it look like another video at once? At least 4 of 6 different?
+- [ ] Who, what fight, what question: clear in one second at phone size?
+- [ ] The secret of the video is NOT in the picture (no chair if the chair is the answer).
+- [ ] Every number is in the script. Nothing important at the bottom right, the video time covers it.
+- [ ] Respectful cartoon. Nothing that looks like a real event that did not happen, no arrest, hospital, tears at a death, no fake quote.
+- [ ] Backup is another style, not the same picture with other words.

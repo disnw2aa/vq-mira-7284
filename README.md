@@ -7,6 +7,7 @@
 - `skills/script-writer/` - the newest script file
 - `old-versions/video-skill/` and `old-versions/script-writer/` - every old version, and `version-records.csv` with what was added, changed and removed
 - `records/content-ideas.csv` - video ideas: Done / Not done yet, with views and channel
+- `records/thumbnail-references.md` - thumbnail styles to choose from, and a log of every thumbnail, so that the same one is never made again
 - `records/mistakes.csv` - points to check before a new video
 
 Licences: fonts SIL Open Font License, country flags flag-icons (MIT), map outlines DataMeet (CC BY 4.0). The licence files are beside them in `engine/`.
