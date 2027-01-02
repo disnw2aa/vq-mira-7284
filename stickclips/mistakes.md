@@ -34,3 +34,4 @@
 | 2027-01-01 | people | long hair was drawn over the chin and chest, a man with long hair looked bearded | two side locks with a gap in the middle (actor.js, hair long) |
 | 2027-01-01 | sound | he had the music taken out of the finished reel | ask nothing, but have a mix without music ready |
 | 2027-01-02 | people | a cartoon face with a wide neck was put on narrow shoulders and the head was too big and tilted | cut the neck off the picture, draw own neck and collar, straighten the head, head picture about 170 units wide |
+| 2027-01-02 | camera | text on the wall board was cut because the board was wider than the picture | a board that must be read is at most 3.2 m wide and the camera looks at its middle |
