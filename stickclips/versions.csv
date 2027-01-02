@@ -20,3 +20,4 @@ Date,Version,What changed
 2027-01-01,1.18,"Rickclips: music lower (about 10% instead of 17% of the voice), each piece names its scene and feeling, a tune that does not fit is refused, 2 to 4 pieces, 20 to 40% of the reel"
 2027-01-02,1.19,"Rickclips: TinyASR is the main tool for word times (tiny_words.py), Whisper the automatic fallback; nothing else changed"
 2027-01-02,1.15.1,"Stickclips (old version, based on 1.15): only TinyASR as the main tool for word times, Whisper the automatic fallback"
+2027-01-02,1.20,"Rickclips: many more and always different sound effects (16 to 22 a minute, 12 or more kinds), 108 new real sounds (242 in all), soft place sounds, checks for too few, too alike and long gaps"
