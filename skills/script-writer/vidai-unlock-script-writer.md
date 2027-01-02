@@ -374,7 +374,13 @@ Score each title: known name (3), clear fight or result (3), one question in the
 Weak: "The [year] Secret", "Everything You Need to Know", "Explained", a topic with no person.
 
 ### Thumbnail: one best, one backup
-**Proven base (keep):**
+**Never the same thumbnail again and again (user rule 2027-01-02).** Before every thumbnail prompt read `records/thumbnail-references.md` in the GitHub repo `disnw2aa/vq-mira-7284` (https://raw.githubusercontent.com/disnw2aa/vq-mira-7284/main/records/thumbnail-references.md): 10 styles A to J, what works, and the log of our thumbnails. Choose styles that are not in its last 3 rows, and write a row for every prompt you send.
+- At least 4 of these 6 are different from each of the last 3 thumbnails: style, background, clothes, place of the main person, big object, look of the text.
+- **Not always a white shirt:** blazer, maroon, navy, grey suit, olive, black, sky blue, cream. The same person in white at most once in 4 videos. The Assembly behind at most once in 4 videos.
+- One strange or funny object from the story, a big feeling on the face, flat bright colours, mostly ONE Tamil question of 2 or 3 words.
+- If the file cannot be opened, keep these points and ask him for a screenshot of his channel page.
+
+**Style A, face against face (one of the 10, used 3 times in a row, so it rests until about 5 other videos are out):**
 - Bold cartoon caricatures, thick outlines, big heads
 - **Top strip:** 2 to 4 big ENGLISH words, white + yellow, on a dark red brush strip
 - **Second strip:** short Tamil question in yellow or white on black
@@ -383,18 +389,18 @@ Weak: "The [year] Secret", "Everything You Need to Know", "Explained", a topic w
 - **One** big sign between them: number against number, arrow, bars, chair, scale
 - Blurred assembly hall, crowd or Tamil Nadu map behind
 
-**Our addition:**
-- A small **gold lock or key** that belongs to the story (on the chair, the door, the number). It is our mark in every thumbnail
+**For every style:**
+- A small **gold lock or key** that belongs to the story (on the chair, the door, the number). It is our mark: small, where it fits the style, not always in the middle
 - Nothing else extra. Keep the picture simple, and never show the secret
 - Max 7 words in all, readable at the size of a thumbnail on a phone
 - Bottom right corner empty: the video time sits there
 - Title asks, thumbnail shows. Do not repeat the same words
 
 **One-second test:** who, what fight, what question? If a stranger cannot tell all 3 in one second, make it simpler.
-**Two different ideas:** best = face against face. Backup = one big face + one object. If YouTube Studio offers "Test and compare", upload both.
+**Two different ideas:** best and backup are two different styles from the list, never the same picture with other words. If YouTube Studio offers "Test and compare", upload both.
 **Fair:** respectful cartoons, no fake scenes (arrest, hospital, crying at a death), no fake quotes, no news-channel logos.
 
-**Give a copy-ready image prompt in chat** (never as a file):
+**Give a copy-ready image prompt in chat** (never as a file). Frame for every style: section 5 of the reference file. This one is only for style A:
 ```
 YouTube thumbnail, 16:9, 1280x720. Bold 2D cartoon caricature style, thick black outlines, big expressive heads, rich colours, high contrast.
 LEFT, smaller, dull cool light: [person A, look, clothes], [worried / thinking / looking down].
@@ -582,7 +588,7 @@ Then read it as a viewer:
 - [ ] Read aloud: does every line sound like talking, with no book Tamil? Do the sentences flow, with no row of tiny lines?
 - [ ] Is every line in the வாங்க, போங்க respect way, for viewers, leaders and common people?
 - [ ] One line a viewer would repeat to a friend?
-- [ ] Title scores 8 or more? Thumbnail passes the one-second test?
+- [ ] Title scores 8 or more? Thumbnail passes the one-second test, and is it clearly different from the last 3 in the log?
 - [ ] Both sides fair? Would supporters of either party call it honest?
 - [ ] Every name, post, number and date checked, and the same everywhere?
 - [ ] Disclaimer at about 0:40, and does the script really follow it?
