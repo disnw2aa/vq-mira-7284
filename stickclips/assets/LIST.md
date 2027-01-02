@@ -21,6 +21,7 @@ Use: `import { locker_wall } from "assets/objects/locker_wall.js"`, sounds: `rea
 - objects/street_bits.js: clothes line, clay pots, cycle, vegetable cart, kolam, hen that moves
 - objects/town_bus.js: town bus seen from the side; bus(scene, z, colour, number), .wh wheels
 - people/dog.js: dog: flat outlined dog, moods growl happy eat wave sleep
+- people/face_actor.js: actor.js with cartoon-face heads: own neck, collar, black coat, skin hands, better elbows; use in place of kit/actor.js
 - people/ghost_cast.js: PAATI, OWNER, PEY (owner in ghost dress), PAYIL wrestler, ALU, THOONGI; hand things wig, chain, gbox, lakh, sheet
 - people/kingdom_cast.js: RAJA, PAIYAN, MANDIRI, COOK, SYCE, KUTTY, KAAVAL, EDHIRI, VEERAN and hand things (dosa, spear, gold sack, drum, wood, sweet) of the reel Oru naal illa
 - people/lock_story_people.js: LOCK_THIEF, ZAMINDAR, LOCK_SELLER of the reel Lock thief
