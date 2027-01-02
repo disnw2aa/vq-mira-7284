@@ -9,14 +9,14 @@ Look at `references/backgrounds.jpg`, `references/infographics.jpg` `references/
 ```
 export VID_AUDIO=$PWD/voiceover.wav VID_SCRIPT=$PWD/script.txt VID_PHRASES=$PWD/phrases.json VID_SCENES=$PWD/scenes.py VID_TILES=$PWD/tiles2
 python3 engine/render.py prep INPUT_AUDIO     # mono wav + the 0.1 s gap at the start (do not add the gap again)
-python3 engine/sync.py                        # fast Whisper: phrases.json with the exact start, end and word times
+python3 engine/sync.py                        # TinyASR (fallback: fast Whisper): phrases.json with the exact start, end and word times
 ```
 Every new shell call needs the exports again: keep them in `env.sh` and run `. ./env.sh`.
-4. **Exact timing with fast Whisper (always, before planning scenes).** `sync.py` uses the faster-whisper and the turbo model that are already installed. **Never install or download them again when they are there**: it checks by itself and installs only what is missing.
-   - The script is known, so Whisper does not write the words again (slow, and it drops Tamil words). It finds when each script word is spoken: about 4 minutes of work for a 12 minute voice on 2 cores. The result is saved in `whisper_words.json`, the next run takes seconds.
+4. **Exact timing with TinyASR (always, before planning scenes).** TinyASR (`tiny_words.py`) is the main tool: about 15 s for 6 minutes of voice. If it fails or a big piece of the script is not heard, `sync.py` goes back to fast Whisper by itself; the line "made with" says which one did it. `STT=whisper` in front forces Whisper. The fallback uses the faster-whisper and the turbo model that are already installed. **Never install or download them again when they are there**: it checks by itself and installs only what is missing.
+   - The script is known, so the tool only has to find when each script word is spoken (Whisper: about 4 minutes or more for a 12 minute voice on 2 cores). The result is saved in `whisper_words.json`, the next run takes seconds.
    - A word after a pause starts when the voice starts, not in the silence before it. So nothing on screen comes early or late.
    - It lists lines to LISTEN to: the voice may say something else than the script. Fix `script.txt` to what is really said and run it again. If it says ERROR, the audio and the script do not match: tell the user, do not plan scenes.
-   - `align.py` (pause detection only) is the fallback when Whisper cannot be installed. Then say so to the user.
+   - `align.py` (pause detection only) is the last fallback, when TinyASR fails and Whisper cannot be installed. Then say so to the user.
    - Every picture, number, chart part and heading gets the anchor of the word that says it (`T12.3`), not only the start of the line.
 
 ## 1b. Double mode: two voices (only when the user chose Double)
@@ -34,9 +34,9 @@ F2 new | ...
 python3 engine/join.py join_map.txt --girl leda.wav --boy brio.wav --check     # only checks
 python3 engine/join.py join_map.txt --girl leda.wav --boy brio.wav             # joins. A voice in pieces: --girl leda1.wav leda2.wav
 ```
-   - Fast Whisper matches each voice only with its own lines. Doubtful lines are heard again and written down. Then each turn is cut in the silence, put in order, made equally loud, with a short pause between turns: 0.2 s, 0.15 s after a question, 0.3 s after "...", 0.36 s before a new topic. Long silences inside a turn are cut to 0.4 s; no word is touched. He asked for these little gaps. `--pause 0.8` makes all of them shorter, `--pause 1.3` longer, only when he asks.
+   - TinyASR (fallback: fast Whisper) matches each voice only with its own lines. Doubtful lines are heard again and written down. Then each turn is cut in the silence, put in order, made equally loud, with a short pause between turns: 0.2 s, 0.15 s after a question, 0.3 s after "...", 0.36 s before a new topic. Long silences inside a turn are cut to 0.4 s; no word is touched. He asked for these little gaps. `--pause 0.8` makes all of them shorter, `--pause 1.3` longer, only when he asks.
    - It writes `voiceover.wav` (0.1 s gap included), `script.txt`, `phrases.json`, `turns.json`. The times are exact.
-   - **LISTEN AND RECORD AGAIN:** tell him the voice, the turn number and the line, and stop. Do not plan scenes with a missing, doubled or swapped line. If Whisper only wrote a word differently and the line is there, go on and say so.
+   - **LISTEN AND RECORD AGAIN:** tell him the voice, the turn number and the line, and stop. Do not plan scenes with a missing, doubled or swapped line. If the tool only wrote a word differently and the line is there, go on and say so.
    - If one voice is more than 12% faster it says so. `--speed-boy 1.05` helps a little; 0.92 to 1.08 only.
 3. Top of `scenes.py`: `HOST['who'] = 'duo'`.
    - `HS(...)` = **one host**: the one who speaks in this scene, chosen by the voice. Start a new scene where the turn changes.
@@ -401,7 +401,7 @@ Rules that are built in: about 7 in a minute, one at a time, at least 5 s apart,
 Speed: about 0.6 to 1 second of rendering per second of video on 2 cores.
 
 ## 10. Deliver
-Tell the user at the start how many minutes the job should take, and at the end how many it took. Send the MP4. Say: length, the measured mix (infographics / pictures / cartoon, Tamil / English), where the sounds are, and any claim in the script you could not verify. Say that the timing comes from Whisper on his own voice. 
+Tell the user at the start how many minutes the job should take, and at the end how many it took. Send the MP4. Say: length, the measured mix (infographics / pictures / cartoon, Tamil / English), where the sounds are, and any claim in the script you could not verify. Say that the timing comes from his own voice, and which tool made it (TinyASR or Whisper). 
 **Always in the same reply, without asking: the things that did not come with the script (user rules 2026-12-26 and 2026-12-31):**
 1. **Titles:** 3, best marked. If the script pack of this video already has titles, use the same ones.
 2. **Description** in one copy box, complete: real chapter times (from the first phrase of each part in `phrases.json`, first one 0:00, none for the thank-you ending), sources with links, hashtags. If the script was written in another chat, look the sources up again on the web; never invent a link. Never leave "[time]" in it. Add "Map: DataMeet, CC BY 4.0" when a map is used. The secret is never told in title, first lines, points or chapter names.

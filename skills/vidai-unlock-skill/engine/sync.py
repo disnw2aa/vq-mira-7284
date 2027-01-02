@@ -1,6 +1,7 @@
-"""Exact timings: hears the audio with fast Whisper and ties every script word to the moment it is spoken.
+"""Exact timings: hears the audio with TinyASR (main, tiny_words.py) or fast Whisper (fallback, by itself) and ties every script word to the moment it is spoken.
    python3 engine/sync.py            writes phrases.json (start, end and word times). whisper_words.json keeps the result
-Uses the installed faster-whisper and the cached model. Installs or downloads only what is missing, once.
+TinyASR needs seconds. When it fails or does not hear a big piece, fast Whisper does the work as before; STT=whisper forces it.
+Fallback: uses the installed faster-whisper and the cached model. Installs or downloads only what is missing, once.
 The script is known, so Whisper does not write the words again (slow, and it drops Tamil words): it only finds WHEN each
 script word is spoken. About 6 s of work for 12 s of audio on 2 cores, no graphics card needed."""
 import os, sys, json, re, wave, hashlib, subprocess, time
@@ -16,9 +17,18 @@ PH = json.load(open(OUT, encoding='utf8'))
 
 # 2. find every script word in the audio, window by window (kept in whisper_words.json: the same work is never done twice)
 script = '|'.join(p['text'] for p in PH); key = hashlib.md5(open(AUD, 'rb').read() + script.encode()).hexdigest() + MODEL
-W = None
+W = None; HEARD = 1.
 if os.path.exists(CACHE):
-    c = json.load(open(CACHE, encoding='utf8')); W = c['words'] if c.get('key') == key else None
+    c = json.load(open(CACHE, encoding='utf8')); W = c['words'] if c.get('key') in ((key,) if os.environ.get('STT') == 'whisper' else (key, key + 'tiny')) else None
+if W is None:                                     # main: TinyASR
+    try:
+        sys.path.insert(0, HERE); import tiny_words; t0 = time.time()
+        R = tiny_words.timed(AUD, [w[0] for p in PH for w in p['words']], LANG); W = []; k = 0
+        for p in PH:
+            r = R[k:k + len(p['words'])]; k += len(r); h = sum(u[2] for u in r) / len(r); q = 1 if h >= .5 else .2      # a phrase that was hardly heard is shown as doubtful below
+            W.append([(u[0], u[1], round(u[2] * q, 3)) for u in r] if h > 0 else [None] * len(r))
+        json.dump(dict(key=key + 'tiny', words=W), open(CACHE, 'w', encoding='utf8')); print(f'made with: TinyASR, {time.time() - t0:.0f} s')
+    except Exception as e: W = None; HEARD = getattr(e, 'heard', 1.); print('TinyASR did not work:', e, '-> fast Whisper, the old tool', flush=True)
 if W is None:
     try: from faster_whisper import WhisperModel; print('faster-whisper: already installed')
     except ImportError:
@@ -50,7 +60,8 @@ if W is None:
             if i <= k < j: W[k] = r
         print(f'  {q1:.0f} of {len(y) / 16000:.0f} s', flush=True); i = j
     json.dump(dict(key=key, words=W), open(CACHE, 'w', encoding='utf8')); print(f'found in {time.time() - t0:.0f} s')
-else: print('same audio and script: using the saved Whisper result')
+    print('made with: fast Whisper (fallback)')
+
 
 # 3. silences: phrase edges snap to where the voice really starts and stops
 with wave.open(AUD) as wf: sr = wf.getframerate(); x = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768
@@ -109,7 +120,7 @@ for p in PH: p.pop('_w', 0)
 json.dump(PH, open(OUT, 'w', encoding='utf8'), ensure_ascii=False)
 
 # 5. report
-sc = float(np.mean([p['match'] for p in PH])); print(f'phrases {len(PH)}   Whisper found {len(PH) - len(weak)}   fitted between neighbours {len(weak)}   sureness {sc:.0%}')
+sc = float(np.mean([p['match'] for p in PH])); print(f'phrases {len(PH)}   found {len(PH) - len(weak)}   fitted between neighbours {len(weak)}   sureness {sc:.0%}')
 mv = np.array([v for v, _ in moved] or [0]); print(f'corrected against the old method: average {mv.mean():.2f} s, biggest {mv.max():.2f} s, {int((mv > .3).sum())} phrases were more than 0.3 s wrong')
 low = [p for p in PH if p['match'] < .12]
 if low: print('LISTEN to these lines: the voice may say something else than the script')
@@ -117,4 +128,4 @@ for p in low[:25]: print(f"  {p['i']}  {int(p['start'] // 60)}:{p['start'] % 60:
 bad = [p for p in PH if p['end'] - p['start'] < .1]
 if bad: print('TOO SHORT, probably not in the audio:', [p['i'] for p in bad][:20])
 last = len(x) / sr - PH[-1]['end']; print(f'last phrase ends {last:.2f} s before the audio ends')
-if sc < .15 or len(weak) > len(PH) * .3: print('ERROR: audio and script do not match. Wrong script, wrong audio or missing piece. Do not plan scenes yet.'); sys.exit(1)
+if sc < .15 or sc < .4 and HEARD < .3 or len(weak) > len(PH) * .3: print('ERROR: audio and script do not match. Wrong script, wrong audio or missing piece. Do not plan scenes yet.'); sys.exit(1)

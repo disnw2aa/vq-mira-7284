@@ -63,17 +63,26 @@ for who, (x, P, mine) in V.items():
         if e - s > .7 and talk(s, e) > .7: bad.append((who, next((t['id'] for t in mine if P[min(i, len(P) - 1)] in t['ph']), '-'), f'{talk(s, e):.1f} s of extra speech that is not in the script, at {s:.1f} s of this voice'))
 wrong = {w for w, (x, P, mine) in V.items() if sum(s[0] == w for s in sus) > max(3, .3 * len(P))}; [bad.append((w, '-', 'most lines do not fit: wrong file, or the two voices are swapped')) for w in wrong]
 if [s for s in sus if s[0] not in wrong]:      # only the doubtful lines are heard again and written down
-    print(f'{len(sus)} doubtful lines, listening again to {min(len(sus), a.relisten)}', flush=True); from faster_whisper import WhisperModel
-    M = WhisperModel(os.environ.get('VID_WHISPER', 'deepdml/faster-whisper-large-v3-turbo-ct2'), device='cpu', compute_type='int8', cpu_threads=os.cpu_count(), local_files_only=True); sk = lambda s: ''.join(c for c in s if 0x0B95 <= ord(c) <= 0x0BB9)
+    print(f'{len(sus)} doubtful lines, listening again to {min(len(sus), a.relisten)}', flush=True)
+    def whisper(c, M=[]):                         # fallback
+        if not M:
+            try: from faster_whisper import WhisperModel
+            except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'faster-whisper'], check=True); from faster_whisper import WhisperModel
+            M.append(WhisperModel(os.environ.get('VID_WHISPER', 'deepdml/faster-whisper-large-v3-turbo-ct2'), device='cpu', compute_type='int8', cpu_threads=os.cpu_count()))
+        return ' '.join(g.text for g in M[0].transcribe(c, language=os.environ.get('VID_LANG', 'ta'), beam_size=1, temperature=0., condition_on_previous_text=False, without_timestamps=True, max_new_tokens=200)[0]).strip()
+    def hear(c):                                  # main: TinyASR, without the script, so that it writes only what it hears
+        try: sys.path.insert(0, HERE); import tiny_words; save(f'{BASE}/clip.wav', np.repeat(c, 3)); return ' '.join(w[2] for w in tiny_words.words(f'{BASE}/clip.wav', None, os.environ.get('VID_LANG', 'ta'), quiet=True))
+        except Exception: return whisper(c)
+    sk = lambda s: ''.join(c for c in s if 0x0B95 <= ord(c) <= 0x0BB9)
     for who, p, why, more in sorted(sus, key=lambda q: (-q[3] > -.7, q[1].get('match', 1)))[:a.relisten]:
         if who in wrong: continue
         x, P, mine = V[who]; i = P.index(p); u, v = P[max(0, i - 1)], P[min(len(P) - 1, i + 1)]; s, e = max(0, u['start'] - .1), v['end'] + .1; clip = x[int(s * SR):int(e * SR)][::3].copy()
-        heard = ' '.join(g.text for g in M.transcribe(clip, language=os.environ.get('VID_LANG', 'ta'), beam_size=1, temperature=0., condition_on_previous_text=False, without_timestamps=True, max_new_tokens=200)[0]).strip(); want, got = sk(p['text']), sk(heard)
+        heard = hear(clip); want, got = sk(p['text']), sk(heard)
         hit = sum(b.size for b in difflib.SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks() if b.size >= 2) / max(1, len(want))
         exp = sum(len(sk(o['text'])) for o in {id(o): o for o in (u, p, v)}.values())
         if os.environ.get('VID_DEBUG'): print('   ', p['i'], round(hit, 2), len(got), exp, round(more, 2))
-        if hit >= .5 and (len(got) > 1.3 * exp + 4 or more > 1 or more > .7 and len(got) > 1.08 * exp): bad.append((who, next(t['id'] for t in mine if p in t['ph']), f'near "{p["text"][:50]}": about {max(more, 0):.1f} s more speech than the script, a line may be spoken twice. Whisper hears: "{heard[:120]}"'))
-        if hit < .5: bad.append((who, next(t['id'] for t in mine if p in t['ph']), f'"{p["text"][:60]}": {why}. Whisper hears: "{heard[:90]}"'))
+        if hit >= .5 and (len(got) > 1.3 * exp + 4 or more > 1 or more > .7 and len(got) > 1.08 * exp): bad.append((who, next(t['id'] for t in mine if p in t['ph']), f'near "{p["text"][:50]}": about {max(more, 0):.1f} s more speech than the script, a line may be spoken twice. It hears: "{heard[:120]}"'))
+        if hit < .5: bad.append((who, next(t['id'] for t in mine if p in t['ph']), f'"{p["text"][:60]}": {why}. It hears: "{heard[:90]}"'))
 f, m = rate['girl'], rate['boy']; print(f'speed: girl {f:.1f}, boy {m:.1f} letters a second' + (f'. The {"girl" if f > m else "boy"} is {max(f, m) / min(f, m) - 1:.0%} faster' if max(f, m) / min(f, m) > 1.12 else ', they fit together'))
 print(f'LISTEN AND RECORD AGAIN ({len(bad)}):' if bad else 'all lines are there'); [print(f'  {NAME[w]}  {i}  {t}') for w, i, t in bad]
 if a.check: sys.exit(1 if bad else 0)

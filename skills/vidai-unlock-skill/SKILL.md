@@ -23,7 +23,7 @@ Infographics, board writing and acting cartoon people carry the video. Picture c
 
 **Fixed defaults, never ask (user rule 2026-12-28):** small sounds by themselves (`SOUND['mode'] = 'auto'`, about 7 in a minute, always different ones, the voice much louder: guide section 8), and the full video directly, no sample frames sent to him first. Do it another way only when he says so himself. You still look at your own stills and sheets before rendering (guide section 9).
 
-Skip what he already answered. Time the voice with fast Whisper first (Single: `engine/sync.py`, guide section 1. Double: `engine/join.py`, guide section 1b). Then do guide sections 1 to 4b and plan the scenes. Say in one line which question the video carries and where it is answered; if the script does not ask or answer it, suggest 2 or 3 short lines to record (guide 4b) before the picture prompts. Do NOT render yet.
+Skip what he already answered. Time the voice with TinyASR first (fast Whisper is the automatic fallback) (Single: `engine/sync.py`, guide section 1. Double: `engine/join.py`, guide section 1b). Then do guide sections 1 to 4b and plan the scenes. Say in one line which question the video carries and where it is answered; if the script does not ask or answer it, suggest 2 or 3 short lines to record (guide 4b) before the picture prompts. Do NOT render yet.
 
 **Image prompts may already be there (user rule 2026-12-31):** the script pack gives them together with the script. Then never send them again: ask only for the audio and the picture sets that are missing, and go to section 4 when they are here. If the real audio needs a second set that was not planned, or one set less, say so in one line. Make prompts yourself (sections 2 and 3) only when he has none.
 
