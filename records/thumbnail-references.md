@@ -24,7 +24,31 @@ Words only. No screenshots of other channels are kept here, and their drawings a
 | 17K | 4 days | nearly the same as the 205K one (egg again), plus two film posters |
 | 4.9K | 10 days | dark picture, thin text at the bottom, topic without a fight between people |
 
-**What it teaches (small sample, so a hint and no proof):** one funny or strange object, a big feeling on the face, flat bright colours, one short Tamil question, clothes in many colours. The same idea a second time got 17K after 205K. Dark with small text was the weakest. The topic still matters most.
+**More from the same channel (second set of screenshots, 2 Jan 2027, videos 2 weeks to 1 month old):**
+| Views | Topic | What is on it |
+|---|---|---|
+| 703K | Vijayakanth vs Vijay: one failed, one won | blurred Assembly; loser small, sad, sky blue shirt, small red 8.4%; winner in a black blazer with a trophy and a huge golden 35%; English strip + Tamil strip |
+| 348K | Why Kamal's party never took off | teal with an orange Tamil Nadu map; loser thinking, flat red line; winner with a green arrow going up |
+| 223K | Why Rajinikanth never started | blurred Assembly; one looks down at a paper with a red cross, one stands at the mic |
+| 200K | Congress vs BJP vs Vijay | blurred Assembly; small red number against a huge golden number, trophy; 2 English words |
+| 199K | Karunanidhi's road vs Vijay's road | teal with map; one tall red bar, one short blue bar; old leader with a pen, Vijay biting his nails |
+| 85K | MGR won from abroad | one leader in the middle, crowd on both sides |
+| 83K | 6 months of CM Vijay | half green, half red clock with a big 6, Vijay on a chair |
+| 50K | Vijay vs the past | two old leaders left, green arrow to Vijay |
+| 29K / 17K / 11K | temple issue / Jayalalithaa / 118 or 84 | two halves / big 6 and a chair / nervous face and a dark unknown man |
+| 4.1K / 2.8K | delimitation / State or Centre | 3 leaders + 2 maps + paper + building, very full / a scale with two buildings |
+| 0.9K to 3K | crime case, ancient history, science | no fight between two famous people |
+
+**What both sets teach together:**
+1. **The five best ones (199K to 703K) all show the same thing in one second: two famous people and a result.** One lost or waited, one won. The sign between them is very simple: number against number, line and arrow, two bars, a crossed paper.
+2. **The difference in size tells the story:** loser small with a small red number, winner big with a huge golden number.
+3. Loser and winner wear **different colours** and have opposite feelings.
+4. The Assembly and two text strips are not bad (703K, 223K, 200K). Our mistake was to use them every time. They took turns: Assembly, teal map, two halves.
+5. Too many things (4.1K), objects without a fight (2.8K), history and crime topics (0.9K to 3K) were weak.
+6. In nearly all of them Vijay wears a **black blazer**. If we always use it too, we look like a copy: use it at most once in 3 videos.
+7. Topic and title do a big part. Same look, other topic: 703K and 2.8K.
+
+**What the first set teaches (small sample, so a hint and no proof):** one funny or strange object, a big feeling on the face, flat bright colours, one short Tamil question, clothes in many colours. The same idea a second time got 17K after 205K. Dark with small text was the weakest. The topic still matters most.
 
 ## 3. Styles to choose from
 | No | Style | Picture | Background | Text |
@@ -38,14 +62,16 @@ Words only. No screenshots of other channels are kept here, and their drawings a
 | G | Big numbers | two giant 3D numbers, small people climb or fall on them | yellow, or light blue sky | the numbers are the text, + 1 Tamil question |
 | H | Map | Tamil Nadu map as a big object that is pulled, cut, coloured or held | flat colour that no party of the video uses | one Tamil line |
 | I | Three people | one in front in colour, two behind in one colour | two halves | one Tamil question |
+| K | Lost and won | loser small and sad, winner big and proud, one RESULT sign between: line falls and arrow rises, two bars, small red number against a huge golden one. **Strongest idea in both sets: use it when the story really has a loser and a winner** | flat colour with a big Tamil Nadu map, sky or stage light. Assembly only if the last 3 had none | one or two strips |
+| L | Clock or meter | a big clock, meter or calendar in two colours, the leader beside it looks at it. For "how many days", "first 6 months", "will it last" | one dark colour with glow | the number is the star, + 1 Tamil question |
 | J | Comic page | 2 or 3 slanted panels tell a small story, the last one is a question mark | each panel another colour | one word per panel |
 
 ## 4. Change these from video to video
-- **Clothes:** black blazer, maroon shirt, navy kurta, dark grey suit, olive shirt, black shirt, checked shirt, sky blue, light yellow, cream. White shirt at most once in 4 videos for the same person. The two people never wear the same colour. No party colours on somebody from another party.
+- **Clothes:** black blazer (at most once in 3 videos, the other channel uses it nearly always), maroon shirt, navy kurta, dark grey suit, olive shirt, black shirt, checked shirt, sky blue, light yellow, cream. White shirt at most once in 4 videos for the same person. The two people never wear the same colour. No party colours on somebody from another party.
 - **Main person:** left, right, middle, from below, near the camera, small under a giant object.
 - **Feeling:** shock, laugh, doubt, pride, anger, finger on the lips, hand on the head, looking back.
 - **Background:** flat two-colour, rays, sky, paper, stage light, street, map. The Assembly at most once in 4 videos.
-- **Text:** mostly ONE Tamil question of 2 or 3 words. English + Tamil in two strips at most every third video. Change the strip: red brush, yellow box, black box, white letters with a thick outline, slanted label.
+- **Text:** mostly ONE Tamil question of 2 or 3 words. English + Tamil in two strips at most every second video. Change the strip: red brush, yellow box, black box, white letters with a thick outline, slanted label.
 - **Gold lock or key:** small, only where it fits the style. Not always in the middle.
 
 ## 5. Frame of the prompt
@@ -77,4 +103,6 @@ Faces very large. Bottom right corner empty. No other text, no party symbols, no
 - [ ] The secret of the video is NOT in the picture (no chair if the chair is the answer).
 - [ ] Every number is in the script. Nothing important at the bottom right, the video time covers it.
 - [ ] Respectful cartoon. Nothing that looks like a real event that did not happen, no arrest, hospital, tears at a death, no fake quote.
+- [ ] Not more than 2 people, 1 object and 1 or 2 numbers.
+- [ ] Beside the other channel's thumbnails: is it ours? Not their trophy, their egg, their words or their drawing.
 - [ ] Backup is another style, not the same picture with other words.
