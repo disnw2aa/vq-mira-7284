@@ -7,7 +7,7 @@ description: "Builds the Vidai Unlock channel's Tamil 2D cartoon political expla
 
 Hosts: a girl (main) and a boy, both in blue, yellow and orange. The voice decides who speaks. **Single mode** = one host leads the video. **Double mode** = two voices, both explain (guide section 1b).
 
-Infographics, board writing and acting cartoon people carry the video. Picture cards are for the moments that matter: **about 11% of the video time, never above 13%; 20 pictures (2 sets of 10) in a video of 12 minutes or more, never more than 20 (user rule 2027-01-01).** The host, charts and pictures never stay in the same place. **Look: guide section 5b** (big acting leaders, text up, bright, calm camera).
+Infographics, board writing, 3D scenes (about a quarter of the video) and acting cartoon people carry the video. Picture cards are for the moments that matter: **about 11% of the video time, never above 13%; 20 pictures (2 sets of 10) in a video of 12 minutes or more, never more than 20 (user rule 2027-01-01).** The host, charts and pictures never stay in the same place. **Look: guide section 5b** (big acting leaders, big charts, text not at the very top or bottom, bright, calm camera). **3D: section 5c. Faces of the main leaders: section 3c.**
 
 **Read `references/guide.md` fully before working.** It holds the style, the rule that no person or place is skipped, the scene language, the checks and the render steps. This file adds only the picture work.
 
@@ -24,6 +24,8 @@ Infographics, board writing and acting cartoon people carry the video. Picture c
 **Fixed defaults, never ask (user rule 2026-12-28):** small sounds by themselves (`SOUND['mode'] = 'auto'`, about 7 in a minute, always different ones, the voice much louder: guide section 8), and the full video directly, no sample frames sent to him first. Do it another way only when he says so himself. You still look at your own stills and sheets before rendering (guide section 9).
 
 Skip what he already answered. Time the voice with TinyASR first (fast Whisper is the automatic fallback) (Single: `engine/sync.py`, guide section 1. Double: `engine/join.py`, guide section 1b). Then do guide sections 1 to 4b and plan the scenes. Say in one line which question the video carries and where it is answered; if the script does not ask or answer it, suggest 2 or 3 short lines to record (guide 4b) before the picture prompts. Do NOT render yet.
+
+**Face of a main leader (user rule 2027-01-02):** a saved leader is used as he is, never ask for him again. Only when a NEW main leader has no saved face, give the face prompt of guide section 3c in the same message as the missing picture sets.
 
 **Image prompts may already be there (user rule 2026-12-31):** the script pack gives them together with the script. Then never send them again: ask only for the audio and the picture sets that are missing, and go to section 4 when they are here. If the real audio needs a second set that was not planned, or one set less, say so in one line. Make prompts yourself (sections 2 and 3) only when he has none.
 
@@ -95,6 +97,7 @@ Prompt rules: one clear subject per picture, simple background, no text inside. 
 IMGS.update({4: [('a00', 'S4', 'S6', 'round')], 19: [('w00', 'S19', 'E20', 'full')], 32: [('a12', 'S32', 'E33', 'duo'), ('a13', 'S33', 'E33', 'duo')], 41: [('b03', 'S41', 'E42', 'tv')]})
 # first phrase of the scene : [(picture, in, out, style[, (x, y)])]     style: card duo tv paper round full
 ```
+- **Left and right by turns (user rule 2027-01-02: in the Kamal video 16 of 18 were on the right).** Picture on the left: fifth value `(430, 520)` and `HS(1580)`, the text between them at x about 1010; or `side='R'`. Sometimes in the middle with the text beside it. `analyze.py` prints `PICTURE SIDES`.
 - Places come with the style (written for a host on the left): card (1570,520), duo (985,480) and (1500,505), tv (1340,500), paper (1420,550), round (1430,468) with its name at y 790. `side='R'` in `Sc(...)` moves picture and host to the other side. A fifth value `(x, y)` sets another place.
 - While a picture shows, pills, icons, badges and infographics move into the free space between host and picture and wrap by themselves. A pill written straight under a picture stays there as its name. With `duo` put pills over the pictures (y 80 to 110): nothing to read goes below y 864. Host x 330 to 380, infographics `'w': 680` or less.
 - `full` hides the host and people; heading and pills stay on top. A tall picture used as `full` is shown in the middle on a soft background, so prefer the wide set.

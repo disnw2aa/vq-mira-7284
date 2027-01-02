@@ -24,7 +24,7 @@ import re
 rd = lambda p: open(p, 'rb').read(); md = lambda b: hashlib.md5(b).hexdigest()[:12]; d = 'clips'; os.makedirs(d, exist_ok=True); L = 10 * V.FPS
 NOPIC = {'render.py', 'analyze.py', 'sync.py', 'tiny_words.py', 'align.py', 'thumb.py', 'cut_tiles.py', 'sound.py', 'thanks.py', 'thanks_music.py'}      # these never change the picture
 hard = md(rd(os.environ['VID_PHRASES']) + rd(os.environ['VID_AUDIO']) + str((N, V.FPS)).encode())        # new voice or timing = everything new
-soft = md(b''.join(rd(p) for p in sorted(glob.glob(HERE + '/*.py') + glob.glob(HERE + '/saved/*.py') + glob.glob(HERE + '/*.json') + glob.glob(HERE + '/*.png')) if os.path.basename(p) not in NOPIC) + rd(os.environ['VID_SCENES']) + b''.join(p.encode() + rd(p) for p in sorted(glob.glob(os.path.join(os.environ.get('VID_TILES', '-'), '*.png')))))
+soft = md(b''.join(rd(p) for p in sorted(glob.glob(HERE + '/*.py') + glob.glob(HERE + '/saved/*.py') + glob.glob(HERE + '/heads/*.png') + glob.glob(HERE + '/*.json') + glob.glob(HERE + '/*.png')) if os.path.basename(p) not in NOPIC) + rd(os.environ['VID_SCENES']) + b''.join(p.encode() + rd(p) for p in sorted(glob.glob(os.path.join(os.environ.get('VID_TILES', '-'), '*.png')))))
 def sig(a, b): return md(re.sub(r' at 0x[0-9a-f]+', '', repr([(round(V.SB[i], 3), sorted((k, repr(v)) for k, v in s.items() if k != '_z')) for i, s in enumerate(V.SPECS) if V.SB[i] < b / V.FPS + .5 and V.SB[i + 1] > a / V.FPS - .5])).encode())
 def meta(j):
     try: return json.load(open(j[2] + '.json')) if os.path.exists(j[2]) else {}
@@ -40,6 +40,11 @@ if chk:
     if any([p.wait() for p in ps]): print('check failed'); sys.exit(1)
     if any(state(j) == 'check' for j in jobs): print('NOT FINISHED: run the same command again'); sys.exit(0)
 todo = [j for j in jobs if state(j) != 'ok']; print(f'{len(jobs) - len(todo)} of {len(jobs)} clips are unchanged and kept, {len(todo)} to render: ' + ' '.join(f'{int(j[0] / V.FPS // 60)}:{int(j[0] / V.FPS % 60):02d}' for j in todo[:40]), flush=True)
+def wait3d(j):      # a clip waits until the frames of its 3D scene are ready
+    for i, s in enumerate(V.SPECS):
+        if s['bg'].startswith('3d-') and V.SB[i] < j[1] / V.FPS and V.SB[i + 1] > j[0] / V.FPS and len(glob.glob(os.environ['VID_3D'] + '/' + s['bg'][3:] + '/*.jpg')) < int((V.SB[i + 1] - V.SB[i]) * V.FPS): return True
+    return False
+todo = [j for j in todo if not wait3d(j)]; print(len(todo), 'can be rendered now', flush=True)
 while (todo and not stop) or run:
     while todo and len(run) < cores and not stop:
         if time.time() - t0 + worst * 1.15 > budget: stop = True; break

@@ -5,7 +5,7 @@ import vid_core as VC, vid_main as V
 step = float(sys.argv[1]) if len(sys.argv) > 1 else .5; only = {int(x) for x in sys.argv[2:]}; WITH = any(q[0] == 'img' for s in V.SPECS for q in s['items'])
 res = collections.defaultdict(list); mix = collections.Counter(); ERR = []; WRN = []; thin = collections.defaultdict(float)
 def body(r): return r[4] not in ('char',)
-AREA = collections.defaultdict(float); LOWT = {}; FACE = {}; DARK = collections.defaultdict(list)      # new checks 2026-12-31: text too low, text over a face, screen too dark
+AREA = collections.defaultdict(float); LOWT = {}; HIGHT = {}; FACE = {}; DARK = collections.defaultdict(list)      # new checks 2026-12-31: text too low, text over a face, screen too dark
 import numpy as np, vid_story as ST
 t = .25
 while t < V.DUR - .3:
@@ -16,6 +16,7 @@ while t < V.DUR - .3:
             DARK[p].append(float(np.asarray(fr_.convert('L').resize((160, 90))).mean()))
             for r in VC.READ:
                 if r[4].startswith('info '): AREA[p] = max(AREA[p], (r[2] - r[0]) * (r[3] - r[1]) / (1920 * 1080))
+                if r[1] < 90 and not r[4].startswith('tag'): HIGHT[(p, r[4])] = min(HIGHT.get((p, r[4]), 999), r[1])
                 if r[3] > ST.SAFE + 4: LOWT.setdefault((p, r[4]), (t, r[3]))
                 for f in VC.FACES:
                     if min(r[2], f[2]) - max(r[0], f[0]) > 10 and min(r[3], f[3]) - max(r[1], f[1]) > 10: FACE.setdefault((p, r[4], f[4]), t)
@@ -35,13 +36,14 @@ for (p, k, a, b), v in sorted(res.items(), key=lambda q: q[1][0]):
     if k == 'OFF SCREEN char' and len(v) < 3: continue      # walking in or out
     (WRN if k == 'char x char' and len(v) <= 2 else ERR).append(f'scene {p}: {k} {a} {b}  t={v[0]:.1f}..{v[-1]:.1f}')
 for (p, k), (t_, y_) in LOWT.items(): ERR.append(f'scene {p}: TEXT TOO LOW, {k} ends at y {y_:.0f} (limit {ST.SAFE}): the time line of YouTube hides it, move it up  t={t_:.1f}')
+for (p, k), y_ in HIGHT.items(): (ERR if y_ < 75 else WRN).append(f'scene {p}: TEXT TOO HIGH, {k} starts at y {y_:.0f} (limit 90): hard to read at the very top, put its middle at y 150 or lower')      # user rule 2027-01-02
 for (p, k, f), t_ in FACE.items(): ERR.append(f'scene {p}: TEXT OVER A FACE, {k} covers {f}  t={t_:.1f}')
 for p, v in DARK.items():
     m_ = sum(v) / len(v)
     if m_ < 90: (ERR if m_ < 78 else WRN).append(f'scene {p}: SCREEN TOO DARK, {m_:.0f} (at least 90): use a brighter place or time of day')
 for w in sorted(VC.WARN): ERR.append(w)
 for p, s in thin.items():
-    if s >= 1: ERR.append(f'scene {p}: EMPTY SCREEN for {s:.1f} s (nothing beside the characters)')
+    if s >= 1 and not next(x for x in V.SPECS if x['p'] == p)['bg'].startswith('3d-'): ERR.append(f'scene {p}: EMPTY SCREEN for {s:.1f} s (nothing beside the characters)')
 # --- blank moments, empty charts, size of the leaders (user rules 2027-01-01)
 SPAN = {'pl': (4, 5), 'lb': (4, 5), 'big': (4, 5), 'word': (4, 5), 'say': (4, 5), 'old': (4, 5), 'p': (5, 6), 'info': (4, 5), 'img': (2, 3), 'ic': (3, 4), 'bd': (4, 5), 'mystery': (3, 4), 'flag': (3, 4), 'flagpair': (3, 4), 'flagrow': (3, 4), 'fort': (4, 5), 'stamp': (3, 4), 'tag': (2, 3), 'write': (2, 3), 'env': (2, 3), 'glass': (2, 3)}
 _s = []
@@ -53,7 +55,7 @@ for i, s in enumerate(V.SPECS):
         if q[0] == 'info' and q[2].get('at') and V.A(q[2]['at'][0]) - (x or a) > 1.2: (ERR if V.A(q[2]['at'][0]) - (x or a) > 2.5 else WRN).append(f'scene {s["p"]}: EMPTY CHART for {V.A(q[2]["at"][0]) - (x or a):.1f} s: {q[1]} is on the screen before anything is in it. Start it later and show something else of the line first')
     c = a
     for x, y in sorted(iv) + [(b, b)]:
-        if x - c > .9 and len(s['chars']) < 4: (ERR if x - c > 1.5 else WRN).append(f'scene {s["p"]}: BLANK for {x - c:.1f} s from t={c:.1f}: only people and the place. Put a chart, icon or text there from the spoken words')
+        if x - c > .9 and len(s['chars']) < 4 and not (s['bg'].startswith('3d-') and x - c < 3): (ERR if x - c > 1.5 else WRN).append(f'scene {s["p"]}: BLANK for {x - c:.1f} s from t={c:.1f}: only people and the place. Put a chart, icon or text there from the spoken words')
         c = max(c, y)
     z = [q[5]['scale'] for q in s['chars'] if q[0] != 'host' and len(q) > 5 and q[5].get('scale')]
     if z: _s.append(max(z) <= 1.2)
@@ -86,7 +88,7 @@ for i, s in enumerate(V.SPECS):
         if y - x > 5: WRN.append(f'scene {s["p"]}: SLOW, nothing new for {y - x:.1f} s from t={x:.1f}')
     if not any(c[0] == 'host' for c in s['chars']) and not s['chars'] and not any(q[0] == 'img' for q in s['items']): WRN.append(f'scene {s["p"]}: no host, no people and no picture')
     if i and V.SPECS[i - 1]['bg'].split('@')[0] == n: (ERR if i > 1 and V.SPECS[i - 2]['bg'].split('@')[0] == n else WRN).append(f'scene {s["p"]}: same background "{n}" in neighbouring scenes: 2 are fine when people, size or time of day change, never 3')
-    if n not in PLAIN and not n.startswith('wb-'):      # the place must come from the words (user rule 2027-01-01)
+    if n not in PLAIN and not n.startswith(('wb-', '3d-')):      # the place must come from the words (user rule 2027-01-01)
         last = V.SPECS[i + 1]['p'] - 1 if i + 1 < len(V.SPECS) else len(V.PH); near = ' '.join(str(V.PH[k - 1].get('text', '')) for k in range(max(1, s['p'] - 2), min(len(V.PH), last + 2) + 1)); words = [w for w, b_ in V._ns['PLACES_IN_SCRIPT'].items() if n in (b_ if isinstance(b_, (list, tuple)) else [str(b_).split('@')[0]])] + ([s['why']] if s.get('why') else [])
         if not any(w in near for w in words): ERR.append(f'scene {s["p"]}: BACKGROUND DOES NOT FIT THE WORDS: "{n}". Use a place that the line is about, or write why=\'word\' with the word of this line that means the place')
     if [q for q in s['items'] if q[0] == 'ic' and q[1] == 'bubble']: ERR.append(f'scene {s["p"]}: an empty "..." bubble says nothing: use say with real words, or leave it out')
@@ -242,7 +244,18 @@ if not only:
         if k in VP.PEOPLE and not (k in VP.ALIAS and VP.PEOPLE[k]['dress'] and k not in used): L = VP.PEOPLE[k]; sig[tuple(str(L.get(x)) for x in ('style', 'dress', 'c1', 'stache', 'beard', 'glasses', 'hair'))].add(k)
     for v in sig.values():
         if len(v) > 1: ERR.append(f'these people look the same: {", ".join(sorted(v))}')
-dr = [(s['p'], c[5].get('dress', 'normal')) for s in V.SPECS for c in s['chars'] if c[0] == 'host' and len(c) > 5]; print('OPENING DRESS', {'old': 'A old', 'festival': 'B festival', 'silkblue': 'C silkblue'}.get(dr[0][1], dr[0][1]) if dr else '-'); print('DRESSES', '  '.join(f'{k} x{v}' for k, v in collections.Counter(d for _, d in dr).most_common()), '  changes:', sum(a[1] != b[1] for a, b in zip(dr, dr[1:])))
+# --- bigger charts, pictures on both sides, 3D (user rules 2027-01-02)
+if not only and tot > 120:
+    _ar = sorted(AREA.values()); _sd = [('L' if x < 860 else 'R' if x > 1060 else 'M') for s in V.SPECS for q in s['items'] if q[0] == 'img' and q[4] not in ('full', 'duo') for x in [q[5][0]]]; print('PICTURE SIDES', ' '.join(_sd) or 'none')
+    if _ar: m_ = _ar[len(_ar) // 2]; print(f'CHART SIZE   middle {m_:.0%} of the screen (target 28% or more), small ones: ' + (', '.join(f'scene {p} {v:.0%}' for p, v in AREA.items() if v < .18) or 'none'))
+    if _ar and m_ < .28: (ERR if m_ < .24 else WRN).append(f'CHARTS TOO SMALL: the middle chart fills {m_:.0%} of the screen, at least 28%: scale 1.25 to 1.35, a wider w, the host with shot=\'small\', some charts alone on the full screen')
+    if len(_sd) > 4 and max(_sd.count('L'), _sd.count('R')) > .7 * len(_sd): ERR.append(f'PICTURES ON ONE SIDE: {_sd.count("L")} left, {_sd.count("R")} right: change the side (a fifth value (430, 520) with the host at x 1580, or side=\'R\')')
+    if any(a == b == c != 'M' for a, b, c in zip(_sd, _sd[1:], _sd[2:])): WRN.append('three pictures one after the other on the same side: change the side')
+    _3 = [(V.SB[i], V.SB[i + 1] - V.SB[i]) for i, s in enumerate(V.SPECS) if s['bg'].startswith('3d-')]; _t3 = sum(x[1] for x in _3); print(f'3D TIME      {_t3:.0f} s in {len(_3)} scenes (target {.24 * V.DUR:.0f} to {.3 * V.DUR:.0f} s)')
+    if _t3 < .2 * V.DUR: WRN.append(f'only {_t3:.0f} s of 3D: he wants more, about a quarter of the video (guide section 5c)')
+    _g3 = [0] + [x[0] for x in _3] + [V.DUR]; _w3 = max(b - a for a, b in zip(_g3, _g3[1:]))
+    if _3 and _w3 > 120: WRN.append(f'{_w3:.0f} s without a 3D scene: spread them over the full video')
+dr = [(s['p'], c[5].get('dress', 'normal')) for s in V.SPECS for c in s['chars'] if c[0] == 'host' and len(c) > 5]; print('OPENING DRESS', dr[0][1] if dr else '-'); print('DRESSES', '  '.join(f'{k} x{v}' for k, v in collections.Counter(d for _, d in dr).most_common()), '  changes:', sum(a[1] != b[1] for a, b in zip(dr, dr[1:])))
 _dt = collections.Counter()
 for a, s in enumerate(V.SPECS):
     for d in {c[5].get('dress', 'normal') for c in s['chars'] if c[0] == 'host' and len(c) > 5}: _dt[d] += V.SB[a + 1] - V.SB[a]

@@ -89,6 +89,32 @@ newbg('dam', dam, outdoor=True, tex='canvas')        # tex: grain canvas halfton
 ```
 Kit parts (K.): sky wall ground hills tree bush rocks palm hut heads board building shop window door shelf table bed lamp sea boat car auto pump well dam solar tower bars_cell machine crates. Read `engine/vid_kit.py` for their numbers. Add your own shapes with `c.p c.r c.e c.l c.glow`. A good fresh place has a sky or wall, a ground, 3 or more clear objects that say what the place is, and a calm middle for charts. Render it once and look before using it: remake it if it looks plain. `example/fresh.py` is a working example.
 
+## 3c. Faces of the main leaders (user rule 2027-01-02)
+**Saved = used as it is. A prompt only for a new main leader.** Main leader = a person of the title, or one who is on the screen in many scenes. Everybody else is drawn in the old way (`man()`, section 3).
+1. Look at the saved people that `get` printed. Vijay = `vijayface` (white shirt) and `vijayfaceb` (black coat); only black and white clothes, take turns. Kamal Haasan = `kamalface`. Every other saved leader (`eps`, `stalin`, `seeman`, `annamalai` ...) stays as he is: no new prompt, unless he asks for it.
+2. A new main leader without a saved face: look him up on the web (section 3, "How a real person looks"), fill the LOOK line, and give him this prompt in its own copy box, together with the other picture prompts:
+```
+Create ONE single 16:9 image, 2K resolution (2752 x 1536 px): a clean 4-column x 2-row grid with 8 heads of the SAME man, a cute 2D cartoon version of <NAME, Tamil Nadu politician>.
+
+LOOK (same in all 8): <hair, forehead, eyebrows, moustache or beard, skin tone, glasses, age, one special feature>. He must be easy to recognise, but friendly and cute.
+
+POSE: every head looks STRAIGHT at the camera. Full front view. Both eyes on one level line. Both ears visible equally. Nose, lips and chin exactly in the middle. NO tilt, NO side view, NO half turn.
+
+HEAD ONLY: cut cleanly along the jaw and chin. No neck, no collar, no shoulders, no body.
+
+EXPRESSIONS:
+Row 1: 1 normal calm face, 2 soft closed-lip smile, 3 happy smile with a few teeth and OPEN eyes, 4 proud confident look
+Row 2: 5 worried, 6 angry, 7 shocked with a small open mouth, 8 normal face with eyes closed (blink)
+
+STYLE: clean 2D vector cartoon, thick dark brown outline, flat colours with soft simple shading. Not a photo, not 3D.
+
+LAYOUT: plain pure green background (#00FF00) everywhere, all 8 heads the same size, each in the middle of its box, with empty green space around it. No green on the face. No grid lines, no text, no logo, no shadow on the background.
+```
+   Green clothes do not matter (head only). For a woman write "woman" and name hair, bindi and earrings. Never a laugh with closed eyes: he did not like it.
+3. When the sheet is here: `python3 engine/cut_heads.py SHEET name`, look at `heads_name.jpg` (straight, in the middle, no green edge, no neck; `--eyes` turns a tilted head). Then save the person: `man('nameface', dress='veshti', c1=.., c2=.., c3=.., style='none', hair='#..', skin='#..', w=1.06, head=1.03, headfn=VP.headface('name'))` in `engine/saved/person_nameface.py`. Skin = the colour of the face. The head is about as wide as the shoulders, never bigger (Vijay's first head was too large). Look at one still beside the host.
+4. If he does not send the sheet, draw the leader yourself in the old way and go on.
+5. **The face pictures (`engine/heads/`) are private:** they are only in the skill file that he saves, never on GitHub (the tools leave them out). So after a new face: tell him in one line that it stays for the next video only with a skill file made by an update, and offer the update. Say "face pictures are missing" when `get` does not list them, and use his older saved look (`vijaytvk`, `kamalhaasan`) until he sends them.
+
 ## 3b. Save everything new, by yourself (user rule 2026-12-24)
 Every new person, place, icon, flag, symbol or dress goes in its own small file in the work folder: `engine/saved/<kind>_<name>.py`, kind = person place icon flag symbol dress. The engine loads it by itself, so do not write it in `scenes.py` too.
 ```
@@ -203,12 +229,25 @@ He compared the same minute old and new and chose the new one. **It only improve
 16. **No blank moment (user rule 2027-01-01).** From the first half second of a scene something of the spoken line is on the screen: a chart, an object, a number or a text, not only people and a place. Let the first item start at `S12-0.3`. A chart does not stand there empty: it starts just before its first value is spoken, and until then an icon or a text shows the line. `analyze.py` prints `BLANK` and `EMPTY CHART`.
 17. **A little lower (user rule 2027-01-01).** The engine moves every scene 40 px down (`LAYOUT['down'] = 40`), so the top texts are not at the edge and the floor at the bottom is not so empty. Write all places as before; what you write at y 110 is shown at y 150. So nothing to read below y 820 in `scenes.py` (the limit 864 is for the finished picture), and the name under a `round` picture at y 790 with the picture at (1430, 468).
 18. Nothing growing out of a head: look at what stands behind people (the coloured tower in `partyground` and `smalltown`).
+19. **Text not at the very top either (user rule 2027-01-02: hard to read there).** The middle of a top text is at y 150 or lower in `scenes.py` (190 in the picture), better 200 to 330 beside the face of the speaker, or in the free space between the host and a picture. When a chart has its own title, no extra heading over it. `analyze.py` stops `TEXT TOO HIGH`.
+20. **Infographics bigger (user rule 2027-01-02).** In the Kamal video the middle chart filled 22% of the screen, too small. Target 28% or more, the big ones 35 to 42%: scale 1.25 to 1.35 for flat charts (bars, torch, vs, clip, flow), for tall ones (towers, cols) 1.1 with a wider `'w': 1080`, so that they do not touch the top. The host stands at the side with `shot='small'`; 1 chart of 4 stands alone in the middle of the full screen without the host. Chart left and host right as often as chart right and host left. `analyze.py` prints `CHART SIZE`. Tested places: `HS(300, shot='small')` + towers at (1230,475) 1.1 w 1080; torch at (730,470) 1.3 + `HS(1610, shot='small')`; road at (960,470) 1.15 alone.
 ```
 Sc(112, 'emptystage', [LD('seeman', 430, 'talkR', face='angry')], [('info', 'tug', {...}, (1270,390), 'S112', None, 1.25), ('lb', 'சீமான்', (430,130), 58, 'S112', None), ('pl', 'ஒண்ணு *சேராது*', (1270,735), 84, 'T113.3', None)], soft=8)
 Sc(120, 'road@night', [LD('vijaytvk', 900, 'down', shot='mid', face='worried')], [...], back=[('grow', 'flip:lorry', (2250,730), (1480,730), 1.7, 1.7, 'S122', 'S123')])
 ```
 `soft=8` blurs the place behind a half body or a chart. `back`, `light` and `cam` do not work with `side='R'`, and a scene without the host is not turned with it either: write the places by hand. `back` = things behind the people; `grow` drives in and stops when both sizes are the same, or comes nearer when the second size is bigger. `crowd=860` = heads of a crowd in front. Half body: feet are out of the frame, so keep x 430 or 1490 and the content on the other side.
 `CAMERA['calm'] = False` at the top of `scenes.py` brings the old slow zoom back, only when he asks.
+
+## 5c. 3D scenes between the 2D scenes (user rule 2027-01-02: more 3D)
+Real 3D places (three.js) with our own 2D people standing in them, as the background of a normal scene. He liked it in the Kamal video (2 minutes in 19 scenes) and wants more: **about a quarter of the video, 3 to 3.5 minutes in a 12 to 15 minute video, 24 to 30 scenes of 4 to 10 s, spread from the first scene to the end.** Never more than 2 minutes without one. 2D stays the main look.
+1. Where: the first picture, big places and crowds (rally, sabha, street), one object that carries the idea (torch, chair, door, lock), things that grow or fall (house, towers, seats), a map from above, the answer. Not for a face talk or a chart with many words.
+2. In the work folder: `python3 engine/three/t3d.py new`. It makes `t3d/story.js` with the 19 clips of the Kamal video as examples and `t3d/plan3d.json`. The first time it loads the packages (1 minute).
+   Example clips: studio (two stars, two stands) rally (crowd from behind, stage, flag) torch (beam over a village) tnmap (Tamil Nadu from above, light on cities) gap (two towers, small gap) race (running on a road) far (stage and far village) behind (one person, camera rises: thousands) house (walls grow) army (view from the stage) battery (torch gets weak) shop (small and big shop) seats (2 chairs, 90 chairs) sabha (seat half circle, 108 light up) ward (lamps go on one by one) lamp (street lamp repaired) street (people stop a man) beams (light from above, light from below) doors (two doors).
+3. Write the clips of THIS story: keep the parts at the top of `story.js`, change an example or write a new one with `build(S)` and `return t => {...}`. Times come from the voice: `q(45, 4)` = word 4 of phrase 45, `q(46)` = start of phrase 46. Never the same clip twice in a video, and in the next video other places and ideas (a clip may come back only when it is really changed). Real leaders are not built in 3D: put them on top with `LD(...)` in `scenes.py`, feet on the floor of the place.
+4. `plan3d.json`: `"clips": {"rally": [27, 29]}` = from phrase 27 up to, not with, phrase 29: the same phrases as the scene `Sc(27, '3d-rally', [...], [...])` and the next `Sc`. `"people"`: only the 2D people that the clips use.
+5. `t3d.py make`, `t3d.py shots`, **look at `t3d/shots.jpg`**: nothing cut off, bright enough, the main thing big, no one floating. Then `export VID_3D=$PWD/t3d/f3`, and the stills of `vid_main.py` show the scene with texts.
+6. `t3d.py render` again and again until `3D DONE`. About 0.7 s for each frame with 2 workers: 3 minutes of 3D = about 50 to 60 minutes. Start it as soon as the clips are right and go on with the 2D scenes meanwhile; `render.py video` waits for clips that are not ready. Tell him the longer time at the start.
+7. Texts on a 3D scene follow section 5b. A 3D scene that is a chart or map itself counts as an infographic: `CHART3D.add('name')` in `scenes.py`. `fore='leaves'` in `Sc(...)` = soft leaves in the front corners of a 2D village or street scene, for depth, 2 or 3 times in a video.
 
 ## 6. Scene language (`scenes.py`)
 Anchors: `S12` start of phrase 12, `E12` end, `T12.3` word 3 of phrase 12 (counting from 0), and offsets `S12+0.4`. Never guess seconds.
@@ -255,14 +294,16 @@ Ready backgrounds (anything else: draw it with newbg): stage city wall paper cas
 | rain | rain waterfall (dark blue `raindark` when the face is sad, crying or worried) |
 | night | night space, and any place with `@night` that has no dress of its own |
 | lab / sport | lab / stadium |
-| silkblue | only the opening (one of three) and the thank-you ending |
+| silkblue | the thank-you ending (and the opening of the boy alone) |
+| anarkali longcoat lehenga shrug | opening of the girl by turns; later also in the middle |
+| palazzo vest sharara capegown | everyday, by turns with the old ones: orange top with wide pants, waistcoat (offices, politics), purple short top with frilled pants, blue gown with cape |
 | sunny | everyday: the normal model in yellow with a blue shawl, boy in a yellow (or, beside the girl, blue) jacket. He chose this himself |
 | leaf | everyday: girl long green frock, boy checked shirt with belt and jeans |
 | rose | everyday: girl pink jacket and jeans, boy striped T-shirt and jeans |
 | quiet | sad or serious parts: girl grey churidar with shawl, boy plain full-sleeve shirt |
 | normal | one neutral part at most, and always the last scene before the thank-you ending |
 
-These four are in `references/dresses_everyday.jpg`. **A new dress is another model (cut, sleeves, lower part), not only another colour (user rule 2026-12-26).** `sunny` is the one exception, so do not put `sunny` and `normal` next to each other.
+These four are in `references/dresses_everyday.jpg`, the 8 new ones in `references/dresses_new.jpg`. **Old and new are mixed, no old dress is ever taken out (user rule 2027-01-02).** **A new dress is another model (cut, sleeves, lower part), not only another colour (user rule 2026-12-26).** `sunny` is the one exception, so do not put `sunny` and `normal` next to each other.
 
 - Go through the scenes after planning and set `HS(..., dress='old')` where the line tells an old story in a neutral place, and `HOST['dress_at']['fortgate'] = 'old'` for a fresh `newbg` place with a clear mood. `HS(..., dress='normal')` keeps the normal dress in one scene.
 - **Every part of the story has its own dress, and keeps it for the whole part (user rule 2026-12-26: the blue normal dress filled 86% of the Kolathur video; never again).** After a part the host does not go back to blue, he or she goes on to the next dress.
@@ -270,9 +311,11 @@ These four are in `references/dresses_everyday.jpg`. **A new dress is another mo
   - Left out: the engine cuts parts of about 75 seconds and chooses by itself. Look at the result.
   - A single scene in court, rain, lab or stadium still gets its own dress while there is room. At most 15 changes (`HOST['dress_max']`; 0 = a dress in every fitting scene, only when the user asks). `HS(..., dress='old')` by hand always stays.
   - Limits, checked by `analyze.py` (line `DRESS TIME`): normal at most 25% of the video, any other dress at most 35%. An error must be fixed before rendering. Say the dress time in one line when you deliver.
-- **Every video starts in one of three classic Tamil dresses** (he chose them; scenes that start in the first 20 s): `old` = A half saree, shirt + veshti; `festival` = B purple silk saree, silk veshti; `silkblue` = C blue and gold. Girl and boy wear the matching pair here. No other dress in the opening.
-  - **Take turns, never the same one twice in a row.** Look for the line `Opening dress:` of his last video (this chat, memory, past chats) and set the next one: A, B, C, A ... with `HOST['dress_first'] = 'festival'`. If you cannot find it, leave `dress_first` out: the engine picks one by the script. `analyze.py` prints it. When you deliver, write `Opening dress: B`.
-  - A sad opening (death, accident, loss): always `old`, silk looks too festive. The engine does it when the face is sad or crying; with another face set `dress_first = 'old'` yourself, also when it breaks the turn.
+- **The girl opens every video in one of 5 fixed dresses, in this order (user rule 2027-01-02):** `anarkali`, `longcoat`, `lehenga`, `shrug`, `festival` (the only saree: the same saree at every start was boring). Scenes that start in the first 20 s. See `references/opening_dresses.jpg`.
+  - **Take turns, never the same one twice in a row.** Look for the line `Opening dress:` of his last video (this chat, memory, past chats) and set the next one: `HOST['dress_first'] = 'longcoat'`. The Kamal video had `festival`, so the next one starts with `anarkali`. If you cannot find it, leave `dress_first` out: the engine picks one by the script. `analyze.py` prints it. When you deliver, write `Opening dress: anarkali`.
+  - Do not use the opening dress again in the middle of the same video. The green frock (`leaf`) never opens a video.
+  - A sad opening (death, accident, loss): `longcoat`, bright silk looks too festive. The engine does it when the face is sad or crying; with another face set `dress_first` yourself, also when it breaks the turn.
+  - Two hosts: the boy wears the matching dress. The boy alone keeps his three classic ones by turns: `old`, `festival`, `silkblue`.
 - **The thank-you ending: always both hosts in `silkblue` (C)**, also in Single mode (`ENDING` in `vid_dress.py`).
 - The dress never changes inside one scene. If the host tells one story over two scenes in the same place, keep the same dress.
 - `HOST['dress'] = 'normal'` = one dress in the whole video, only when the user asks. `analyze.py` prints which dresses are used and how often they change.
@@ -333,6 +376,8 @@ newflag('name', None, fn=lambda d: ...)       fresh drawing on 600x400 with d.r(
 - **funnel**: many -> few. rows=[(label, value_text)] 3 or 4
 - **puzzle**: pieces of one answer lock together. rows=[4 labels]
 - **tug**: tug of war. a, b names, win = -1..1 (right side wins = 1), ca, cb
+- **torch**: light beams, the longer the more. title, rows=[(label, value_text, 0..1)], w
+- **towers**: 3D block towers that grow. title, rows=[(label, value, color)], w
 - **race**: race track. rows=[(name, finish 0..1, value_text)]
 - **paper**: newspaper clipping with OUR summary line (never a real paper's name or a fake quote). top, rows=[big line, second line]
 - **breaking**: news strip that slides in. head, text
@@ -403,6 +448,7 @@ Speed: about 0.6 to 1 second of rendering per second of video on 2 cores.
 ## 10. Deliver
 Tell the user at the start how many minutes the job should take, and at the end how many it took. Send the MP4. Say: length, the measured mix (infographics / pictures / cartoon, Tamil / English), where the sounds are, and any claim in the script you could not verify. Say that the timing comes from his own voice, and which tool made it (TinyASR or Whisper). 
 **Always in the same reply, without asking: the things that did not come with the script (user rules 2026-12-26 and 2026-12-31):**
+**Read sections 9 and 10 of `skills/script-writer/vidai-unlock-script-writer.md` in the repo FIRST, every time, and follow the template word for word (user rule 2027-01-02: each video came in another style).** Check before sending: titles 45 to 65 characters, number 1 and 2 in simple English starting with Why or A vs B, number 3 the Tamil + English backup; the first line has full name + party; 4 to 7 points; 6 to 9 chapters; exactly 5 hashtags in the fixed order; 10 to 12 tags.
 1. **Titles:** 3, best marked. If the script pack of this video already has titles, use the same ones.
 2. **Description** in one copy box, complete: real chapter times (from the first phrase of each part in `phrases.json`, first one 0:00, none for the thank-you ending), sources with links, hashtags. If the script was written in another chat, look the sources up again on the web; never invent a link. Never leave "[time]" in it. Add "Map: DataMeet, CC BY 4.0" when a map is used. The secret is never told in title, first lines, points or chapter names.
 3. **Tags** and **pinned comment**, each in its own copy box.

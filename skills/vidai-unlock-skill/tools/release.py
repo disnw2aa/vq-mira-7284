@@ -17,15 +17,18 @@ def next_version(v):
 
 
 def files(root):
-    return {os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) if '__pycache__' not in d.split(os.sep) for f in fs if not f.endswith('.pyc')}
+    return {os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) if '__pycache__' not in d.split(os.sep) for f in fs if not f.endswith('.pyc') and not os.path.relpath(os.path.join(d, f), root).startswith(gh.PRIVATE)}      # the private face pictures never go to GitHub or into the backups there
 
 
 def rd(*p): return open(os.path.join(*p), 'rb').read()
 
 
-def pack(root, out, how=zipfile.ZIP_DEFLATED):
+def pack(root, out, how=zipfile.ZIP_DEFLATED, private=False):
     with zipfile.ZipFile(out, 'w', how) as z:
         for f in sorted(files(root)): z.write(os.path.join(root, f), os.path.join(gh.SKILL, f))
+        if private:                                                          # only the file for him holds the face pictures
+            d = os.path.join(root, gh.PRIVATE)
+            for f in sorted(os.listdir(d)) if os.path.isdir(d) else []: z.write(os.path.join(d, f), os.path.join(gh.SKILL, gh.PRIVATE, f))
     return out
 
 
@@ -68,7 +71,7 @@ def main():
         pack(cur, back, zipfile.ZIP_STORED)                                  # stored, not squeezed: git then keeps only the differences
         with zipfile.ZipFile(back) as z:
             if z.testzip() or len(z.namelist()) != len(files(cur)): raise SystemExit('the backup is not good, nothing was replaced')
-        open(os.path.join(new, 'VERSION'), 'w').write(num + '\n'); shutil.rmtree(cur); shutil.copytree(new, cur, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        open(os.path.join(new, 'VERSION'), 'w').write(num + '\n'); shutil.rmtree(cur); shutil.copytree(new, cur, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', 'heads'))
     if script: shutil.copy(new, os.path.join(cur, SCRIPT)); open(os.path.join(cur, 'VERSION'), 'w').write(num + '\n')
     note = '; '.join(f'{t}: {", ".join(l)}' for t, l in (('new', added), ('changed', changed), ('removed', removed)) if l)
     with open(sheet, 'a', encoding='utf-8', newline='') as f:
@@ -77,7 +80,7 @@ def main():
     except (SystemExit, RuntimeError) as e: gh.git('reset', '-q', '--hard', start); raise SystemExit(f'NOT PUBLISHED, nothing was lost. {e}')
     os.makedirs(a.out, exist_ok=True); out = os.path.join(a.out, SCRIPT if script else gh.SKILL + '.skill')
     if script: shutil.copy(new, out) if os.path.abspath(out) != new else None
-    else: pack(new, out)
+    else: gh.heads(os.path.join(new, 'engine')); pack(new, out, private=True)
     print(f'backup: {os.path.basename(back)} | new version: {num} | uploaded to GitHub\nsend this file: {out}')
 
 

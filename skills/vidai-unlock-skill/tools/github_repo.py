@@ -2,6 +2,7 @@
 """The GitHub repo with a full copy of this skill, its old versions, the script file, the idea list and every new item made for a video.
    python3 tools/github_repo.py get WORK_FOLDER             copy the engine into the work folder, add the items saved on GitHub, compare the skill versions, show the mistakes list
    python3 tools/github_repo.py save WORK_FOLDER "note"     upload new or fixed items from WORK_FOLDER/engine/saved/
+   python3 tools/github_repo.py heads WORK_FOLDER           bring the private face pictures of the leaders into WORK_FOLDER/engine/heads
    python3 tools/github_repo.py mistake "what went wrong" "what to check next time"
 Reading needs no login. Saving: call the add_repo tool (owner disnw2aa, repo vq-mira-7284, access push) first."""
 import csv, datetime, glob, os, re, shutil, subprocess, sys
@@ -10,6 +11,7 @@ URL = os.environ.get('GITHUB_REPO_URL') or f'https://github.com/{OWNER}/{REPO}' 
 SKILL = 'vidai-unlock-skill'
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 REF = '+refs/heads/main:refs/remotes/origin/main'
+PRIVATE = os.path.join('engine', 'heads')      # face pictures made from his sheets: only in the skill file he saves, NEVER on GitHub (the repo is public)
 KINDS = ('person', 'place', 'icon', 'flag', 'symbol', 'dress')
 
 
@@ -22,6 +24,16 @@ def git(*a, ok=False, cwd=None):
     r = subprocess.run(['git', *a], cwd=cwd or folder(), capture_output=True, text=True)
     if r.returncode and not ok: raise RuntimeError(f'git {a[0]}: ' + r.stderr.strip()[-400:])
     return r
+
+
+def heads(engine, *more):
+    """bring the private face pictures into engine/heads from this skill, the saved skill in Claude or a folder given by hand"""
+    t = os.path.join(engine, 'heads'); n = 0
+    for d in [*more, os.path.join(ROOT, PRIVATE), *sorted(glob.glob(os.path.expanduser(f'~/.claude/skills/synced/*/{SKILL}/{PRIVATE}')))]:
+        for f in sorted(glob.glob(os.path.join(d, '*.png'))):
+            q = os.path.join(t, os.path.basename(f))
+            if not os.path.exists(q): os.makedirs(t, exist_ok=True); shutil.copy(f, q); n += 1
+    have = sorted({os.path.basename(f).rsplit('_', 1)[0] for f in glob.glob(os.path.join(t, '*.png'))}); print(f'face pictures: {" ".join(have) or "none"} ({n} added)'); return have
 
 
 def today(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).strftime('%d-%m-%Y')
@@ -67,7 +79,7 @@ def about(f):
 def get(work):
     mine = os.path.join(work, 'engine')
     if not os.path.isdir(mine): shutil.copytree(os.path.join(ROOT, 'engine'), mine, ignore=shutil.ignore_patterns('__pycache__')); print('engine copied to', mine)
-    os.makedirs(os.path.join(mine, 'saved'), exist_ok=True)
+    os.makedirs(os.path.join(mine, 'saved'), exist_ok=True); heads(mine)
     try: d = pull()
     except RuntimeError as e:
         print(f'WARNING: GitHub cannot be reached, going on with what is in this skill. Tell the user in one line. ({e})'); return
@@ -94,6 +106,7 @@ def save(work, note):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 2 and a[0] == 'get': os.makedirs(a[1], exist_ok=True); get(os.path.abspath(a[1]))
+    elif len(a) == 2 and a[0] == 'heads': heads(os.path.join(os.path.abspath(a[1]), 'engine'))
     elif len(a) == 3 and a[0] == 'save': save(os.path.abspath(a[1]), a[2])
     elif len(a) == 3 and a[0] == 'mistake':
         d = pull(); p = os.path.join(d, 'records', 'mistakes.csv')

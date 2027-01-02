@@ -10,7 +10,7 @@ from vid_assets import crowd_layer
 from vid_icons2 import icon
 from vid_bg import background, FEET, zoom, cv2
 from vid_info import info_img, ez
-import vid_info2, vid_info3
+import vid_info2, vid_info3, vid_info4
 import vid_fx as FX
 import vid_people as VP
 from vid_people import char, folk, man, cast
@@ -213,16 +213,17 @@ def newicon(name, fn, w=300, h=300):
     import vid_icons2; vid_icons2.CUSTOM[name] = (fn, w, h)
 
 
+CHART3D = {'tnmap', 'gap', 'battery', 'seats', 'sabha'}      # 3D scenes that are charts or maps themselves; scenes.py: CHART3D.add('name')
 SPECS = []; IMGS = {}; SND = []; SOUND = {'mode': 'auto'}
 
 
 def Snd(name, at, vol=1.0): """extra sound: Snd('ding', 'T12.3')"""; SND.append((name, at, vol))
 
 
-def Sc(p, bg, chars, items, z=None, cx=.5, trans='fade', punch=(), side='L', tagx=None, cam=None, soft=0, back=(), crowd=None, light=(), why=None):
+def Sc(p, bg, chars, items, z=None, cx=.5, trans='fade', punch=(), side='L', tagx=None, cam=None, soft=0, back=(), crowd=None, light=(), why=None, fore=None):
     """p first phrase | bg | chars | items | trans = fade slide up iris flash | punch = anchors where the camera gives a short push-in | side='R' turns the scene around: host right, content left (write it as always, host left) | tagx = centre of the heading"""
     z = z or ((1.0, 1.0) if CAMERA['calm'] else (1.0, 1.05))
-    SPECS.append(dict(p=p, bg=bg, chars=list(chars), items=list(items), z=z, cx=cx, trans=trans, punch=[punch] if isinstance(punch, str) else list(punch), side=side, tagx=tagx, cam=cam, soft=soft, back=list(back), crowd=crowd, light=list(light), why=why))
+    SPECS.append(dict(p=p, bg=bg, chars=list(chars), items=list(items), z=z, cx=cx, trans=trans, punch=[punch] if isinstance(punch, str) else list(punch), side=side, tagx=tagx, cam=cam, soft=soft, back=list(back), crowd=crowd, light=list(light), why=why, fore=fore))
 
 
 import vid_dress as VD
@@ -258,7 +259,7 @@ def DUO(left=360, right=1560, swap=False, near=False, girl=None, boy=None, **ex)
 
 
 cream, gold, red, dark, green, blue, white, teal, chalk = 'cream', 'gold', 'red', 'dark', 'green', 'blue', 'white', 'teal', 'chalk'
-_ns = dict(HOST=HOST, PEOPLE_IN_SCRIPT=PEOPLE_IN_SCRIPT, PLACES_IN_SCRIPT=PLACES_IN_SCRIPT, FLAGS_IN_SCRIPT=FLAGS_IN_SCRIPT, OBJECTS_IN_SCRIPT=OBJECTS_IN_SCRIPT, newflag=VFL.newflag, newsym=VFL.VS.newsym, symkit=VFL.VS, MYSTERY=MYSTERY, folk=folk, man=man, newbg=newbg, newicon=newicon, K=KIT, math=math, Snd=Snd, SOUND=SOUND, Sc=Sc, HS=HS, LD=LD, CAMERA=CAMERA, LAYOUT=LAYOUT, DUO=DUO, IMGS=IMGS, cast=cast, cream=cream, gold=gold, red=red, dark=dark, green=green, blue=blue, white=white, teal=teal, chalk='chalk')
+_ns = dict(VP=VP, HOST=HOST, PEOPLE_IN_SCRIPT=PEOPLE_IN_SCRIPT, PLACES_IN_SCRIPT=PLACES_IN_SCRIPT, FLAGS_IN_SCRIPT=FLAGS_IN_SCRIPT, OBJECTS_IN_SCRIPT=OBJECTS_IN_SCRIPT, newflag=VFL.newflag, newsym=VFL.VS.newsym, symkit=VFL.VS, MYSTERY=MYSTERY, folk=folk, man=man, newbg=newbg, newicon=newicon, K=KIT, math=math, Snd=Snd, SOUND=SOUND, Sc=Sc, HS=HS, LD=LD, CAMERA=CAMERA, CHART3D=CHART3D, LAYOUT=LAYOUT, DUO=DUO, IMGS=IMGS, cast=cast, cream=cream, gold=gold, red=red, dark=dark, green=green, blue=blue, white=white, teal=teal, chalk='chalk')
 # items made for earlier videos and saved on GitHub: every file has its own names, so they cannot disturb each other or the scenes
 for _g in sorted(__import__('glob').glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'saved', '*.py'))): exec(compile(open(_g, encoding='utf8').read(), _g, 'exec'), {**_ns, 'newdress': VD.newdress})
 _f = os.environ['VID_SCENES']; exec(compile(open(_f, encoding='utf8').read(), _f, 'exec'), _ns)
@@ -302,11 +303,32 @@ def _vig():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2); k = 255 - np.clip((r - .8) * .55, 0, .3) * 255; return np.repeat(k.astype(np.uint8)[:, :, None], 3, 2)
 
 
+@lru_cache(4)
+def frame3d(name, k):
+    d = os.path.join(os.environ.get('VID_3D', 't3d/f3'), name); k = max(0, k)
+    while k > 0 and not os.path.exists(f'{d}/{k:05d}.jpg'): k -= 1
+    f = f'{d}/{k:05d}.jpg'
+    if not os.path.exists(f): f = sorted(__import__('glob').glob(os.path.join(os.path.dirname(d), '..', 'st', name + '_*.jpg')))[1]      # not rendered yet: a small test picture
+    im = Image.open(f).convert('RGB'); return im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS)
+
+
+
+
+@lru_cache(None)
+def leaves_img():
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); r = __import__('random').Random(5)
+    for cx, cy, a0, n in ((-30, H + 10, -88, 9), (W + 30, H + 10, -150, 9)):
+        for k in range(n):
+            a = math.radians(a0 + k * 10 - 5); l = 210 + r.randrange(0, 110); q = [(cx + math.cos(a) * l * u - math.sin(a) * s * 34 * math.sin(math.pi * u), cy + math.sin(a) * l * u + math.cos(a) * s * 34 * math.sin(math.pi * u)) for s, us in ((1, range(0, 11)), (-1, range(10, -1, -1))) for u in [j / 10 for j in us]]; d.polygon(q, fill=('#2f6b35', '#3c8244', '#275a30')[k % 3])
+    return im.filter(ImageFilter.GaussianBlur(6))
+
+
 def draw_scene(i, t):
     """the scene, moved down a little (LAYOUT). A scene with a picture over the whole screen stays where it is"""
     fr = draw_scene0(i, t); d = int(LAYOUT['down'])
     if d <= 0 or any(q[0] == 'img' and q[4] == 'full' for q in SPECS[i]['items']): return fr
-    a = np.asarray(fr); top = cv2.GaussianBlur(np.repeat(a[2:3], d, 0), (9, 1), 0); out = np.concatenate([top, a[:H - d]], 0)
+    if SPECS[i]['bg'].startswith('3d-'): top3 = np.asarray(frame3d(SPECS[i]['bg'][3:], int(round((t - SB[i]) * FPS))))[:d]
+    a = np.asarray(fr); top = cv2.GaussianBlur(np.repeat(a[2:3], d, 0), (9, 1), 0); top = top3 if SPECS[i]['bg'].startswith('3d-') else top; out = np.concatenate([top, a[:H - d]], 0)
     if VC.REC is not None:
         f = lambda r: (r[0], r[1] + d, r[2], min(r[3] + d, max(r[3], 1040))) + tuple(r[4:]); VC.REC[:] = [f(r) for r in VC.REC]; VC.FACES[:] = [f(r) for r in VC.FACES]
     return Image.fromarray(out)
@@ -314,7 +336,10 @@ def draw_scene(i, t):
 
 def draw_scene0(i, t):
     global ZONE, CUR
-    CUR = i; sp = SPECS[i]; lt = t - SB[i]; p = lt / max(SB[i + 1] - SB[i], .1); fr = background(sp['bg'], max(lt, 0), p, sp['z'][0], sp['z'][1], sp['cx']); n = sp['bg'].split('@')[0]; VISIBLE.clear(); fr = ST.world(fr, sp['bg'], sp['soft']); keep = VC.REC
+    CUR = i; sp = SPECS[i]; lt = t - SB[i]; p = lt / max(SB[i + 1] - SB[i], .1); three = sp['bg'].startswith('3d-'); VISIBLE.clear()
+    if three: f3 = np.asarray(frame3d(sp['bg'][3:], int(round(lt * FPS)))); d3 = int(LAYOUT['down']); fr = Image.fromarray(np.concatenate([f3[d3:], f3[:d3]], 0)); n = sp['bg']; VISIBLE.update({'info'} if n[3:] in CHART3D else set())
+    else: fr = background(sp['bg'], max(lt, 0), p, sp['z'][0], sp['z'][1], sp['cx']); n = sp['bg'].split('@')[0]; fr = ST.world(fr, sp['bg'], sp['soft'])
+    keep = VC.REC
     if keep is not None: VC.FACES.clear(); VC.READ.clear()
     VC.REC = None
     for q in sp['back']: item(fr, t, q)
@@ -329,6 +354,7 @@ def draw_scene0(i, t):
     if sp['light']: fr = ST.lights(sys.modules[__name__], fr, t, sp['light'])
     fr = ST.camera(sys.modules[__name__], fr, sp, t, SB[i], SB[i + 1])
     if sp['crowd']: fr.paste(ST.crowd_front(), (-90, int(sp['crowd'] + 9 * math.sin(t * 7))), ST.crowd_front())
+    if sp.get('fore') == 'leaves': lv = leaves_img(); fr.paste(lv, (int(5 * math.sin(t * 1.3)), int(6 * math.sin(t * .9))), lv)
     for q in fu: item(fr, t, q)
     for q in sp['items']:
         if q not in under and q not in top and q not in fu: ZONE = zone_of(sp, q); item(fr, t, q)

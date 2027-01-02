@@ -130,6 +130,7 @@ def bright_eye(p, X, ex, ey, s, blink, fem, k=1):
 
 
 def head_(p, L, mouth, blink, face):
+    if L.get('headfn'): return L['headfn'](p, L, mouth, blink, face)      # a leader with an own drawn face
     y0 = -L['leg'] - L['tor']; h = L['head']; hy = y0 - 74 * h; sk = L['skin']; H = L['hair']; st = L['style']; X = lambda x: x * h; Y = lambda y: hy + y * h; hl = mul(H, 1.9 if sum(rgb(H)) < 200 else 1.12)
     p.poly([(-13, y0 + 12), (-13, y0 - 22), (13, y0 - 22), (13, y0 + 12), (0, y0 + 19)], sk, INK, 4); p.over(lambda l: l.poly([(-13, y0 - 20), (13, y0 - 20), (12, y0 - 4), (-12, y0 - 8)], (60, 20, 20, 60), None))
     if L.get('chain'): p.line([(-16, y0 - 1), (0, y0 + 24), (16, y0 - 1)], L['chain'], 4); p.el(0, y0 + 26, 5, 5.5, L['chain'], INK, 2)
@@ -268,7 +269,7 @@ def body(p, L):
     elif D == 'police':
         legs(p, L, c2, -10, 36); feet(p, L, kind='shoe'); torso(p, L, c1); collar(p, y0, mul(c1, .9), .9); p.line([(0, y0 + 30), (0, y1 - 22)], mul(c1, .72), 3, False); hp = 50 * k; p.poly([(-hp, y1 - 24), (hp, y1 - 24), (hp + 2, y1 - 4), (-hp - 2, y1 - 4)], '#4a2c18', INK, 3.6, False); p.poly([(-13, y1 - 27), (13, y1 - 27), (13, y1 - 1), (-13, y1 - 1)], '#f7c948', INK, 3.4, False); [p.poly([(s * 14, y0 + 40), (s * 36, y0 + 40), (s * 36, y0 + 64), (s * 25, y0 + 70), (s * 14, y0 + 64)], mul(c1, .92), INK, 3, False) for s in (-1, 1)]; p.poly([(16, y0 + 27), (37, y0 + 27), (37, y0 + 36), (16, y0 + 36)], '#2a2118', INK, 2, False); [p.line([(s * 36 * k, y0 + 1), (s * 52 * k, y0 + 8)], '#a3202c', 9, False) for s in (-1, 1)]
     elif D == 'blazer':
-        legs(p, L, c2, -10, 36); feet(p, L, kind='shoe'); torso(p, L, '#ffffff'); p.poly([(-7, y0 + 18), (7, y0 + 18), (11, y0 + 84), (0, y0 + 96), (-11, y0 + 84)], L['tie'], INK, 3, False) if L.get('tie') else None; [p.poly([(s * 12 * k, y0 + 58), (s * 26 * k, y0 - 3), (s * 52 * k, y0 + 10), (s * 43 * k, y0 + 78), (s * 57 * k, y1 + 22), (s * 10 * k, y1 + 30), (s * 2, y0 + (100 if L.get('tie') else 84))], c1) for s in (1, -1)]; [p.poly([(s * 24, y0 - 2), (s * 38, y0 + 30), (s * 26, y0 + 36), (s * 30, y0 + 44), (s * 4, y0 + 82), (s * 14, y0 + 40)], mul(c1, 1.22), INK, 3.4, False) for s in (-1, 1)]; [p.el(3, y0 + 96 + 20 * j, 4, 4, c3, INK, 2) for j in (0, 1)]
+        legs(p, L, c2, -10, 36); feet(p, L, kind='shoe'); torso(p, L, '#ffffff'); p.poly([(-7, y0 + 18), (7, y0 + 18), (11, y0 + 84), (0, y0 + 96), (-11, y0 + 84)], L['tie'], INK, 3, False) if L.get('tie') else None; [p.poly([(s * 12 * k, y0 + 58), (s * 26 * k, y0 - 3), (s * (52 if L['female'] else 64) * k, y0 + 10), (s * (43 if L['female'] else 58) * k, y0 + 78), (s * (57 if L['female'] else 60) * k, y1 + 22), (s * (10 if L['female'] else 3) * k, y1 + 30), (s * 2, y0 + (100 if L.get('tie') else 84))], c1) for s in (1, -1)]; [p.poly([(s * 24, y0 - 2), (s * 38, y0 + 30), (s * 26, y0 + 36), (s * 30, y0 + 44), (s * 4, y0 + 82), (s * 14, y0 + 40)], mul(c1, 1.22), INK, 3.4, False) for s in (-1, 1)]; [p.el(3, y0 + 96 + 20 * j, 4, 4, c3, INK, 2) for j in (0, 1)]
 
 
 def props(p, L, pose, hs):
@@ -331,6 +332,26 @@ def person(look, pose='down', mouth=0, blink=0, face='normal', step=0, sit=None,
 
 
 def tall(look, sit=None): L = PEOPLE[look]; return L['leg'] * (.6 if sit else 1) + L['tor'] + 152 * L['head']
+
+
+# ------------------------------------------------------------------ main leaders with face pictures (heads/<who>_<face>.png, made by cut_heads.py; private: never on GitHub)
+HEADS = {}
+def headface(who, size=1.0, x=0):
+    """man('name', dress=.., headfn=headface('vijay'), head=1.03, style='none', hair='#3a2420', skin='#f2a56c')"""
+    import os; from PIL import ImageDraw; D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'heads')
+    def pic(f, w):
+        if (who, f, w) not in HEADS:
+            q = f'{D}/{who}_{f}.png'; q = q if os.path.exists(q) else f'{D}/{who}_normal.png'
+            if not os.path.exists(q): raise FileNotFoundError(f'the face pictures of {who} are missing (engine/heads/{who}_normal.png). They are in the saved skill, not on GitHub: python3 tools/github_repo.py heads WORK_FOLDER. Not there either: ask him for the face sheet again')
+            i = Image.open(q).convert('RGBA'); HEADS[(who, f, w)] = i.resize((w, int(i.height * w / i.width)), Image.LANCZOS)
+        return HEADS[(who, f, w)]
+    def draw(p, L, mouth, blink, face):
+        y0 = -L['leg'] - L['tor']; f = {'sad': 'worried', 'crying': 'worried', 'laugh': 'happy'}.get(face, face); f = 'blink' if blink and f in ('normal', 'proud') else f; sk = L['skin']
+        p.poly([(-23, y0 - 40), (23, y0 - 40), (22, y0 - 2), (15, y0 + 16), (0, y0 + 28), (-15, y0 + 16), (-22, y0 - 2)], sk, INK, 4, False)      # narrow neck, shadow under the chin, collar in front
+        p.over(lambda l: l.poly([(-21, y0 - 34), (21, y0 - 34), (20, y0 - 6), (0, y0 + 3), (-20, y0 - 6)], (150, 62, 20, 120), None))
+        for q in (-1, 1): p.poly([(q * 25, y0 - 11), (q * 20, y0 - 6), (q * 3, y0 + 27), (q * 19, y0 + 39), (q * 37, y0 + 7)], L.get('collar', '#ffffff'), INK, 3.6, False)
+        w = int(160 * size * L['head'] * Z); im = pic(f, w); p.im.alpha_composite(im, (int((x + PX) * Z - w // 2), int((y0 - 10 + PY) * Z) - im.height)); p.d = ImageDraw.Draw(p.im)
+    return draw
 
 
 # ------------------------------------------------------------------ women
