@@ -511,7 +511,7 @@ The first 3 matter most. Only tags the video is really about. No long lists, no 
 2. **Speaking style** in its own copy box, right after the script (text below). It goes in the style box of the TTS, never inside the script, or the voice may read it aloud.
    **No voice cuts for a single voice:** he generates the full audio in one go (user rule 2026-12-30). Tell him to listen to the start, the middle and the last minute, and to generate it again if it sounds jerky.
 3. **Thumbnail prompt** in one copy box, by the rules of section 9. Text only, never a finished picture.
-4. **Image prompts** for the picture sets (below), without waiting for the audio.
+4. **Image prompts** for the picture sets (below), without waiting for the audio. Plus the face prompt, only when a main leader is new.
 
 **Do not send, but still make and use yourself:** the titles (the hook and the thumbnail must give the same promise), the fact table with source links, the beat sheet with the "can cut" blocks and the tease, hint and answer lines, and the list of people, places, objects and flags. Tell him in one line only if a fact is weak or has a single source. Send any of these when he asks.
 
@@ -560,6 +560,26 @@ PICTURES:
 1. <who or what, setting, expression, action>
 ...
 4. ...
+```
+
+### Face prompt: only for a NEW main leader (user rule 2027-01-02)
+A saved leader is used as he is: no prompt. Saved = a file `person_<name>.py` in `skills/vidai-unlock-skill/engine/saved/` of the repo (Vijay, Kamal Haasan, EPS, Stalin, Seeman, Annamalai and more: look there). Only when a person of the title, or one who is on the screen in many scenes, is NOT there: look up how he really looks and add this prompt after the picture sets, in its own copy box, with one line: "New face, only once: make it as ONE image and send it with the audio. After this I use it in every video." All other new people need no picture.
+```
+Create ONE single 16:9 image, 2K resolution (2752 x 1536 px): a clean 4-column x 2-row grid with 8 heads of the SAME man, a cute 2D cartoon version of <NAME, Tamil Nadu politician>.
+
+LOOK (same in all 8): <hair, forehead, eyebrows, moustache or beard, skin tone, glasses, age, one special feature>. He must be easy to recognise, but friendly and cute.
+
+POSE: every head looks STRAIGHT at the camera. Full front view. Both eyes on one level line. Both ears visible equally. Nose, lips and chin exactly in the middle. NO tilt, NO side view, NO half turn.
+
+HEAD ONLY: cut cleanly along the jaw and chin. No neck, no collar, no shoulders, no body.
+
+EXPRESSIONS:
+Row 1: 1 normal calm face, 2 soft closed-lip smile, 3 happy smile with a few teeth and OPEN eyes, 4 proud confident look
+Row 2: 5 worried, 6 angry, 7 shocked with a small open mouth, 8 normal face with eyes closed (blink)
+
+STYLE: clean 2D vector cartoon, thick dark brown outline, flat colours with soft simple shading. Not a photo, not 3D.
+
+LAYOUT: plain pure green background (#00FF00) everywhere, all 8 heads the same size, each in the middle of its box, with empty green space around it. No green on the face. No grid lines, no text, no logo, no shadow on the background.
 ```
 
 ### Speaking style (copy box)
