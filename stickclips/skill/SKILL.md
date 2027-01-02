@@ -133,7 +133,7 @@ Work in ~/stick/NAME. Copy the channel logo there as logo.png (assets/logos, def
 
 ### Voice and times
 1. `python3 $K/scripts/cut_voice.py raw.wav voice.wav`: .1 s gap in front, first 5 s untouched, long gaps shorter. Speed and volume are never changed. No loudness tool, ever.
-2. `python3 $K/scripts/transcribe_words.py` (reads voice.wav, writes words.json, runs a little slower than the audio plays: start it in the background and build the world meanwhile).
+2. `python3 $K/scripts/transcribe_words.py` (reads voice.wav and script.txt, writes words.json). TinyASR is the main tool and needs seconds; if it fails or has a big gap, Whisper, the old tool, does it by itself: that runs about as long as the audio plays.
 3. `python3 $K/scripts/align.py script.txt words.json lines.json`: time of every line and word. All story times come from here: import lines.json in story.js and use its numbers, never guess.
 4. DUR = end of the voice + .6 s.
 
