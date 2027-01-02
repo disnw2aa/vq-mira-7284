@@ -45,7 +45,7 @@ Words only. No screenshots of other channels are kept here, and their drawings a
 3. Loser and winner wear **different colours** and have opposite feelings.
 4. The Assembly and two text strips are not bad (703K, 223K, 200K). Our mistake was to use them every time. They took turns: Assembly, teal map, two halves.
 5. Too many things (4.1K), objects without a fight (2.8K), history and crime topics (0.9K to 3K) were weak.
-6. In nearly all of them Vijay wears a **black blazer**. If we always use it too, we look like a copy: use it at most once in 3 videos.
+6. In nearly all of them Vijay wears a **black blazer**. If we always use it too, we look like a copy: so the background, object, pose and text must be ours (his clothes: section 4).
 7. Topic and title do a big part. Same look, other topic: 703K and 2.8K.
 
 **What the first set teaches (small sample, so a hint and no proof):** one funny or strange object, a big feeling on the face, flat bright colours, one short Tamil question, clothes in many colours. The same idea a second time got 17K after 205K. Dark with small text was the weakest. The topic still matters most.
@@ -67,7 +67,8 @@ Words only. No screenshots of other channels are kept here, and their drawings a
 | J | Comic page | 2 or 3 slanted panels tell a small story, the last one is a question mark | each panel another colour | one word per panel |
 
 ## 4. Change these from video to video
-- **Clothes:** black blazer (at most once in 3 videos, the other channel uses it nearly always), maroon shirt, navy kurta, dark grey suit, olive shirt, black shirt, checked shirt, sky blue, light yellow, cream. White shirt at most once in 4 videos for the same person. The two people never wear the same colour. No party colours on somebody from another party.
+- **Vijay (user rule 2027-01-02, this line wins over every other clothes rule):** not many colours. Only what he really wears: **black coat** (over a white or black shirt) or **white shirt**. Change between the two, never the same one 3 times in a row. To look different from the other channel change the background, the object, the pose and the text, not his clothes.
+- **Clothes of the others:** black blazer, maroon shirt, navy kurta, dark grey suit, olive shirt, black shirt, checked shirt, sky blue, light yellow, cream. White shirt at most once in 4 videos for the same person. The two people never wear the same colour. No party colours on somebody from another party.
 - **Main person:** left, right, middle, from below, near the camera, small under a giant object.
 - **Feeling:** shock, laugh, doubt, pride, anger, finger on the lips, hand on the head, looking back.
 - **Background:** flat two-colour, rays, sky, paper, stage light, street, map. The Assembly at most once in 4 videos.
@@ -88,7 +89,7 @@ Faces very large. Bottom right corner empty. No other text, no party symbols, no
 ## 6. Log (newest first)
 | Date | Video | Style | Background | Clothes | Object | Text | Status |
 |---|---|---|---|---|---|---|---|
-| 2027-01-02 | EPS vs Vijay | K | purple with orange map | EPS sky blue, Vijay maroon | small red 22, huge golden 25, small lock | ஏன் மாறினாங்க? | sent, my pick, not known if used |
+| 2027-01-02 | EPS vs Vijay | K | purple with orange map | EPS sky blue, Vijay black coat + white shirt | small red 22, huge golden 25, small lock | ஏன் மாறினாங்க? | sent, my pick, not known if used |
 | 2027-01-02 | EPS vs Vijay | B | teal to yellow | Vijay black blazer + maroon, EPS light blue | red magnet pulls small men | 25 பேர் எங்க? | sent, not known if used |
 | 2027-01-02 | EPS vs Vijay | C | green / orange red | Vijay black, EPS cream | lightning, 22 and 25 | ஏன் மாறினாங்க? | sent, not known if used |
 | 2027-01-02 | EPS vs Vijay | D | green / purple | EPS light yellow and sky blue, Vijay grey suit | torn paper, arrow, 2017 and 2026 | என்ன ஆச்சு? | sent, not known if used |
