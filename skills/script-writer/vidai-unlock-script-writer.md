@@ -101,13 +101,14 @@ Give points:
 3. Make a fact table: fact, source, date, status.
    - **VERIFIED**: an official source, or two independent good sources
    - **SINGLE SOURCE**: say "செய்திகள் சொல்லுது" in the script
-   - **UNVERIFIED**: do not use
+   - **UNVERIFIED**: never as a fact. A claim that good news sources report may be used as a claim, with the other side's answer (section 7)
+   Also collect for section 7: the biggest criticism of each side and its answer, and for a Vijay video checked facts on his fan base and ground work.
 4. Check every seat count, vote share, margin, date and constituency name separately. The same number must be the same everywhere: script, title, thumbnail, description.
 5. Quotes only if a source prints them. Never invent a quote, a private talk or a motive.
 6. Check who holds which post **today** before writing "முதலமைச்சர்" or "எதிர்க்கட்சி தலைவர்".
 
 **Fair and safe**
-- No support, no attack, no voting advice, no predictions as facts.
+- No party support, no personal attack, no voting advice, no predictions as facts. Criticism of decisions with a reason is wanted: section 7, "Fun, விமர்சனம் and points".
 - Give both sides, each in the way its own supporters would say it.
 - Court cases: "குற்றச்சாட்டு", "வழக்கு நடக்குது", until there is a verdict. Add the verdict or acquittal if there is one.
 - No caste or religion insults, no private family gossip.
@@ -128,6 +129,7 @@ Keep it to one phone screen:
 - **Object** for the whole video
 - **Parts**, one line each: who, what problem, what surprise
 - **Emotional moment** and the **3 little-known facts**
+- The **3 or 4 criticisms** (one line each, with the reason) and the **3 things we learned**
 - Any fact that is weak
 
 **Title and thumbnail come before the script.** The hook must give the same promise.
@@ -225,7 +227,7 @@ Change the words every video.
 
 The meaning of the disclaimer never changes. Only the first line may change. For a court case, add: "வழக்கு பத்தின முடிவு, கோர்ட் சொல்றது தான்."
 In the beat sheet, tell the video skill to show a clean card here, with no leader photo and no party flag: "தாக்கவும் இல்ல, ஆதரிக்கவும் இல்ல".
-The whole script must match it: no insults, no one-sided words, no voting advice.
+The whole script must match it: no insults, no voting advice, and criticism always with a reason and for every side.
 
 ### Middle
 - **Never say "பகுதி ஒன்று, பகுதி இரண்டு" in the voice.** It sounds like a lesson and gives the viewer a place to leave. Parts are only our hidden plan.
@@ -249,8 +251,40 @@ Boring = date, result, date, result. Never write a part like that.
 6. Parts must not have the same shape. Mix: a scene, a guess game, two people side by side, a count-down, a talk between two voters.
 7. If a line can be removed and nothing is lost, remove it.
 
-### Ending (60 to 70 seconds)
-1. Whole story in 3 short lines
+### Fun, விமர்சனம் and points (user rule 2027-01-02)
+Viewers must take many things home. Not only what happened, and no fear to speak. All this needs about one third of the words (about 550 in 13 minutes): cut extra dates, repeated lines and plain news lines for it. **The length stays 12 to 15 minutes.**
+
+**1. The chain of every part: story → why it happened → one point → next question.** Fun and opinion come in between where they fit. Every part wears it in another order and with other words, so that nobody hears a pattern.
+
+**2. Fun: 5 or 6 small moments,** about one every 2 minutes, 1 or 2 lines each. From home life: a wedding hall, a ration queue, a family group on the phone, an exam, cricket, a bus seat. The joke is about the situation, never about looks, voice, health, family, caste or religion. Never beside a death, a tragedy or the emotional moment. Write new ones each time. Style:
+`கல்யாண வீட்டுல கூட நாப்பத்தி ஏழு பேர எண்ணினா, சாப்பிடுற நேரத்துல அம்பது பேர் இருப்பாங்க. இங்க எண்ணினா பாதி பேர காணோம்!`
+
+**3. விமர்சனம்: 3 or 4 in the video, not only at the end.** After a big decision: what was good or wrong in it + **why** + what they could have done. Then one fair line for the other side. At least one is about the winner too. Style:
+`ஒரு கேள்வி நேரா கேப்போம். இருபத்தஞ்சு பேர் விட்டு போறாங்கன்னு ஓட்டெடுப்பு வரைக்கும் தெரியலையா? தெரியலன்னா, அது கட்சி மேல பிடி இல்லன்னு அர்த்தம். தெரிஞ்சும் சொல்லலன்னா, அது இன்னும் பெரிய கேள்வி.`
+- **Both sides once:** the claim of one side, the answer of the other side, then our view.
+- **1 or 2 uncomfortable questions** that people ask at the tea shop and channels avoid.
+- Not everything in politics gets proven, so do not leave it out: **say what kind of thing it is.**
+
+| Kind | How the host says it (change the words) |
+|---|---|
+| Fact | இது நடந்துச்சு |
+| Our criticism | எங்க பார்வையில, இது தப்பான முடிவு. ஏன்னா... |
+| What one side says, reported in the news | இது அவங்க குற்றச்சாட்டு. இவங்க மறுக்கிறாங்க |
+| Open question | இதுக்கு இன்னும் யாரும் பதில் சொல்லல |
+| Our guess | இப்படியும் இருக்கலாம். நீங்க யோசிச்சு பாருங்க |
+
+Limits: an unproven crime, money or a secret deal is never said as a fact, and only used when good news sources reported it, together with the answer of the other side. Criticise the decision, never the person's family, looks, caste or religion. Never say whom to vote for.
+
+**4. One strong point in every part,** 5 or 6 in the video: one clear line a viewer can tell a friend, drawn from what just happened. Style: `பயத்துல கூட நிக்கிறவங்க, பயம் போனா போயிடுவாங்க.`
+
+**5. No general lines.** Every point needs a name, a number, a place or a real moment. Test: would the line fit any other leader? Then rewrite or delete it. Not "மக்கள் மாற்றத்த விரும்பினாங்க", but which area, how many votes, what was different there.
+
+**6. Vijay in videos about him:** he won, and the reasons get real space, a little warmer than the rest: the huge fan base, the work on the ground in villages and booths long before the party, the years of effort, the smart decisions. **Every praise with a checked number, place or event.** In the same video one polite, fair question about him, and the good side of the other leader too. So the disclaimer stays true.
+
+**7. The disclaimer and the opening are not changed for this** (user rule 2027-01-02: viewers would leave). The criticism lives inside the story.
+
+### Ending (60 to 80 seconds)
+1. **"3 things we learned" in about 20 seconds:** three short lines, each from this story, none general. They take the place of a plain summary
 2. "எங்க பார்வையில..." one fair view, clearly an opinion
 3. **One** comment question, the only one in the video. Best: a "what if" or a choice of 3
 4. One like and subscribe line, then the tagline. Change the wording each time
@@ -571,6 +605,8 @@ for i,l in enumerate(L,1):
     x=rude&set(re.findall(r'[\u0B80-\u0BFF]+',l))
     if x: print('NOT RESPECTFUL',i,x,l)
 print('comment asks:',sum('கமெண்ட்' in l for l in L),'(want 1)')
+print('opinion lines (எங்க பார்வை...):',sum('பார்வை' in l for l in L),'(want 3-6, over the whole script)')
+op=[i for i,l in enumerate(L) if 'பார்வை' in l]; print('   at % of script:',[round(100*sum(W[:i])/n) for i in op])
 print('spoken part lines:',sum(l.startswith('பகுதி') for l in L),'(want 0)')
 sub=[i for i,l in enumerate(L) if 'சப்ஸ்கிரைப்' in l]
 print('subscribe lines at % of script:',[round(100*sum(W[:i])/n) for i in sub],'(want 2: one at 7-11, one at the end)')
@@ -590,6 +626,12 @@ Then read it as a viewer:
 - [ ] One line a viewer would repeat to a friend?
 - [ ] Title scores 8 or more? Thumbnail passes the one-second test, and is it clearly different from the last 3 in the log?
 - [ ] Both sides fair? Would supporters of either party call it honest?
+- [ ] 5 or 6 fun moments, none in a sad part, none about looks or family? Write their % of the script beside them: spread out?
+- [ ] 3 or 4 criticisms, each with a reason and what could have been done, at least one about the winner?
+- [ ] One strong point in every part, and does every point fail the "fits any leader" test?
+- [ ] Every claim, guess and open question named as what it is? No unproven crime as a fact?
+- [ ] Video about Vijay: fan base, ground work, effort and decisions with proof, one fair question about him, the good side of the other leader?
+- [ ] "3 things we learned" in the ending, all from this story?
 - [ ] Every name, post, number and date checked, and the same everywhere?
 - [ ] Disclaimer at about 0:40, and does the script really follow it?
 - [ ] One comment question, one subscribe line after 1 minute, one at the end?
