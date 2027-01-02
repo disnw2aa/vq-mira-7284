@@ -41,3 +41,4 @@
 | 2027-01-02 | camera | numbers on boards were cut at the edge, a name plate hid "10 குறையுது", money hid the leader | look at every board and leader at the moment it is spoken of |
 | 2027-01-02 | sound | a bell pushed the volume over the limit | check_sound.py must say OK four times, take out the sound if not |
 | 2027-01-02 | people in a car | only the head was seen in the window, no body | height 1.28, stand at y .52-.56 so the collar and shoulders show |
+| 2027-01-02 | crying scene | leader had a broad smile while the other one cried | face calm until the tears are wiped, then smile |
